@@ -5,7 +5,7 @@
 import pathlib
 from logging import getLogger
 from os import getenv
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 from tomllib import load as load_toml
 
 

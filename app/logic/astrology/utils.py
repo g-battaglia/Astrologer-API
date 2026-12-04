@@ -12,4 +12,8 @@ def filtrateAndGetDict(user: KrInstance):
     Returns:
         dict: The filtered data.
     """
-    return loads(user.json(dump=False))
+    data = loads(user.json(dump=False))
+    # Kerykeion 3 models this value as Union[int, float]. Pydantic 1 chose
+    # the first branch; retain the v3 response type after the framework upgrade.
+    data["lunar_phase"]["degrees_between_s_m"] = int(data["lunar_phase"]["degrees_between_s_m"])
+    return data

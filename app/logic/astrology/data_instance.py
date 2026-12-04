@@ -47,6 +47,10 @@ class DataInstanceV2:
             tz_str=html.escape(tz),
             geonames_username="g.battaglia",
         )
+        # The SVG renderer reads the model directly, before JSON serialization.
+        # Preserve its Pydantic 1 integer lunar-phase input on Pydantic 2.
+        lunar_phase = self.basic_kr_instance.lunar_phase
+        lunar_phase["degrees_between_s_m"] = int(lunar_phase["degrees_between_s_m"])
 
     def get_birth_data(self):
         user = self.basic_kr_instance

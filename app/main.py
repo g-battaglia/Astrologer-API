@@ -7,6 +7,7 @@ import logging
 
 from datetime import datetime
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from pathlib import Path
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -15,6 +16,7 @@ from .routers import geonames
 from .config.settings import settings
 from .middleware.rapidapi_middleware import RapidApiMiddleware
 from .middleware.status_middleware import add_process_time_header
+from .utils.legacy_validation import legacy_request_validation
 
 
 logging.basicConfig(
@@ -37,6 +39,7 @@ app = FastAPI(
 # Routers #
 app.include_router(astrology.router, tags=["Astrology"])
 app.include_router(geonames.router, tags=["Geonames"])
+app.add_exception_handler(RequestValidationError, legacy_request_validation)
 
 # Middleware #
 app.add_middleware(BaseHTTPMiddleware, dispatch=add_process_time_header)
