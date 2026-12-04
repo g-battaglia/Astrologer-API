@@ -5,7 +5,7 @@ They share canonical handlers and middleware but stay outside OpenAPI.
 """
 
 from fastapi import FastAPI
-from fastapi.routing import APIRoute
+from fastapi.routing import APIRoute, iter_route_contexts
 
 PREFIX = "/api/v6"
 
@@ -68,8 +68,8 @@ def register_legacy_v6_routes(application: FastAPI) -> None:
     """Register real POST aliases, preserving bodies without HTTP redirects."""
     routes = {
         route.path: route
-        for route in application.routes
-        if isinstance(route, APIRoute) and "POST" in route.methods
+        for route in iter_route_contexts(application.routes)
+        if isinstance(route.original_route, APIRoute) and "POST" in (route.methods or ())
     }
     for previous, current in LEGACY_V6_PATHS.items():
         old_path, new_path = PREFIX + previous, PREFIX + current
@@ -78,9 +78,11 @@ def register_legacy_v6_routes(application: FastAPI) -> None:
         if new_path not in routes:
             raise RuntimeError(f"Missing canonical API path: {new_path}")
         route = routes[new_path]
+        original = route.original_route
+        assert isinstance(original, APIRoute)
         application.router.add_api_route(
             old_path,
-            route.endpoint,
+            original.endpoint,
             methods=["POST"],
             response_model=route.response_model,
             status_code=route.status_code,
@@ -94,7 +96,7 @@ def register_legacy_v6_routes(application: FastAPI) -> None:
             response_model_exclude_none=route.response_model_exclude_none,
             responses=route.responses,
             callbacks=route.callbacks,
-            route_class_override=type(route),
+            route_class_override=type(original),
             name=f"legacy_{route.name}",
             include_in_schema=False,
         )

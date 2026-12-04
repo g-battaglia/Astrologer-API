@@ -21,7 +21,7 @@ from fastapi.responses import JSONResponse
 from starlette.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
-from fastapi.routing import APIRoute
+from fastapi.routing import APIRoute, iter_route_contexts
 
 from .routers import (
     misc,
@@ -637,7 +637,7 @@ def create_app(mcp_server=None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    register_routes(application.routes)
+    register_routes(iter_route_contexts(application.routes))
     return application
 
 
