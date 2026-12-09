@@ -1,5 +1,35 @@
 # High Precision Astrology API
 
+Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
+It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-optimized XML context** for natal, synastry, transits, composites, returns, and moon phases.
+
+-   NASA-grade astronomical accuracy
+-   Production-ready JSON + beautiful SVGs
+-   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
+
+👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
+
+Chart examples:
+
+<table>
+  <tr>
+    <td align="center"><strong>Classic Default</strong></td>
+    <td align="center"><strong>Classic Dark</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Default Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Dark Natal Chart"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Modern Default</strong></td>
+    <td align="center"><strong>Modern Dark</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Natal Chart"></td>
+  </tr>
+</table>
+
 ## Quick start
 
 [Subscribe to Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing) and use your RapidAPI key in the request below.
@@ -51,15 +81,6 @@ Response shape:
 Prefer separate SVGs? Use "split_chart": true. You'll receive chart_wheel and chart_grid instead of chart. See the split example below.
 
 NOTE: The rendered SVG chart is returned in the `chart` key of the JSON response.
-
-Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
-It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-optimized XML context** for natal, synastry, transits, composites, returns, and moon phases.
-
--   NASA-grade astronomical accuracy
--   Production-ready JSON + beautiful SVGs
--   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
-
-👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
 ## Endpoints
 
@@ -473,27 +494,6 @@ Provide a short (40 characters or fewer) `custom_title` to override the text ren
 For example, add `"custom_title": "Alice & Bob (Q1 2025)"` to a `/chart/*` request body.
 
 ## Chart style (Classic vs Modern)
-
-Chart examples:
-
-<table>
-  <tr>
-    <td align="center"><strong>Classic Default</strong></td>
-    <td align="center"><strong>Classic Dark</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Default Natal Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Dark Natal Chart"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Modern Default</strong></td>
-    <td align="center"><strong>Modern Dark</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Natal Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Natal Chart"></td>
-  </tr>
-</table>
 
 Choose between two chart wheel layouts using the `style` parameter (default: `"classic"`).
 
