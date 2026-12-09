@@ -812,6 +812,6 @@ The SVGs are responsive by default. You can control their size via the container
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
 
-Your RapidAPI subscription is the only license you need to use Astrologer API.
+Your RapidAPI subscription is the only license you need to use Astrologer API. Our [LibEphemeris](https://github.com/g-battaglia/libephemeris) engine uses NASA/JPL ephemeris data as the foundation for Astrologer API’s astrological calculations.
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
