@@ -603,7 +603,7 @@ def draw_houses_cusps_and_text_number(
 
         # Calculate the text offset for the house number
         next_index = (i + 1) % xr
-        text_offset = offset + int(
+        text_offset = offset + layout_int(
             degreeDiff(first_subject_houses_list[next_index].abs_pos, first_subject_houses_list[i].abs_pos) / 2
         )
 
@@ -627,7 +627,7 @@ def draw_houses_cusps_and_text_number(
             t_y2 = sliceToY(0, r, t_offset)
 
             # Calculate the text offset for the second subject's house number
-            t_text_offset = t_offset + int(
+            t_text_offset = t_offset + layout_int(
                 degreeDiff(second_subject_houses_list[next_index].abs_pos, second_subject_houses_list[i].abs_pos) / 2
             )
             t_linecolor = linecolor if i in [0, 9, 6, 3] else transit_house_cusp_color
