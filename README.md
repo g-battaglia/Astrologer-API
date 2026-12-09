@@ -265,6 +265,8 @@ Response (shape):
 }
 ```
 
+<img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern%20Wheel%20Only.svg" width="460" alt="John Lennon’s Modern Light natal wheel without the aspect grid">
+
 To make the SVG background transparent, add `"transparent_background": true` to the natal chart request body above.
 
 Data‑only variant:
