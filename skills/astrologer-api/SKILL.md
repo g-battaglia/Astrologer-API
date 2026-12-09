@@ -18,6 +18,8 @@ Use this skill for the public RapidAPI catalogue. It covers the 31 endpoints bel
 
 The [playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) provides schemas and examples. For these routes select version 6.1.0. Older guides using `/api/v5` describe a different contract; do not copy their field aliases into new requests.
 
+Chart requests in 6.1 render in Modern Light when `style` and `theme` are omitted. Use `"style": "modern", "theme": "classic"` to request that appearance explicitly. Pass `"style": "classic"` to retain the 6.0 wheel layout.
+
 ## Select an endpoint
 
 Paths below are relative to the base URL. Choose data when no image is needed, charts when an SVG is needed, and context when the consumer needs XML for a model prompt. Context endpoints return structured input, not generated predictions or prose.

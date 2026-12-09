@@ -3,13 +3,17 @@
 Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
 It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-optimized XML context** for natal, synastry, transits, composites, returns, and moon phases.
 
+Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [LibEphemeris](https://github.com/g-battaglia/libephemeris), an ephemeris engine independent of Swiss Ephemeris. The hosted API works in commercial and closed-source apps under your RapidAPI plan, with no separate astronomical software license to buy.
+
 -   NASA-grade astronomical accuracy
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
-![Modern light natal chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg)
+**Modern Light is the default in API 6.1.** Omit `style` and `theme` for the chart shown below. The equivalent explicit options are `"style": "modern"` and `"theme": "classic"`.
+
+![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
 
 ## Run locally
 
@@ -811,4 +815,4 @@ Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" targ
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
-Astrologer API is open source (AGPLv3). For hosted API usage, see the [frequently asked questions](#frequently-asked-questions).
+Astrologer API is open source under the AGPLv3. If you self-host or redistribute the software, follow the applicable licenses for the API, Kerykeion and LibEphemeris. For hosted access, see the [frequently asked questions](#frequently-asked-questions).
