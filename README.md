@@ -794,11 +794,13 @@ The SVGs are responsive by default. You can control their size via the container
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
 
-Your RapidAPI subscription is the only license you need to use Astrologer API.
+Your RapidAPI subscription is the only license you need to use Astrologer API. Our [LibEphemeris](https://github.com/g-battaglia/libephemeris) engine uses NASA/JPL ephemeris data as the foundation for Astrologer API’s astrological calculations.
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
 ## Frequently asked questions
+
+**What does “NASA precision” mean for Astrologer API?** LibEphemeris uses [NASA/JPL ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html) to calculate high-precision positions for the planets and the Moon.
 
 **Is Astrologer API independent of Swiss Ephemeris?** Yes. Its calculation engine, LibEphemeris, is completely independent of Swiss Ephemeris. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
 
