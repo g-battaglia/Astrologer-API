@@ -59,6 +59,8 @@ It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-o
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
 
+👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
+
 ## Endpoints
 
 The 31 endpoints are grouped by function below.
