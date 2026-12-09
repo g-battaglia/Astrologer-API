@@ -209,6 +209,19 @@ def get_planet_house(planet_position_degree: Union[int, float], houses_degree_ut
     raise ValueError(f"Error in house calculation, planet: {planet_position_degree}, houses: {houses_degree_ut_list}")
 
 
+def get_axial_house(axis_degree: float, houses_degree_ut_list: list) -> Houses:
+    """Assign an axial point lying on a cusp to that cusp's house.
+
+    Opposite axes and their equivalent cusps are computed independently and
+    can differ by a few binary64 ULPs. Resolve only numerical coincidence
+    (1e-10 degree); leave noncoincident axes and planetary positions alone.
+    """
+    for index, cusp in enumerate(houses_degree_ut_list):
+        if abs((axis_degree - cusp + 180) % 360 - 180) <= 1e-10:
+            return get_args(Houses)[index]
+    return get_planet_house(axis_degree, houses_degree_ut_list)
+
+
 def get_moon_emoji_from_phase_int(phase: int) -> LunarPhaseEmoji:
     """
     Returns the emoji of the moon phase.

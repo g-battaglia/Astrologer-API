@@ -32,6 +32,7 @@ from app.kerykeion.utilities import (
     get_number_from_name,
     get_kerykeion_point_from_degree,
     get_planet_house,
+    get_axial_house,
     check_and_adjust_polar_latitude,
     calculate_moon_phase
 )
@@ -585,10 +586,10 @@ class AstrologicalSubject:
 
         # Note that in whole-sign house systems ac/dc or mc/ic axes may not align with house cusps.
         # Therefore, for the axes we need to calculate house positions explicitly too.
-        self.ascendant.house = get_planet_house(self.ascendant.abs_pos, self._houses_degree_ut)
-        self.descendant.house = get_planet_house(self.descendant.abs_pos, self._houses_degree_ut)
-        self.medium_coeli.house = get_planet_house(self.medium_coeli.abs_pos, self._houses_degree_ut)
-        self.imum_coeli.house = get_planet_house(self.imum_coeli.abs_pos, self._houses_degree_ut)
+        self.ascendant.house = get_axial_house(self.ascendant.abs_pos, self._houses_degree_ut)
+        self.descendant.house = get_axial_house(self.descendant.abs_pos, self._houses_degree_ut)
+        self.medium_coeli.house = get_axial_house(self.medium_coeli.abs_pos, self._houses_degree_ut)
+        self.imum_coeli.house = get_axial_house(self.imum_coeli.abs_pos, self._houses_degree_ut)
 
         self.sun.house = get_planet_house(sun_deg, self._houses_degree_ut)
         self.moon.house = get_planet_house(moon_deg, self._houses_degree_ut)

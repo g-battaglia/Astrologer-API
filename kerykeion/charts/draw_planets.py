@@ -1,6 +1,6 @@
 # type: ignore
 
-from app.kerykeion.charts.charts_utils import degreeDiff, sliceToX, sliceToY, convert_decimal_to_degree_string
+from app.kerykeion.charts.charts_utils import degreeDiff, sliceToX, sliceToY, convert_decimal_to_degree_string, layout_int
 from app.kerykeion.kr_types import KerykeionException, ChartType, KerykeionPointModel
 from app.kerykeion.kr_types.settings_models import KerykeionSettingsCelestialPointModel
 from app.kerykeion.kr_types.kr_literals import Houses
@@ -227,8 +227,8 @@ def draw_planets(
 
         rtext = 45
 
-        offset = (int(main_subject_seventh_house_degree_ut) / -1) + int(points_deg_ut[i] + planets_delta[e])
-        trueoffset = (int(main_subject_seventh_house_degree_ut) / -1) + int(points_deg_ut[i])
+        offset = (layout_int(main_subject_seventh_house_degree_ut) / -1) + layout_int(points_deg_ut[i] + planets_delta[e])
+        trueoffset = (layout_int(main_subject_seventh_house_degree_ut) / -1) + layout_int(points_deg_ut[i])
 
         planet_x = sliceToX(0, (radius - rplanet), offset) + rplanet
         planet_y = sliceToY(0, (radius - rplanet), offset) + rplanet
