@@ -796,8 +796,6 @@ Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" targ
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
-Astrologer API is open source under the AGPLv3. If you self-host or redistribute the software, follow the applicable licenses for the API, Kerykeion and LibEphemeris. For hosted access, see the [frequently asked questions](#frequently-asked-questions).
-
 ## Frequently asked questions
 
 **Is Astrologer API independent of Swiss Ephemeris?** Yes. Its calculation engine, LibEphemeris, is completely independent of Swiss Ephemeris. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
