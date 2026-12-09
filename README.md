@@ -84,8 +84,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/birth-chart' \
             "longitude": 0,
             "latitude": 51.4825766,
             "timezone": "Europe/London"
-        },
-        "theme": "dark"
+        }
     }'
 ```
 
