@@ -9,53 +9,9 @@ Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [L
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
 
-👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
-
-![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
-
-## Run locally
-
-Use Python 3.12 or later. From a checkout of the `v6.1` branch, install the API
-and the task runner, then start the server:
-
-```sh
-uv run poe start
-# For automatic reload after editing the source:
-uv run poe dev
-```
-
-Both tasks bind to `127.0.0.1:8000` with local access enabled. Open
-`http://127.0.0.1:8000/docs` to try the routes. Calculation endpoints require
-an available LibEphemeris 4.0 inventory. Run
-`uv run libephemeris download leb2-extended` to provision it, or point
-`LIBEPHEMERIS_DATA_DIR` at an existing compatible inventory. The download
-requires several gigabytes of disk space.
-
-`ASTROLOGER_CONFIG_FILE` can point to your own application TOML. For network
-deployment, configure authentication and launch Uvicorn with the appropriate
-bind address and credentials.
-
-## Frequently asked questions
-
-**Is Astrologer API independent of Swiss Ephemeris?** Yes. Its calculation engine, LibEphemeris, is completely independent of Swiss Ephemeris. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
-
-**Do I need a Swiss Ephemeris license?** No. Calling the hosted API through RapidAPI does not require purchasing a Swiss Ephemeris license or a separate ephemeris engine license. Your RapidAPI plan and service terms still apply.
-
-**Can I use the hosted API in a commercial or closed-source app?** Yes. Calling the hosted API does not require publishing your application's source code.
-
-**Can I get the data without an image?** Yes. Use a Chart Data endpoint for structured JSON without a rendered chart.
-
-**How do I display the chart?** The `chart` field contains SVG markup, not an image URL. To display the wheel and grid separately, request `"split_chart": true` and use `chart_wheel` and `chart_grid`.
-
-**What's the difference between `style` and `theme`?** `style` controls the wheel layout; `theme` controls its colors. Neither changes the astrological calculations.
-
-**Should I convert the birth time to UTC?** No manual conversion is needed. Send the recorded local date and time together with the birthplace's time zone, such as `Europe/Rome`.
-
-**Where should I keep my RapidAPI key?** Keep it on your backend, not in browser JavaScript, mobile app bundles, or public repositories.
-
 ## Quick start
 
-Every request must include your RapidAPI key.
+[Subscribe to Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing) and use your RapidAPI key in the request below.
 
 Headers:
 
@@ -103,6 +59,26 @@ Response shape:
 Prefer separate SVGs? Use "split_chart": true. You'll receive chart_wheel and chart_grid instead of chart. See the split example below.
 
 NOTE: The rendered SVG chart is returned in the `chart` key of the JSON response.
+
+![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
+
+## Frequently asked questions
+
+**Is Astrologer API independent of Swiss Ephemeris?** Yes. Its calculation engine, LibEphemeris, is completely independent of Swiss Ephemeris. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+
+**Do I need a Swiss Ephemeris license?** No. Calling the hosted API through RapidAPI does not require purchasing a Swiss Ephemeris license or a separate ephemeris engine license. Your RapidAPI plan and service terms still apply.
+
+**Can I use the hosted API in a commercial or closed-source app?** Yes. Calling the hosted API does not require publishing your application's source code.
+
+**Can I get the data without an image?** Yes. Use a Chart Data endpoint for structured JSON without a rendered chart.
+
+**How do I display the chart?** The `chart` field contains SVG markup, not an image URL. To display the wheel and grid separately, request `"split_chart": true` and use `chart_wheel` and `chart_grid`.
+
+**What's the difference between `style` and `theme`?** `style` controls the wheel layout; `theme` controls its colors. Neither changes the astrological calculations.
+
+**Should I convert the birth time to UTC?** No manual conversion is needed. Send the recorded local date and time together with the birthplace's time zone, such as `Europe/Rome`.
+
+**Where should I keep my RapidAPI key?** Keep it on your backend, not in browser JavaScript, mobile app bundles, or public repositories.
 
 ## Endpoints
 
