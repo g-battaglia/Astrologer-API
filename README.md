@@ -11,8 +11,6 @@ Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [L
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
-**Modern Light is the default in API 6.1.** Omit `style` and `theme` for the chart shown below. The equivalent explicit options are `"style": "modern"` and `"theme": "classic"`.
-
 ![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
 
 ## Run locally
@@ -536,6 +534,27 @@ For dual charts (synastry, transit, composite, returns), you can choose how aspe
 - `"table"` — grid/matrix table of aspects
 
 To use a modern dark wheel, add `"style": "modern"`, `"show_zodiac_background_ring": true` and `"theme": "dark"` to a chart request. To render the aspect grid as a table, add `"double_chart_aspect_grid_type": "table"` to a dual chart request.
+
+Chart examples:
+
+<table>
+  <tr>
+    <td align="center"><strong>Classic Default</strong></td>
+    <td align="center"><strong>Classic Dark</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Default Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Dark Natal Chart"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Modern Default</strong></td>
+    <td align="center"><strong>Modern Dark</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Natal Chart"></td>
+  </tr>
+</table>
 
 ## Zodiac types (Tropical vs Sidereal)
 
