@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from logging import getLogger
-from app.kerykeion import (
+from kerykeion import (
     AstrologicalSubject, 
     KerykeionChartSVG, 
     SynastryAspects, 
@@ -10,7 +10,7 @@ from app.kerykeion import (
     RelationshipScoreFactory, 
     CompositeSubjectFactory
 )
-from app.kerykeion.settings.config_constants import DEFAULT_ACTIVE_POINTS, DEFAULT_ACTIVE_ASPECTS
+from kerykeion.settings.config_constants import DEFAULT_ACTIVE_POINTS, DEFAULT_ACTIVE_ASPECTS
 
 # Local
 from ..utils.internal_server_error_json_response import InternalServerErrorJsonResponse

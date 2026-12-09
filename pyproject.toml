@@ -31,6 +31,7 @@ dependencies = [
   "url-normalize==4.0.0",
   "urllib3==2.8.0",
   "uvicorn==0.55.0",
+  "kerykeion==4.27.0",
   "libephemeris==4.1.0",
   "numpy==2.5.5",
   "scour==0.38.2",

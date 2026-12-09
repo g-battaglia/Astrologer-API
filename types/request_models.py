@@ -1,9 +1,9 @@
 from pydantic import BaseModel, Field, field_validator, model_validator
 from typing import Optional, get_args, Union
-from app.kerykeion.kr_types.kr_models import ActiveAspect
+from kerykeion.kr_types.kr_models import ActiveAspect
 from pytz import all_timezones
-from app.kerykeion.kr_types.kr_literals import KerykeionChartTheme, KerykeionChartLanguage, SiderealMode, ZodiacType, HousesSystemIdentifier, PerspectiveType, AxialCusps, Planet
-from app.kerykeion.settings.config_constants import DEFAULT_ACTIVE_POINTS, DEFAULT_ACTIVE_ASPECTS
+from kerykeion.kr_types.kr_literals import KerykeionChartTheme, KerykeionChartLanguage, SiderealMode, ZodiacType, HousesSystemIdentifier, PerspectiveType, AxialCusps, Planet
+from kerykeion.settings.config_constants import DEFAULT_ACTIVE_POINTS, DEFAULT_ACTIVE_ASPECTS
 from abc import ABC
 
 class AbstractBaseSubjectModel(BaseModel, ABC):
