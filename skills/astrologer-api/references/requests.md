@@ -26,7 +26,7 @@ Years use astronomical numbering: 0 means 1 BCE, −1 means 2 BCE. The subject s
 
 ## Paired charts
 
-### POST /api/v6/chart-data/synastry
+### POST /api/v6.1/chart-data/synastry
 
 ```json
 {
@@ -47,7 +47,7 @@ Years use astronomical numbering: 0 means 1 BCE, −1 means 2 BCE. The subject s
 
 Use `/chart/synastry` for an SVG and `/context/synastry` for XML. `/compatibility-score` accepts the same data request and returns the Ciro Discepolo score and rule breakdown. That score is not a percentage or a probability; keep its returned description alongside the value.
 
-### POST /api/v6/chart/composite
+### POST /api/v6.1/chart/composite
 
 ```json
 {
@@ -69,7 +69,7 @@ Use `/chart/synastry` for an SVG and `/context/synastry` for XML. `/compatibilit
 
 `composite_type` is `Midpoint` or `Davison`, with exact capitalization. `house_anchor` accepts `auto`, `ascendant` or `midheaven`; leave it at `auto` unless the user has a reason to override it. For data or context, remove `theme` and use `/chart-data/composite` or `/context/composite`.
 
-### POST /api/v6/chart/transit
+### POST /api/v6.1/chart/transit
 
 ```json
 {
@@ -92,7 +92,7 @@ The transit subject describes the target instant and observer location; it is no
 
 ## Solar and lunar returns
 
-### POST /api/v6/chart/solar-return
+### POST /api/v6.1/chart/solar-return
 
 ```json
 {
@@ -120,7 +120,7 @@ Alternatively supply `year` and optional `month` and `day` instead of `iso_datet
 
 ## Current sky
 
-### POST /api/v6/now/chart
+### POST /api/v6.1/now/chart
 
 ```json
 {
@@ -134,7 +134,7 @@ Current-time routes do not accept a nested `subject` or an arbitrary observer lo
 
 ## Moon phases
 
-### POST /api/v6/moon-phase
+### POST /api/v6.1/moon-phase
 
 ```json
 {
@@ -150,7 +150,7 @@ These fields are flat: no subject, city, name or chart rendering options. `locat
 
 ## Sun times and planetary hours
 
-### POST /api/v6/sun/times
+### POST /api/v6.1/sun/times
 
 ```json
 {
@@ -160,7 +160,7 @@ These fields are flat: no subject, city, name or chart rendering options. `locat
 }
 ```
 
-### POST /api/v6/sun/planetary-hours
+### POST /api/v6.1/sun/planetary-hours
 
 ```json
 {
@@ -175,7 +175,7 @@ Sun Times accepts a date, not a time. Planetary Hours also requires `hour`; `min
 
 ## Dominant planets
 
-### POST /api/v6/analysis/dominants
+### POST /api/v6.1/analysis/dominants
 
 ```json
 {

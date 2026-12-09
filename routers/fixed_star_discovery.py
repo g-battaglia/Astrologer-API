@@ -1,6 +1,7 @@
 """Fixed Star Discovery API endpoints."""
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -21,13 +22,14 @@ from ..utils.router_utils import (
 from ..utils.logging_utils import log_request_with_body
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/fixed-stars/discovery", response_model=FixedStarDiscoveryResponseModel, operation_id="advancedFixedStarDiscovery")
+@router.post("/fixed-stars/discovery", response_model=FixedStarDiscoveryResponseModel, operation_id="advancedFixedStarDiscovery")
 async def fixed_star_discovery(request_body: FixedStarDiscoveryRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/fixed-stars/discovery`
+    **POST** `/api/v6.1/fixed-stars/discovery`
 
     Discover prominent fixed stars in conjunction with chart points.
 

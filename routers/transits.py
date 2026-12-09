@@ -1,6 +1,7 @@
 """Transits API endpoints."""
 
 import inspect, json
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 from functools import lru_cache
@@ -14,7 +15,8 @@ from ..utils.logging_utils import log_request_with_body
 from ..utils.router_utils import build_subject, dump, handle_exception, resolve_active_aspects, resolve_active_points, run_heavy
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
 @lru_cache(maxsize=16)
@@ -50,10 +52,10 @@ def _transit_ephemeris_factory(
     )
 
 
-@router.post("/api/v6/transits/aspect-timeline", response_model=TransitEventsResponseModel, operation_id="advancedTransitAspectTimeline")
+@router.post("/transits/aspect-timeline", response_model=TransitEventsResponseModel, operation_id="advancedTransitAspectTimeline")
 async def transit_aspect_timeline(request_body: TransitEventsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/transits/aspect-timeline`
+    **POST** `/api/v6.1/transits/aspect-timeline`
 
     Compute transit aspect windows over a time range. Identifies when transiting planets
     form aspects to natal positions, with optional exact-moment bisection refinement.
@@ -114,10 +116,10 @@ async def transit_aspect_timeline(request_body: TransitEventsRequestModel, reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/transits/daily-aspects", response_model=TransitMomentsResponseModel, operation_id="advancedTransitDailyAspects")
+@router.post("/transits/daily-aspects", response_model=TransitMomentsResponseModel, operation_id="advancedTransitDailyAspects")
 async def transit_daily_aspects(request_body: TransitEventsRequestModel, request: Request) -> Response:
     """
-    **POST** `/api/v6/transits/daily-aspects`
+    **POST** `/api/v6.1/transits/daily-aspects`
 
     Compute daily transit snapshots: for each date in the range, return all
     active aspects between transiting planets and natal positions.
@@ -219,10 +221,10 @@ async def transit_daily_aspects(request_body: TransitEventsRequestModel, request
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/transits/batch", response_model=TransitBatchResponseModel, operation_id="chartDataTransitBatch")
+@router.post("/transits/batch", response_model=TransitBatchResponseModel, operation_id="chartDataTransitBatch")
 async def transit_batch_data(request_body: TransitBatchRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/transits/batch`
+    **POST** `/api/v6.1/transits/batch`
 
     Batch transit calculation: computes transit chart data for every date
     in a range, using the same logic as `/chart-data/transit`. Each sampled

@@ -9,30 +9,11 @@ It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-o
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
-Chart examples:
-
-<table>
-  <tr>
-    <td align="center"><strong>Classic Default</strong></td>
-    <td align="center"><strong>Classic Dark</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Default Natal Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Classic.svg" width="450" alt="Classic Dark Natal Chart"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Modern Default</strong></td>
-    <td align="center"><strong>Modern Dark</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Natal Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Natal Chart"></td>
-  </tr>
-</table>
+![Modern light natal chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg)
 
 ## Run locally
 
-Use Python 3.12 or later. From a checkout of the `v6` branch, install the API
+Use Python 3.12 or later. From a checkout of the `v6.1` branch, install the API
 and the task runner, then start the server:
 
 ```sh
@@ -52,6 +33,24 @@ requires several gigabytes of disk space.
 deployment, configure authentication and launch Uvicorn with the appropriate
 bind address and credentials.
 
+## Frequently asked questions
+
+**Is Astrologer API independent of Swiss Ephemeris?** Yes. Its calculation engine, LibEphemeris, is completely independent of Swiss Ephemeris. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+
+**Do I need a Swiss Ephemeris license?** No. Calling the hosted API through RapidAPI does not require purchasing a Swiss Ephemeris license or a separate ephemeris engine license. Your RapidAPI plan and service terms still apply.
+
+**Can I use the hosted API in a commercial or closed-source app?** Yes. Calling the hosted API does not require publishing your application's source code.
+
+**Can I get the data without an image?** Yes. Use a Chart Data endpoint for structured JSON without a rendered chart.
+
+**How do I display the chart?** The `chart` field contains SVG markup, not an image URL. To display the wheel and grid separately, request `"split_chart": true` and use `chart_wheel` and `chart_grid`.
+
+**What's the difference between `style` and `theme`?** `style` controls the wheel layout; `theme` controls its colors. Neither changes the astrological calculations.
+
+**Should I convert the birth time to UTC?** No manual conversion is needed. Send the recorded local date and time together with the birthplace's time zone, such as `Europe/Rome`.
+
+**Where should I keep my RapidAPI key?** Keep it on your backend, not in browser JavaScript, mobile app bundles, or public repositories.
+
 ## Quick start
 
 Every request must include your RapidAPI key.
@@ -69,7 +68,7 @@ Headers:
 Minimal birth chart request (SVG + data):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/birth-chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/birth-chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -112,66 +111,70 @@ The 31 endpoints are grouped by function below.
 
 The API provides chart endpoints that return rendered SVG charts (found in the `chart` key, or `chart_wheel` and `chart_grid` when split) together with full astrological data.
 
--   `/api/v6/chart/birth-chart` (POST) - Natal chart SVG + data
--   `/api/v6/chart/synastry` (POST) - Synastry chart SVG + combined data
--   `/api/v6/chart/transit` (POST) - Transit chart SVG + natal and transit data
--   `/api/v6/chart/composite` (POST) - Composite chart SVG + midpoint data
--   `/api/v6/chart/solar-return` (POST) - Solar return chart SVG + data
--   `/api/v6/chart/lunar-return` (POST) - Lunar return chart SVG + data
--   `/api/v6/now/chart` (POST) - Current moment chart SVG + data
+-   `/api/v6.1/chart/birth-chart` (POST) - Natal chart SVG + data
+-   `/api/v6.1/chart/synastry` (POST) - Synastry chart SVG + combined data
+-   `/api/v6.1/chart/transit` (POST) - Transit chart SVG + natal and transit data
+-   `/api/v6.1/chart/composite` (POST) - Composite chart SVG + midpoint data
+-   `/api/v6.1/chart/solar-return` (POST) - Solar return chart SVG + data
+-   `/api/v6.1/chart/lunar-return` (POST) - Lunar return chart SVG + data
+-   `/api/v6.1/now/chart` (POST) - Current moment chart SVG + data
 
 ### Data Endpoints (JSON only, no SVG)
 
 Use these endpoints when you only need structured astrological data without rendered charts.
 
--   `/api/v6/chart-data/birth-chart` (POST) - Natal chart data only
--   `/api/v6/chart-data/synastry` (POST) - Synastry data only
--   `/api/v6/chart-data/transit` (POST) - Transit data only
--   `/api/v6/chart-data/composite` (POST) - Composite data only
--   `/api/v6/chart-data/solar-return` (POST) - Solar return data only
--   `/api/v6/chart-data/lunar-return` (POST) - Lunar return data only
--   `/api/v6/subject` (POST) - Normalized subject object only
--   `/api/v6/now/subject` (POST) - Current UTC subject data
--   `/api/v6/compatibility-score` (POST) - Ciro Discepolo compatibility score + summary
+-   `/api/v6.1/chart-data/birth-chart` (POST) - Natal chart data only
+-   `/api/v6.1/chart-data/synastry` (POST) - Synastry data only
+-   `/api/v6.1/chart-data/transit` (POST) - Transit data only
+-   `/api/v6.1/chart-data/composite` (POST) - Composite data only
+-   `/api/v6.1/chart-data/solar-return` (POST) - Solar return data only
+-   `/api/v6.1/chart-data/lunar-return` (POST) - Lunar return data only
+-   `/api/v6.1/subject` (POST) - Normalized subject object only
+-   `/api/v6.1/now/subject` (POST) - Current UTC subject data
+-   `/api/v6.1/compatibility-score` (POST) - Ciro Discepolo compatibility score + summary
 
 ### Moon Phase Endpoints
 
 Dedicated endpoints for detailed lunar phase analysis. These use a simplified request model (no `subject` wrapper — just date/time and coordinates).
 
--   `/api/v6/moon-phase` (POST) - Detailed moon phase for a specific date/time and location
--   `/api/v6/moon-phase/now-utc` (POST) - Current moon phase at Greenwich (UTC)
--   `/api/v6/moon-phase/context` (POST) - Moon phase data with XML context
--   `/api/v6/moon-phase/now-utc/context` (POST) - Current moon phase with XML context
+-   `/api/v6.1/moon-phase` (POST) - Detailed moon phase for a specific date/time and location
+-   `/api/v6.1/moon-phase/now-utc` (POST) - Current moon phase at Greenwich (UTC)
+-   `/api/v6.1/moon-phase/context` (POST) - Moon phase data with XML context
+-   `/api/v6.1/moon-phase/now-utc/context` (POST) - Current moon phase with XML context
 
 ### Context Endpoints (AI/LLM Integration)
 
 Context endpoints return structured XML for use in model prompts:
 
--   `/api/v6/context/subject` (POST) - Subject data with AI context
--   `/api/v6/context/birth-chart` (POST) - Natal chart data with AI context
--   `/api/v6/context/synastry` (POST) - Synastry data with AI context
--   `/api/v6/context/composite` (POST) - Composite data with AI context
--   `/api/v6/context/transit` (POST) - Transit data with AI context
--   `/api/v6/context/solar-return` (POST) - Solar return data with AI context
--   `/api/v6/context/lunar-return` (POST) - Lunar return data with AI context
--   `/api/v6/now/context` (POST) - Current moment with AI context
+-   `/api/v6.1/context/subject` (POST) - Subject data with AI context
+-   `/api/v6.1/context/birth-chart` (POST) - Natal chart data with AI context
+-   `/api/v6.1/context/synastry` (POST) - Synastry data with AI context
+-   `/api/v6.1/context/composite` (POST) - Composite data with AI context
+-   `/api/v6.1/context/transit` (POST) - Transit data with AI context
+-   `/api/v6.1/context/solar-return` (POST) - Solar return data with AI context
+-   `/api/v6.1/context/lunar-return` (POST) - Lunar return data with AI context
+-   `/api/v6.1/now/context` (POST) - Current moment with AI context
 
 Chart context endpoints accept the same computation parameters as their corresponding chart-data endpoints and return `context` (XML context string) alongside `chart_data`, without SVG charts. `/context/subject` and `/now/context` return `subject` instead; moon-phase context endpoints return `moon_phase_overview`.
 
 ### Sun & Planetary Hours
 
--   `/api/v6/sun/times` (POST) - Sunrise, sunset, twilight and solar position for a date and location
--   `/api/v6/sun/planetary-hours` (POST) - Planetary hours and their rulers for a date and location
+-   `/api/v6.1/sun/times` (POST) - Sunrise, sunset, twilight and solar position for a date and location
+-   `/api/v6.1/sun/planetary-hours` (POST) - Planetary hours and their rulers for a date and location
 
 ### Dominants
 
--   `/api/v6/analysis/dominants` (POST) - Dominant-planet ranking and element/quality analysis
+-   `/api/v6.1/analysis/dominants` (POST) - Dominant-planet ranking and element/quality analysis
 
 ## Documentation
 
-The [RapidAPI playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) contains request schemas and examples. [View the source code](https://github.com/g-battaglia/Astrologer-API/tree/v6).
+The [RapidAPI playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) contains request schemas and examples. [View the source code](https://github.com/g-battaglia/Astrologer-API/tree/v6.1).
+
+Existing `/api/v6/` integrations keep the Classic default. When migrating to `/api/v6.1/`, pass `"style": "classic"` to keep that layout.
 
 Documentation for earlier versions is preserved on their respective branches:
+
+-   [API 6.0](https://github.com/g-battaglia/Astrologer-API/tree/v6)
 
 | Version | Documentation and source |
 | --- | --- |
@@ -185,16 +188,16 @@ The earlier [website documentation](https://www.kerykeion.net/content/astrologer
 
 Let your coding agent build with Astrologer API — two paths depending on agent type.
 
-**Agents with skill support** — install the [v6 API skill](https://github.com/g-battaglia/Astrologer-API/tree/v6/skills/astrologer-api):
+**Agents with skill support** — install the [v6.1 API skill](https://github.com/g-battaglia/Astrologer-API/tree/v6.1/skills/astrologer-api):
 
 ```sh
-npx skills add https://github.com/g-battaglia/Astrologer-API/tree/v6/skills/astrologer-api
+npx skills add https://github.com/g-battaglia/Astrologer-API/tree/v6.1/skills/astrologer-api
 ```
 
 Or ask your agent to install it:
 
 ```text
-Install the Astrologer API skill: https://github.com/g-battaglia/Astrologer-API/tree/v6/skills/astrologer-api
+Install the Astrologer API skill: https://github.com/g-battaglia/Astrologer-API/tree/v6.1/skills/astrologer-api
 ```
 
 The skill covers all 31 RapidAPI endpoints, complete request examples, chart options, SVG responses, server-side Python and JavaScript clients, and error handling.
@@ -202,10 +205,10 @@ The skill covers all 31 RapidAPI endpoints, complete request examples, chart opt
 **For agents without skill support** — paste this prompt:
 
 ```text
-Use the Astrologer API v6 to build [feature].
+Use the Astrologer API v6.1 to build [feature].
 Read the API skill and its linked references first:
-https://github.com/g-battaglia/Astrologer-API/blob/v6/skills/astrologer-api/SKILL.md
-Use the /api/v6 endpoints and keep the RapidAPI key on the server.
+https://github.com/g-battaglia/Astrologer-API/blob/v6.1/skills/astrologer-api/SKILL.md
+Use the /api/v6.1 endpoints and keep the RapidAPI key on the server.
 ```
 
 ## Copy‑paste examples
@@ -213,7 +216,7 @@ Use the /api/v6 endpoints and keep the RapidAPI key on the server.
 ### 1) Natal chart (SVG + data)
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/birth-chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/birth-chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -240,7 +243,7 @@ Two SVGs (wheel + grid) with split_chart:
 Request:
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/birth-chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/birth-chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -266,7 +269,7 @@ To make the SVG background transparent, add `"transparent_background": true` to 
 Data‑only variant:
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart-data/birth-chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart-data/birth-chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -278,7 +281,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart-data/birth-chart' \
 ### 2) Synastry chart
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/synastry' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/synastry' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -291,7 +294,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/synastry' \
 Compatibility score only (fast):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/compatibility-score' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/compatibility-score' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -306,7 +309,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/compatibility-score' \
 Current time (simple POST):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/now/chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/now/chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -316,7 +319,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/now/chart' \
 Transit for a natal subject at a chosen moment:
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/transit' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/transit' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -329,7 +332,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/transit' \
 ### 4) Solar return
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/solar-return' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/chart/solar-return' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -344,7 +347,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/chart/solar-return' \
 Get detailed lunar phase info (no `subject` wrapper needed):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/moon-phase' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/moon-phase' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -377,7 +380,7 @@ Response (excerpt):
 Current moon phase (empty body):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/moon-phase/now-utc' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/moon-phase/now-utc' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -387,7 +390,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/moon-phase/now-utc' \
 Moon phase with AI context (same request, XML context added):
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/moon-phase/context' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/moon-phase/context' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -408,7 +411,7 @@ curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/moon-phase/context' \
 Every chart type has a matching `/context/` endpoint that returns an XML context string instead of SVG. Use it to feed astrological data directly into an LLM prompt:
 
 ```bash
-curl -X POST 'https://astrologer.p.rapidapi.com/api/v6/context/birth-chart' \
+curl -X POST 'https://astrologer.p.rapidapi.com/api/v6.1/context/birth-chart' \
     -H 'Content-Type: application/json' \
     -H 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
     -H 'X-RapidAPI-Key: YOUR_API_KEY' \
@@ -442,7 +445,7 @@ There are two kinds of options:
 -   Rendering options (only for `/chart/*` endpoints):
     -   theme: classic (default), dark, black-and-white
     -   language: EN, FR, PT, ES, TR, RU, IT, CN, DE, HI
-    -   style: "classic" (default) or "modern" — selects the chart wheel layout
+    -   style: "modern" (default) or "classic" — selects the chart wheel layout
     -   show_zodiac_background_ring: true (default) — colored zodiac wedges behind the wheel (modern style only)
     -   double_chart_aspect_grid_type: "list" (default) or "table" — aspect display format for dual charts
     -   split_chart: true to receive wheel and grid separately
@@ -517,37 +520,10 @@ For example, add `"custom_title": "Alice & Bob (Q1 2025)"` to a `/chart/*` reque
 
 ## Chart style (Classic vs Modern)
 
-Choose between two chart wheel layouts using the `style` parameter (default: `"classic"`).
+Choose between two chart wheel layouts using the `style` parameter (default: `"modern"`).
 
 - `"classic"` — traditional concentric wheel with houses and planets
 - `"modern"` — concentric ring layout with a contemporary aesthetic
-
-<table>
-  <tr>
-    <td align="center"><strong>Modern Natal (Default)</strong></td>
-    <td align="center"><strong>Modern Natal (Dark)</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Natal Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Natal Chart"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Modern Synastry (Default)</strong></td>
-    <td align="center"><strong>Modern Synastry (Dark)</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Synastry%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Synastry Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20Synastry%20-%20Synastry%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Synastry Chart"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Modern Transit (Default)</strong></td>
-    <td align="center"><strong>Modern Transit (Dark)</strong></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Transit%20Chart%20-%20Modern.svg" width="450" alt="Modern Default Transit Chart"></td>
-    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/tests/data/svg/John%20Lennon%20-%20Dark%20Theme%20Transit%20-%20Transit%20Chart%20-%20Modern.svg" width="450" alt="Modern Dark Transit Chart"></td>
-  </tr>
-</table>
 
 When using `"modern"`, you can also control the colored zodiac wedges behind the wheel with `show_zodiac_background_ring` (default: `true`).
 
@@ -836,4 +812,4 @@ Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" targ
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
-Licensing note: Astrologer API is open source (AGPLv3). Using the hosted API via RapidAPI is allowed in any app, including closed‑source since is a third-party service.
+Astrologer API is open source (AGPLv3). For hosted API usage, see the [frequently asked questions](#frequently-asked-questions).

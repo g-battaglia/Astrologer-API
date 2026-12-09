@@ -9,6 +9,7 @@ adapts the request, builds the subject and serialises the resulting model.
 
 from logging import getLogger
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -21,13 +22,14 @@ from ..utils.router_utils import build_subject, dump, handle_exception, run_heav
 
 logger = getLogger(__name__)
 
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/analysis/dominants", response_model=DominantsResponseModel, operation_id='dominants')
+@router.post("/analysis/dominants", response_model=DominantsResponseModel, operation_id='dominants')
 async def dominants(request_body: DominantsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/dominants`
+    **POST** `/api/v6.1/analysis/dominants`
 
     Compute the dominants of a natal chart with the chosen ``strategy`` (``modern`` /
     ``almuten_figuris`` / ``elemental``), via kerykeion's ``DominantsFactory``.

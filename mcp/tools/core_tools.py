@@ -503,7 +503,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -680,7 +680,7 @@ def register_core_tools(mcp):
         and metadata. When include_ai_context is True (default), an
         AI-optimized textual description is included alongside the raw data.
         ``active_points`` optionally restricts the computed points (REST
-        ``/api/v6/subject`` parity).
+        ``/api/v6.1/subject`` parity).
         """
         try:
             resolved_points = _resolve_active_points(active_points)
@@ -772,7 +772,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -919,7 +919,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1038,7 +1038,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1163,7 +1163,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1300,7 +1300,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1487,7 +1487,7 @@ def register_core_tools(mcp):
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1653,7 +1653,7 @@ def register_core_tools(mcp):
         Returns a numeric score, a textual description, a destiny-sign flag,
         the scored aspects, a score breakdown, and the full synastry chart
         data (``chart_data``) — the same shape as the REST
-        ``/api/v6/compatibility-score`` endpoint.
+        ``/api/v6.1/compatibility-score`` endpoint.
         """
         try:
             resolved_points = _resolve_active_points(active_points)
@@ -1675,7 +1675,7 @@ def register_core_tools(mcp):
             if not chart_data.relationship_score:
                 raise ValueError("Relationship score computation failed")
 
-            # REST parity (/api/v6/compatibility-score): score fields + the full
+            # REST parity (/api/v6.1/compatibility-score): score fields + the full
             # synastry chart data, not just the two subject dumps.
             result = {
                 "status": "OK",

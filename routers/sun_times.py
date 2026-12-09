@@ -2,8 +2,8 @@
 Sun-times and planetary-hours endpoints.
 
 Thin REST wrappers over the kerykeion computation engine:
-  - ``/api/v6/sun/times``        → :class:`kerykeion.SunTimesFactory`
-  - ``/api/v6/sun/planetary-hours``  → :class:`kerykeion.PlanetaryHoursFactory`
+  - ``/api/v6.1/sun/times``        → :class:`kerykeion.SunTimesFactory`
+  - ``/api/v6.1/sun/planetary-hours``  → :class:`kerykeion.PlanetaryHoursFactory`
 
 All astronomy (sunrise/sunset via the ephemeris backend, Chaldean hour division)
 lives in kerykeion; these handlers only adapt the request, call the factory, and
@@ -12,6 +12,7 @@ serialise the resulting model to the API's JSON shape.
 
 from logging import getLogger
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -25,13 +26,14 @@ from ..utils.astronomy_payloads import _duration_hm as _duration_hm, _planetary_
 
 logger = getLogger(__name__)
 
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/sun/times", response_model=SunTimesResponseModel, operation_id="sunTimes")
+@router.post("/sun/times", response_model=SunTimesResponseModel, operation_id="sunTimes")
 async def sun_times(request_body: SunTimesRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/sun/times`
+    **POST** `/api/v6.1/sun/times`
 
     Sunrise, sunset, solar noon and day length for a civil date at a location,
     computed by kerykeion's ``SunTimesFactory`` (apparent, refracted upper limb).
@@ -65,10 +67,10 @@ async def sun_times(request_body: SunTimesRequestModel, request: Request) -> JSO
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/sun/planetary-hours", response_model=PlanetaryHoursResponseModel, operation_id="planetaryHours")
+@router.post("/sun/planetary-hours", response_model=PlanetaryHoursResponseModel, operation_id="planetaryHours")
 async def planetary_hours(request_body: PlanetaryHoursRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/sun/planetary-hours`
+    **POST** `/api/v6.1/sun/planetary-hours`
 
     The 24 Chaldean planetary hours for the planetary day containing the requested
     moment, computed by kerykeion's ``PlanetaryHoursFactory``. Day and night are

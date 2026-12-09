@@ -1,10 +1,11 @@
 """
 Chart endpoints - SVG rendering.
 
-All endpoints that return rendered SVG charts via /api/v6/chart/*.
+All endpoints that return rendered SVG charts via /api/v6.1/chart/*.
 """
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -38,13 +39,14 @@ from ..utils.clock import utc_now
 from kerykeion import ChartDataFactory
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/now/chart", response_model=ChartResponseModel)
+@router.post("/now/chart", response_model=ChartResponseModel)
 async def now_chart(request_body: NowChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/now/chart`
+    **POST** `/api/v6.1/now/chart`
 
     Returns chart data and SVG for the current UTC time at Greenwich.
 
@@ -90,10 +92,10 @@ async def now_chart(request_body: NowChartRequestModel, request: Request) -> JSO
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/birth-chart", response_model=ChartResponseModel)
+@router.post("/chart/birth-chart", response_model=ChartResponseModel)
 async def natal_chart(request_body: BirthChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/birth-chart`
+    **POST** `/api/v6.1/chart/birth-chart`
 
     Returns birth chart data and rendered SVG chart.
 
@@ -132,10 +134,10 @@ async def natal_chart(request_body: BirthChartRequestModel, request: Request) ->
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/synastry", response_model=ChartResponseModel)
+@router.post("/chart/synastry", response_model=ChartResponseModel)
 async def synastry_chart(request_body: SynastryChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/synastry`
+    **POST** `/api/v6.1/chart/synastry`
 
     Returns synastry chart data and a dual-wheel SVG chart.
 
@@ -168,10 +170,10 @@ async def synastry_chart(request_body: SynastryChartRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/composite", response_model=ChartResponseModel)
+@router.post("/chart/composite", response_model=ChartResponseModel)
 async def composite_chart(request_body: CompositeChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/composite`
+    **POST** `/api/v6.1/chart/composite`
 
     Returns composite chart data and rendered SVG chart.
 
@@ -204,10 +206,10 @@ async def composite_chart(request_body: CompositeChartRequestModel, request: Req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/transit", response_model=ChartResponseModel)
+@router.post("/chart/transit", response_model=ChartResponseModel)
 async def transit_chart(request_body: TransitChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/transit`
+    **POST** `/api/v6.1/chart/transit`
 
     Returns transit data and rendered SVG chart.
 
@@ -240,10 +242,10 @@ async def transit_chart(request_body: TransitChartRequestModel, request: Request
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/solar-return", response_model=ReturnChartResponseModel)
+@router.post("/chart/solar-return", response_model=ReturnChartResponseModel)
 async def solar_return_chart(request_body: PlanetaryReturnRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/solar-return`
+    **POST** `/api/v6.1/chart/solar-return`
 
     Returns solar return data and rendered SVG chart.
 
@@ -279,10 +281,10 @@ async def solar_return_chart(request_body: PlanetaryReturnRequestModel, request:
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart/lunar-return", response_model=ReturnChartResponseModel)
+@router.post("/chart/lunar-return", response_model=ReturnChartResponseModel)
 async def lunar_return_chart(request_body: PlanetaryReturnRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart/lunar-return`
+    **POST** `/api/v6.1/chart/lunar-return`
 
     Returns lunar return data and rendered SVG chart.
 

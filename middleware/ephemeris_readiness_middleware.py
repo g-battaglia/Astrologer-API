@@ -5,7 +5,7 @@ downloaded and checksum-validated every required artifact, published an atomic
 marker, and the process has revalidated the active inventory, engine calls must
 not begin.
 
-Instead, answer ``/api/v6/*`` requests with an honest 503 + Retry-After
+Instead, answer ``/api/v6.1/*`` requests with an honest 503 + Retry-After
 until the runtime is ready. ``/health``, ``/ready`` and ``/`` stay reachable so
 operators can distinguish liveness from readiness and inspect the failure.
 """
@@ -40,7 +40,7 @@ class EphemerisReadinessMiddleware:
 
     async def __call__(self, scope: Dict[str, Any], receive: Callable, send: Callable) -> None:
         runtime_ready = True
-        if scope["type"] == "http" and scope.get("path", "").startswith("/api/v6"):
+        if scope["type"] == "http" and scope.get("path", "").startswith("/api/v6.1"):
             # Steady state: once a positive validation is latched the gate is a
             # synchronous flag read — no thread dispatch, no stat per request.
             # Until then, the post-marker validation opens and authenticates

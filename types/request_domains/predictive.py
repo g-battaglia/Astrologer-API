@@ -106,7 +106,7 @@ class SecondaryProgressionsRequestModel(StrictRequestModel):
         description="Visual theme for the generated SVG chart.",
     )
     style: KerykeionChartStyle = Field(
-        default="classic",
+        default="modern",
         description="Chart rendering style: 'classic' (traditional wheel) or 'modern' (concentric rings).",
         examples=list(get_args(KerykeionChartStyle)),
     )
@@ -239,7 +239,7 @@ class SolarArcDirectionsRequestModel(StrictRequestModel):
         description="Visual theme for the generated SVG chart.",
     )
     style: KerykeionChartStyle = Field(
-        default="classic",
+        default="modern",
         description="Chart rendering style: 'classic' (traditional wheel) or 'modern' (concentric rings).",
         examples=list(get_args(KerykeionChartStyle)),
     )

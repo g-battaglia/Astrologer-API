@@ -45,6 +45,7 @@ from .routers import (
     locational,
     reports,
 )
+from .config.version import API_PREFIX, API_VERSION
 from .routers.legacy import register_legacy_v6_routes
 from .config.settings import settings
 from .mcp.server import create_mcp_server, mcp as default_mcp_server
@@ -291,7 +292,7 @@ def generate_operation_id(route: APIRoute) -> str:
     that SDK users call, so it is derived only from the URL, which changing
     would be a breaking change anyway.
     """
-    segments = [segment for segment in route.path.split("/") if segment and segment not in ("api", "v6")]
+    segments = [segment for segment in route.path.removeprefix(API_PREFIX + "/").split("/") if segment]
     words: list[str] = []
     for segment in segments:
         # Path params ({planet}) describe the same operation; the literal
@@ -463,7 +464,7 @@ async def deprecated_mcp_sse(request: Request) -> Response:
         status_code=410,
         content={
             "status": "ERROR",
-            "message": "The legacy MCP SSE transport has been retired. Use Streamable HTTP at /api/v6/mcp/.",
+            "message": "The legacy MCP SSE transport has been retired. Use Streamable HTTP at /api/v6.1/mcp/.",
             "error_type": "TransportRetired",
         },
     )
@@ -534,14 +535,14 @@ def create_app(mcp_server=None) -> FastAPI:
         redoc_url=settings.redoc_url,
         generate_unique_id_function=generate_operation_id,
         title="Astrologer API",
-        version="6.0.0",
+        version=API_VERSION,
         summary="Data Driven Astrology",
         description=(
             "The Astrologer API is a RESTful service providing extensive astrology calculations, designed for seamless "
             "integration into projects. It offers a rich set of astrological charts and data, making it an invaluable tool "
             "for both developers and astrology enthusiasts.\n\n"
-            "All calculation routes live under `/api/v6` and are POST unless noted; requests authenticate with an API secret "
-            "header (see the security schemes). A stateless Model Context Protocol server is mounted at `/api/v6/mcp/` "
+            "All calculation routes live under `/api/v6.1` and are POST unless noted; requests authenticate with an API secret "
+            "header (see the security schemes). A stateless Model Context Protocol server is mounted at `/api/v6.1/mcp/` "
             "(Streamable HTTP). `GET /health` and `GET /ready` are unauthenticated liveness/readiness probes."
         ),
         openapi_tags=OPENAPI_TAGS,
@@ -582,9 +583,9 @@ def create_app(mcp_server=None) -> FastAPI:
     register_legacy_v6_routes(application)
 
     # Mounted directly: FastAPI routers do not propagate Starlette Mounts.
-    application.mount("/api/v6/mcp", mcp_server.streamable_http_app())
-    application.add_route("/api/v6/mcp-sse", deprecated_mcp_sse, methods=["GET", "POST"])
-    application.add_route("/api/v6/mcp-sse/{legacy_path:path}", deprecated_mcp_sse, methods=["GET", "POST"])
+    application.mount("/api/v6.1/mcp", mcp_server.streamable_http_app())
+    application.add_route("/api/v6.1/mcp-sse", deprecated_mcp_sse, methods=["GET", "POST"])
+    application.add_route("/api/v6.1/mcp-sse/{legacy_path:path}", deprecated_mcp_sse, methods=["GET", "POST"])
 
     application.add_exception_handler(
         RequestValidationError,

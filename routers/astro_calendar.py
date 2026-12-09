@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 from logging import getLogger
 from zoneinfo import ZoneInfo
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -40,7 +41,8 @@ from ..utils.astronomy_payloads import _window_payload, _planetary_hours_payload
 
 logger = getLogger(__name__)
 
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 # Default aspectarian body set (Sun..Pluto); the Moon is appended when
 # include_moon_aspects is true. Mirrors the kerykeion factory default.
@@ -130,10 +132,10 @@ def _day_payload(civil_date: date, latitude: float, longitude: float, tz_str: st
     return payload
 
 
-@router.post("/api/v6/calendar", response_model=AstroCalendarResponseModel, operation_id="advancedAstroCalendar")
+@router.post("/calendar", response_model=AstroCalendarResponseModel, operation_id="advancedAstroCalendar")
 async def astro_calendar(request_body: AstroCalendarRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/calendar`
+    **POST** `/api/v6.1/calendar`
 
     Everything an astrological calendar month needs, in one call: sign
     ingresses (the Sun's cardinal crossings carry equinox/solstice markers),

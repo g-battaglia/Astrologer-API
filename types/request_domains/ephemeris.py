@@ -91,7 +91,7 @@ class EphemerisRequestModel(StrictRequestModel):
         default=None,
         description=(
             "Fixed star names computed at every sample from the libephemeris catalog "
-            "(no automatic defaults; use `GET /api/v6/fixed-stars/catalog` to discover names). "
+            "(no automatic defaults; use `GET /api/v6.1/fixed-stars/catalog` to discover names). "
             "Fixed stars are not active points and must not be included in `active_points`. "
             "An empty list is equivalent to omitting the field. When requested, every "
             "sample carries a `fixed_stars` key with the calculated star point models."

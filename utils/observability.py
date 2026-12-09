@@ -52,7 +52,7 @@ def register_routes(routes) -> None:
     """Snapshot framework-owned REST templates, never the requested raw path."""
     for route in routes:
         path = getattr(route, "path", None)
-        if type(path) is str and path.startswith("/api/v6/") and "/mcp" not in path:
+        if type(path) is str and path.startswith("/api/v6.1/") and "/mcp" not in path:
             operation = getattr(route, "unique_id", None) or getattr(route, "name", "unknown")
             if type(operation) is str and re.fullmatch(r"[A-Za-z0-9_]{1,160}", operation):
                 _ROUTES[path] = operation

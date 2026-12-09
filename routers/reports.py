@@ -2,6 +2,7 @@
 
 from logging import getLogger
 from typing import Any
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -23,13 +24,14 @@ from ..utils.router_utils import (
 from ..utils.logging_utils import log_request_with_body
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/reports", response_model=ReportResponseModel, operation_id="advancedReport")
+@router.post("/reports", response_model=ReportResponseModel, operation_id="advancedReport")
 async def report(request_body: ReportRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/reports`
+    **POST** `/api/v6.1/reports`
 
     Generate a human-readable text report for an astrological subject.
 

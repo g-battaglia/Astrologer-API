@@ -32,7 +32,7 @@ Fixed stars use each subject's `active_fixed_stars`, with names such as `Sirius`
 
 `active_aspects` is a list of objects with `name` and `orb`; the orb is in degrees. An explicit list overrides the default selection. `distribution_method` is `weighted` (default) or `pure_count`. Custom weight keys use lowercase names such as `sun`, `moon`, `ascendant`, `medium_coeli`.
 
-### POST /api/v6/chart/birth-chart
+### POST /api/v6.1/chart/birth-chart
 
 ```json
 {
@@ -70,7 +70,7 @@ Advanced orb controls include `axis_orb_limit`, `point_orb_adjustments` and `poi
 | Option | Values / default | Effect |
 | --- | --- | --- |
 | `theme` | `classic`, `dark`, `black-and-white`; default `classic` | Colors |
-| `style` | `classic`, `modern`; default `classic` | Wheel layout |
+| `style` | `classic`, `modern`; default `modern` | Wheel layout |
 | `language` | `EN`, `FR`, `PT`, `IT`, `CN`, `ES`, `RU`, `TR`, `DE`, `HI`; default `EN` | Chart labels |
 | `split_chart` | Default `false` | Separate wheel and grid SVG strings |
 | `transparent_background` | Default `false` | Transparent background |

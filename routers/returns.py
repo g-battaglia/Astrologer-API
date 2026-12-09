@@ -1,5 +1,6 @@
 """Returns API endpoints."""
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from logging import getLogger
@@ -25,13 +26,14 @@ from ..utils.router_utils import (
 )
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/returns/heliocentric/chart", response_model=HeliocentricReturnChartResponseModel, operation_id="chartHeliocentricReturn")
+@router.post("/returns/heliocentric/chart", response_model=HeliocentricReturnChartResponseModel, operation_id="chartHeliocentricReturn")
 async def heliocentric_return_chart(request_body: HeliocentricReturnRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/heliocentric/chart`
+    **POST** `/api/v6.1/returns/heliocentric/chart`
 
     Compute a heliocentric return chart for a given planet. The return occurs when
     the planet returns to its natal heliocentric longitude.
@@ -75,10 +77,10 @@ async def heliocentric_return_chart(request_body: HeliocentricReturnRequestModel
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/returns/heliocentric/data", response_model=HeliocentricReturnChartResponseModel, operation_id="chartDataHeliocentricReturn")
+@router.post("/returns/heliocentric/data", response_model=HeliocentricReturnChartResponseModel, operation_id="chartDataHeliocentricReturn")
 async def heliocentric_return_data(request_body: HeliocentricReturnDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/heliocentric/data`
+    **POST** `/api/v6.1/returns/heliocentric/data`
 
     Compute heliocentric return chart data (no SVG).
 
@@ -109,10 +111,10 @@ async def heliocentric_return_data(request_body: HeliocentricReturnDataRequestMo
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/returns/lunar-node-crossing/chart", response_model=LunarNodeCrossingChartResponseModel, operation_id="chartLunarNodeCrossing")
+@router.post("/returns/lunar-node-crossing/chart", response_model=LunarNodeCrossingChartResponseModel, operation_id="chartLunarNodeCrossing")
 async def lunar_node_crossing_chart(request_body: LunarNodeCrossingRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/lunar-node-crossing/chart`
+    **POST** `/api/v6.1/returns/lunar-node-crossing/chart`
 
     Compute the next lunar node crossing return chart. This occurs when the
     Moon's node returns to its natal position.
@@ -148,10 +150,10 @@ async def lunar_node_crossing_chart(request_body: LunarNodeCrossingRequestModel,
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/returns/lunar-node-crossing/data", response_model=LunarNodeCrossingChartResponseModel, operation_id="chartDataLunarNodeCrossing")
+@router.post("/returns/lunar-node-crossing/data", response_model=LunarNodeCrossingChartResponseModel, operation_id="chartDataLunarNodeCrossing")
 async def lunar_node_crossing_data(request_body: LunarNodeCrossingDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/lunar-node-crossing/data`
+    **POST** `/api/v6.1/returns/lunar-node-crossing/data`
 
     Compute lunar node crossing data (no SVG).
 
@@ -180,10 +182,10 @@ async def lunar_node_crossing_data(request_body: LunarNodeCrossingDataRequestMod
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/returns/heliocentric/context", response_model=HeliocentricReturnContextResponseModel, operation_id="contextHeliocentricReturn")
+@router.post("/returns/heliocentric/context", response_model=HeliocentricReturnContextResponseModel, operation_id="contextHeliocentricReturn")
 async def heliocentric_return_context(request_body: HeliocentricReturnContextRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/heliocentric/context`
+    **POST** `/api/v6.1/returns/heliocentric/context`
 
     Returns AI-optimized context for a heliocentric return chart.
 
@@ -215,10 +217,10 @@ async def heliocentric_return_context(request_body: HeliocentricReturnContextReq
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/returns/lunar-node-crossing/context", response_model=LunarNodeCrossingContextResponseModel, operation_id="contextLunarNodeCrossing")
+@router.post("/returns/lunar-node-crossing/context", response_model=LunarNodeCrossingContextResponseModel, operation_id="contextLunarNodeCrossing")
 async def lunar_node_crossing_context(request_body: LunarNodeCrossingContextRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/returns/lunar-node-crossing/context`
+    **POST** `/api/v6.1/returns/lunar-node-crossing/context`
 
     Returns AI-optimized context for a lunar node crossing chart.
 

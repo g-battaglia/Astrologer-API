@@ -52,7 +52,7 @@ class EphemerisDebugMiddleware:
 
         # Never buffer the MCP transports: their responses are long-lived
         # streams (SSE / streamable HTTP) and buffering would never complete.
-        if scope.get("path", "").startswith("/api/v6/mcp"):
+        if scope.get("path", "").startswith("/api/v6.1/mcp"):
             await self.app(scope, receive, send)
             return
 

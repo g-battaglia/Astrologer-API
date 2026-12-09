@@ -1,10 +1,11 @@
 """
 Context endpoints - AI-optimized textual descriptions.
 
-All endpoints that return AI context via /api/v6/context/*.
+All endpoints that return AI context via /api/v6.1/context/*.
 """
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -42,13 +43,14 @@ from ..utils.router_utils import (
 from ..utils.logging_utils import log_request_with_body
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/context/subject", response_model=SubjectContextResponseModel)
+@router.post("/context/subject", response_model=SubjectContextResponseModel)
 async def subject_context(birth_data_request: BirthDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/subject`
+    **POST** `/api/v6.1/context/subject`
 
     Builds and returns an astrological subject with AI-optimized context.
 
@@ -76,10 +78,10 @@ async def subject_context(birth_data_request: BirthDataRequestModel, request: Re
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/birth-chart", response_model=ContextResponseModel)
+@router.post("/context/birth-chart", response_model=ContextResponseModel)
 async def natal_context(request_body: BirthChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/birth-chart`
+    **POST** `/api/v6.1/context/birth-chart`
 
     Returns natal chart data with AI-optimized context.
 
@@ -112,10 +114,10 @@ async def natal_context(request_body: BirthChartDataRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/synastry", response_model=ContextResponseModel)
+@router.post("/context/synastry", response_model=ContextResponseModel)
 async def synastry_context(request_body: SynastryChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/synastry`
+    **POST** `/api/v6.1/context/synastry`
 
     Returns synastry chart data with AI-optimized context.
 
@@ -147,10 +149,10 @@ async def synastry_context(request_body: SynastryChartDataRequestModel, request:
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/composite", response_model=ContextResponseModel)
+@router.post("/context/composite", response_model=ContextResponseModel)
 async def composite_context(request_body: CompositeChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/composite`
+    **POST** `/api/v6.1/context/composite`
 
     Returns composite chart data with AI-optimized context.
 
@@ -181,10 +183,10 @@ async def composite_context(request_body: CompositeChartDataRequestModel, reques
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/transit", response_model=ContextResponseModel)
+@router.post("/context/transit", response_model=ContextResponseModel)
 async def transit_context(request_body: TransitChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/transit`
+    **POST** `/api/v6.1/context/transit`
 
     Returns transit chart data with AI-optimized context.
 
@@ -216,10 +218,10 @@ async def transit_context(request_body: TransitChartDataRequestModel, request: R
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/solar-return", response_model=ReturnContextResponseModel)
+@router.post("/context/solar-return", response_model=ReturnContextResponseModel)
 async def solar_return_context(request_body: PlanetaryReturnDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/solar-return`
+    **POST** `/api/v6.1/context/solar-return`
 
     Calculates the solar return and returns data with AI-optimized context.
 
@@ -255,10 +257,10 @@ async def solar_return_context(request_body: PlanetaryReturnDataRequestModel, re
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/context/lunar-return", response_model=ReturnContextResponseModel)
+@router.post("/context/lunar-return", response_model=ReturnContextResponseModel)
 async def lunar_return_context(request_body: PlanetaryReturnDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/context/lunar-return`
+    **POST** `/api/v6.1/context/lunar-return`
 
     Calculates the lunar return and returns data with AI-optimized context.
 
@@ -295,10 +297,10 @@ async def lunar_return_context(request_body: PlanetaryReturnDataRequestModel, re
 
 
 
-@router.post("/api/v6/now/context", response_model=SubjectContextResponseModel)
+@router.post("/now/context", response_model=SubjectContextResponseModel)
 async def now_context(request_body: NowSubjectRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/now/context`
+    **POST** `/api/v6.1/now/context`
 
     Returns an astrological subject with AI context for the current UTC time at Greenwich.
 

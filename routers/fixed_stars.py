@@ -9,6 +9,7 @@ in client code.
 from functools import lru_cache
 from logging import getLogger
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -21,7 +22,8 @@ from ..types.response_models import (
 from ..utils.logging_utils import log_request
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
 @lru_cache(maxsize=1)
@@ -47,14 +49,14 @@ def _build_catalog_payload() -> dict:
 
 
 @router.get(
-    "/api/v6/fixed-stars/catalog",
+    "/fixed-stars/catalog",
     response_model=FixedStarsCatalogResponseModel,
     response_description="The full libephemeris fixed-star catalog.",
     summary="List all available fixed stars",
 )
 async def get_fixed_stars_catalog(request: Request) -> JSONResponse:
     """
-    **GET** `/api/v6/fixed-stars/catalog`
+    **GET** `/api/v6.1/fixed-stars/catalog`
 
     Return the full fixed-star catalog from libephemeris. The list is
     process-stable (cached at first call) and identifies every star that

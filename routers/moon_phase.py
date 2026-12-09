@@ -1,7 +1,7 @@
 """
 Moon phase endpoints - detailed lunar phase data.
 
-Endpoints under /api/v6/moon-phase/*.
+Endpoints under /api/v6.1/moon-phase/*.
 
 Event times retain the subject-local offset when RFC 3339 can represent it.
 Historical offsets containing seconds are emitted as the exact UTC instant,
@@ -10,6 +10,7 @@ without rounding the offset or changing the subject's requested civil day.
 
 from logging import getLogger
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -33,13 +34,14 @@ from ..utils.router_utils import (
 
 logger = getLogger(__name__)
 
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/moon-phase", response_model=MoonPhaseResponseModel)
+@router.post("/moon-phase", response_model=MoonPhaseResponseModel)
 async def moon_phase(request_body: MoonPhaseRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon-phase`
+    **POST** `/api/v6.1/moon-phase`
 
     Returns detailed moon phase information for a specific date/time and location.
 
@@ -72,10 +74,10 @@ async def moon_phase(request_body: MoonPhaseRequestModel, request: Request) -> J
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/moon-phase/context", response_model=MoonPhaseContextResponseModel)
+@router.post("/moon-phase/context", response_model=MoonPhaseContextResponseModel)
 async def moon_phase_context(request_body: MoonPhaseRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon-phase/context`
+    **POST** `/api/v6.1/moon-phase/context`
 
     Returns detailed moon phase information with AI-optimized XML context.
 
@@ -104,10 +106,10 @@ async def moon_phase_context(request_body: MoonPhaseRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/moon-phase/now-utc", response_model=MoonPhaseResponseModel)
+@router.post("/moon-phase/now-utc", response_model=MoonPhaseResponseModel)
 async def moon_phase_now_utc(request_body: NowMoonPhaseRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon-phase/now-utc`
+    **POST** `/api/v6.1/moon-phase/now-utc`
 
     Returns detailed moon phase information for the current UTC moment at Greenwich.
 
@@ -158,10 +160,10 @@ async def moon_phase_now_utc(request_body: NowMoonPhaseRequestModel, request: Re
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/moon-phase/now-utc/context", response_model=MoonPhaseContextResponseModel)
+@router.post("/moon-phase/now-utc/context", response_model=MoonPhaseContextResponseModel)
 async def moon_phase_now_utc_context(request_body: NowMoonPhaseRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon-phase/now-utc/context`
+    **POST** `/api/v6.1/moon-phase/now-utc/context`
 
     Returns detailed moon phase information for the current UTC moment at Greenwich
     with AI-optimized XML context.

@@ -7,6 +7,7 @@ from functools import lru_cache
 from io import BytesIO
 from logging import getLogger
 from typing import Any, Callable, cast
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -31,7 +32,8 @@ from ..utils.logging_utils import log_request_with_body
 from ..config.settings import settings
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
 @lru_cache(maxsize=8)
@@ -46,10 +48,10 @@ def _ephemeris_factory_supports_fixed_stars(factory: object) -> bool:
         return False
 
 
-@router.post("/api/v6/ephemeris", response_model=EphemerisResponseModel, operation_id="advancedEphemeris")
+@router.post("/ephemeris", response_model=EphemerisResponseModel, operation_id="advancedEphemeris")
 async def ephemeris_data(request_body: EphemerisRequestModel, request: Request) -> Response:
     """
-    **POST** `/api/v6/ephemeris`
+    **POST** `/api/v6.1/ephemeris`
 
     Generate an ephemeris table with planetary positions and house cusps
     over a date range at configurable intervals.

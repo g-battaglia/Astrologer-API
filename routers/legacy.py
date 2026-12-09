@@ -7,7 +7,7 @@ They share canonical handlers and middleware but stay outside OpenAPI.
 from fastapi import FastAPI
 from fastapi.routing import APIRoute, iter_route_contexts
 
-PREFIX = "/api/v6"
+from ..config.version import API_PREFIX as PREFIX
 
 LEGACY_V6_PATHS = {
     # Predictive techniques and returns. Analysis and chart data are distinct.

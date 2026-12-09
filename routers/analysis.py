@@ -1,5 +1,6 @@
 """Analysis API endpoints."""
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import AspectsFactory, MidpointFactory, PlanetaryNodesFactory, to_context
@@ -10,13 +11,14 @@ from ..utils.logging_utils import log_request_with_body
 from ..utils.router_utils import build_subject, dump, handle_exception, resolve_active_points, run_heavy
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/analysis/planetary-nodes", response_model=PlanetaryNodesResponseModel, operation_id="advancedPlanetaryNodes")
+@router.post("/analysis/planetary-nodes", response_model=PlanetaryNodesResponseModel, operation_id="advancedPlanetaryNodes")
 async def planetary_nodes(request_body: PlanetaryNodesRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/planetary-nodes`
+    **POST** `/api/v6.1/analysis/planetary-nodes`
 
     Compute ascending/descending nodes and perihelion/aphelion for planets.
 
@@ -58,10 +60,10 @@ async def planetary_nodes(request_body: PlanetaryNodesRequestModel, request: Req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/analysis/midpoints", response_model=MidpointsResponseModel, operation_id="advancedMidpoints")
+@router.post("/analysis/midpoints", response_model=MidpointsResponseModel, operation_id="advancedMidpoints")
 async def midpoints(request_body: MidpointsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/midpoints`
+    **POST** `/api/v6.1/analysis/midpoints`
 
     Compute the full midpoint table for a chart, with each midpoint's
     longitude on the shorter arc, sign + position-within-sign, the 90°
@@ -114,10 +116,10 @@ async def midpoints(request_body: MidpointsRequestModel, request: Request) -> JS
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/analysis/declination-aspects", response_model=DeclinationAspectsResponseModel, operation_id="advancedDeclinationAspects")
+@router.post("/analysis/declination-aspects", response_model=DeclinationAspectsResponseModel, operation_id="advancedDeclinationAspects")
 async def declination_aspects(request_body: DeclinationAspectsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/declination-aspects`
+    **POST** `/api/v6.1/analysis/declination-aspects`
 
     Compute declination aspects (parallel / contra-parallel) within a single chart.
 
@@ -154,10 +156,10 @@ async def declination_aspects(request_body: DeclinationAspectsRequestModel, requ
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/analysis/declination-aspects/dual", response_model=DeclinationAspectsResponseModel, operation_id="advancedDeclinationAspectsDual")
+@router.post("/analysis/declination-aspects/dual", response_model=DeclinationAspectsResponseModel, operation_id="advancedDeclinationAspectsDual")
 async def dual_declination_aspects(request_body: DualDeclinationAspectsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/declination-aspects/dual`
+    **POST** `/api/v6.1/analysis/declination-aspects/dual`
 
     Compute declination aspects (parallel / contra-parallel) between two charts.
 
@@ -196,10 +198,10 @@ async def dual_declination_aspects(request_body: DualDeclinationAspectsRequestMo
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/analysis/midpoints/context", response_model=MidpointsContextResponseModel, operation_id="contextMidpoints")
+@router.post("/analysis/midpoints/context", response_model=MidpointsContextResponseModel, operation_id="contextMidpoints")
 async def midpoints_context(request_body: MidpointsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/analysis/midpoints/context`
+    **POST** `/api/v6.1/analysis/midpoints/context`
 
     Compute the midpoint table and return AI-optimized context.
     """

@@ -182,7 +182,7 @@ def register_advanced_tools(mcp: Any) -> None:
                 "status": "OK",
                 "solar_eclipses": solar,
                 "lunar_eclipses": lunar,
-                # REST parity (/api/v6/events/eclipses): echo the search
+                # REST parity (/api/v6.1/events/eclipses): echo the search
                 # location (null for a global search).
                 "latitude": getattr(result, "latitude", latitude),
                 "longitude": getattr(result, "longitude", longitude),
@@ -837,7 +837,7 @@ def register_advanced_tools(mcp: Any) -> None:
                 kwargs["max_aspects"] = max_aspects
 
             def _build_report_model():
-                # Mirrors the REST /api/v6/reports handler: a bare
+                # Mirrors the REST /api/v6.1/reports handler: a bare
                 # subject never renders an aspect table in kerykeion's
                 # ReportGenerator, so chart data is built whenever aspects are
                 # requested (or a chart_type is given).
@@ -892,7 +892,7 @@ def register_advanced_tools(mcp: Any) -> None:
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1078,7 +1078,7 @@ def register_advanced_tools(mcp: Any) -> None:
         show_degree_indicators: bool = True,
         show_aspect_icons: bool = True,
         custom_title: Optional[str] = None,
-        style: str = "classic",
+        style: str = "modern",
         glyph_size: str = "medium",
         show_zodiac_background_ring: bool = True,
         show_diurnality: bool = True,
@@ -1708,7 +1708,7 @@ def register_advanced_tools(mcp: Any) -> None:
         Returns ``moon_voc`` with is_void, moon_sign, next_sign, ingress /
         ingress_local, void_start / void_start_local, void_end / void_end_local,
         and last_aspect / next_aspect (each with planet, aspect, degrees, time,
-        time_local) — the same shape as the REST ``/api/v6/moon/void-of-course`` endpoint.
+        time_local) — the same shape as the REST ``/api/v6.1/moon/void-of-course`` endpoint.
         """
         try:
             # Mirror the REST MoonVocRequestModel validation: a sidereal_mode
@@ -1730,7 +1730,7 @@ def register_advanced_tools(mcp: Any) -> None:
                 sidereal_mode=sidereal_mode,
             )
 
-            # Same reshaping as the REST /api/v6/moon/void-of-course handler.
+            # Same reshaping as the REST /api/v6.1/moon/void-of-course handler.
             payload = _moon_voc_payload(model, ZoneInfo(timezone))
             return _strip_nulls(payload) if omit_nulls else payload
 
@@ -1758,7 +1758,7 @@ def register_advanced_tools(mcp: Any) -> None:
         the event does not occur (e.g. rise/set on polar day/night). Times are UTC
         ISO-8601 with ``_local`` companions (HH:MM for rise/set/noon, full ISO for
         twilight); ``day_length`` is "H:MM" — the same shape as the REST
-        ``/api/v6/sun/times`` endpoint.
+        ``/api/v6.1/sun/times`` endpoint.
         """
         try:
             model = await run_heavy(
@@ -1771,7 +1771,7 @@ def register_advanced_tools(mcp: Any) -> None:
                 tz_str=timezone,
             )
 
-            # Same reshaping as the REST /api/v6/sun/times handler.
+            # Same reshaping as the REST /api/v6.1/sun/times handler.
             payload = _sun_times_payload(model)
             return _strip_nulls(payload) if omit_nulls else payload
 
@@ -1804,7 +1804,7 @@ def register_advanced_tools(mcp: Any) -> None:
         Returns ``planetary_hours`` with day_ruler, current_index, current_ruler,
         current_is_day, sunrise/sunset/next_sunrise (UTC ISO-8601) and the 24
         ``hours`` (index, ruler, is_day, start, end) — the same shape as the REST
-        ``/api/v6/sun/planetary-hours`` endpoint.
+        ``/api/v6.1/sun/planetary-hours`` endpoint.
         """
         try:
             model = await run_heavy(
@@ -1819,7 +1819,7 @@ def register_advanced_tools(mcp: Any) -> None:
                 tz_str=timezone,
             )
 
-            # Same reshaping as the REST /api/v6/sun/planetary-hours handler.
+            # Same reshaping as the REST /api/v6.1/sun/planetary-hours handler.
             payload = _planetary_hours_payload(model)
             return _strip_nulls(payload) if omit_nulls else payload
 

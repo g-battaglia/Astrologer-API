@@ -9,6 +9,7 @@ this handler only adapts the request and serialises the resulting model.
 from logging import getLogger
 from zoneinfo import ZoneInfo
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -22,13 +23,14 @@ from ..utils.astronomy_payloads import _moon_voc_payload, _window_payload
 
 logger = getLogger(__name__)
 
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/moon/void-of-course", response_model=MoonVocResponseModel, operation_id="moonVoc")
+@router.post("/moon/void-of-course", response_model=MoonVocResponseModel, operation_id="moonVoc")
 async def moon_voc(request_body: MoonVocRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon/void-of-course`
+    **POST** `/api/v6.1/moon/void-of-course`
 
     Void-of-course Moon for a moment, computed by kerykeion's
     ``VoidOfCourseMoonFactory``. The Moon is *void of course* once it has perfected
@@ -59,10 +61,10 @@ async def moon_voc(request_body: MoonVocRequestModel, request: Request) -> JSONR
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/moon/void-of-course/windows", response_model=MoonVocWindowsResponseModel, operation_id="advancedMoonVocWindows")
+@router.post("/moon/void-of-course/windows", response_model=MoonVocWindowsResponseModel, operation_id="advancedMoonVocWindows")
 async def moon_voc_windows(request_body: MoonVocWindowsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/moon/void-of-course/windows`
+    **POST** `/api/v6.1/moon/void-of-course/windows`
 
     Every void-of-course Moon window intersecting a date range, computed by
     kerykeion's ``VoidOfCourseMoonFactory.from_iso_range``. Each window runs from

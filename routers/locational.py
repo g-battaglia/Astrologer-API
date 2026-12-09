@@ -1,6 +1,7 @@
 """Locational API endpoints."""
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -25,13 +26,14 @@ from ..utils.router_utils import (
 from ..utils.logging_utils import log_request_with_body
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/locational/relocated-chart", response_model=RelocatedChartResponseModel, operation_id="advancedRelocatedChart")
+@router.post("/locational/relocated-chart", response_model=RelocatedChartResponseModel, operation_id="advancedRelocatedChart")
 async def relocated_chart(request_body: RelocatedChartRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/locational/relocated-chart`
+    **POST** `/api/v6.1/locational/relocated-chart`
 
     Relocate a natal chart to a new geographic location.
     Preserves original planetary positions but recalculates houses and angles.
@@ -76,10 +78,10 @@ async def relocated_chart(request_body: RelocatedChartRequestModel, request: Req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/locational/astro-cartography", response_model=AstroCartographyResponseModel, operation_id="advancedAstroCartography")
+@router.post("/locational/astro-cartography", response_model=AstroCartographyResponseModel, operation_id="advancedAstroCartography")
 async def astro_cartography(request_body: AstroCartographyRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/locational/astro-cartography`
+    **POST** `/api/v6.1/locational/astro-cartography`
 
     Compute astro-cartography (ACG) planetary lines showing where planets cross
     ASC/DSC/MC/IC lines on the Earth's surface.

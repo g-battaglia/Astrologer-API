@@ -3,6 +3,7 @@
 import asyncio
 from datetime import datetime
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -50,7 +51,8 @@ from ..utils.occultation import (
 from ..utils.subject_kwargs import subject_factory_kwargs
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
 def _yearly_chunks(start_date: str, end_date: str) -> "list[tuple[str, str]]":
@@ -110,10 +112,10 @@ async def _scan_chunked(factory, attr: str, start_date: str, end_date: str, plan
     return items
 
 
-@router.post("/api/v6/events/eclipses", response_model=EclipseSearchResponseModel, operation_id="advancedEclipses")
+@router.post("/events/eclipses", response_model=EclipseSearchResponseModel, operation_id="advancedEclipses")
 async def eclipse_search(request_body: EclipseSearchRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/eclipses`
+    **POST** `/api/v6.1/events/eclipses`
 
     Search for upcoming solar and lunar eclipses, either globally or for a specific location.
 
@@ -161,10 +163,10 @@ async def eclipse_search(request_body: EclipseSearchRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/lunations", response_model=LunationsResponseModel, operation_id="advancedLunations")
+@router.post("/events/lunations", response_model=LunationsResponseModel, operation_id="advancedLunations")
 async def lunations(request_body: LunationsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/lunations`
+    **POST** `/api/v6.1/events/lunations`
 
     Find lunations (New Moon, First Quarter, Full Moon, Last Quarter) within a
     date range, ordered chronologically, each with the Sun and Moon zodiac
@@ -201,10 +203,10 @@ async def lunations(request_body: LunationsRequestModel, request: Request) -> JS
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/retrograde-stations", response_model=RetrogradeStationsResponseModel, operation_id="advancedRetrogradeStations")
+@router.post("/events/retrograde-stations", response_model=RetrogradeStationsResponseModel, operation_id="advancedRetrogradeStations")
 async def retrograde_stations(request_body: RetrogradeStationsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/retrograde-stations`
+    **POST** `/api/v6.1/events/retrograde-stations`
 
     Find planetary retrograde/direct stations (motion reversals) within a date
     range, ordered chronologically, each with the zodiac position at the station.
@@ -241,10 +243,10 @@ async def retrograde_stations(request_body: RetrogradeStationsRequestModel, requ
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/sign-ingresses", response_model=SignIngressesResponseModel, operation_id="advancedSignIngresses")
+@router.post("/events/sign-ingresses", response_model=SignIngressesResponseModel, operation_id="advancedSignIngresses")
 async def sign_ingresses(request_body: SignIngressesRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/sign-ingresses`
+    **POST** `/api/v6.1/events/sign-ingresses`
 
     Find zodiac sign ingresses (30 degree boundary crossings) within a date
     range, ordered chronologically. Retrograde re-entries are included.
@@ -281,10 +283,10 @@ async def sign_ingresses(request_body: SignIngressesRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/mundane-aspects", response_model=MundaneAspectsResponseModel, operation_id="advancedMundaneAspects")
+@router.post("/events/mundane-aspects", response_model=MundaneAspectsResponseModel, operation_id="advancedMundaneAspects")
 async def mundane_aspects(request_body: MundaneAspectsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/mundane-aspects`
+    **POST** `/api/v6.1/events/mundane-aspects`
 
     Find every exact mundane (transiting-to-transiting) aspect within a date
     range — the *aspectarian* of a printed astrological calendar — ordered
@@ -326,10 +328,10 @@ async def mundane_aspects(request_body: MundaneAspectsRequestModel, request: Req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/planetary-phenomena", response_model=PlanetaryPhenomenaResponseModel, operation_id="advancedPlanetaryPhenomena")
+@router.post("/events/planetary-phenomena", response_model=PlanetaryPhenomenaResponseModel, operation_id="advancedPlanetaryPhenomena")
 async def planetary_phenomena(request_body: PlanetaryPhenomenaRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/planetary-phenomena`
+    **POST** `/api/v6.1/events/planetary-phenomena`
 
     Compute observational phenomena (phase angle, elongation, magnitude, morning/evening star)
     for planets at a given moment.
@@ -382,10 +384,10 @@ async def planetary_phenomena(request_body: PlanetaryPhenomenaRequestModel, requ
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/heliacal-events", response_model=HeliacalEventsResponseModel, operation_id="advancedHeliacalEvents")
+@router.post("/events/heliacal-events", response_model=HeliacalEventsResponseModel, operation_id="advancedHeliacalEvents")
 async def heliacal_events(request_body: HeliacalEventsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/heliacal-events`
+    **POST** `/api/v6.1/events/heliacal-events`
 
     Search for heliacal rising/setting events (first/last visibility) for planets and stars.
 
@@ -445,10 +447,10 @@ async def heliacal_events(request_body: HeliacalEventsRequestModel, request: Req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/occultations", response_model=OccultationSearchResponseModel, operation_id="advancedOccultations")
+@router.post("/events/occultations", response_model=OccultationSearchResponseModel, operation_id="advancedOccultations")
 async def occultation_search(request_body: OccultationSearchRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/occultations`
+    **POST** `/api/v6.1/events/occultations`
 
     Search for lunar occultations of a planet, visible from the observer location.
 
@@ -498,10 +500,10 @@ async def occultation_search(request_body: OccultationSearchRequestModel, reques
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/events/occultations/global", response_model=OccultationSearchResponseModel, operation_id="advancedOccultationsGlobal")
+@router.post("/events/occultations/global", response_model=OccultationSearchResponseModel, operation_id="advancedOccultationsGlobal")
 async def occultation_search_global(request_body: OccultationSearchRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/events/occultations/global`
+    **POST** `/api/v6.1/events/occultations/global`
 
     Search for lunar occultations of a planet globally (not location-specific).
 

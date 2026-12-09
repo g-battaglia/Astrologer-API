@@ -1,10 +1,11 @@
 """
 Chart data endpoints - JSON data only.
 
-All endpoints that return chart data without SVG rendering via /api/v6/chart-data/*.
+All endpoints that return chart data without SVG rendering via /api/v6.1/chart-data/*.
 """
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -42,13 +43,14 @@ from ..utils.logging_utils import log_request_with_body
 from kerykeion.schemas import KerykeionException
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/subject", response_model=SubjectResponseModel)
+@router.post("/subject", response_model=SubjectResponseModel)
 async def subject_data(birth_data_request: BirthDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/subject`
+    **POST** `/api/v6.1/subject`
 
     Builds and returns an astrological subject.
 
@@ -74,10 +76,10 @@ async def subject_data(birth_data_request: BirthDataRequestModel, request: Reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/now/subject", response_model=SubjectResponseModel)
+@router.post("/now/subject", response_model=SubjectResponseModel)
 async def now_subject(request_body: NowSubjectRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/now/subject`
+    **POST** `/api/v6.1/now/subject`
 
     Returns an astrological subject for the current UTC time at Greenwich.
 
@@ -105,10 +107,10 @@ async def now_subject(request_body: NowSubjectRequestModel, request: Request) ->
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/compatibility-score", response_model=CompatibilityScoreResponseModel)
+@router.post("/compatibility-score", response_model=CompatibilityScoreResponseModel)
 async def compatibility_score(request_body: SynastryChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/compatibility-score`
+    **POST** `/api/v6.1/compatibility-score`
 
     Calculates Ciro Discepolo compatibility score between two subjects.
 
@@ -142,7 +144,7 @@ async def compatibility_score(request_body: SynastryChartDataRequestModel, reque
             # that disables it can never succeed — reject it as a client error (400)
             # rather than letting the downstream None surface as a 500.
             if not request_body.include_relationship_score:
-                raise KerykeionException("include_relationship_score must be true for /compatibility-score. Use /api/v6/chart-data/synastry if you only need the chart.")
+                raise KerykeionException("include_relationship_score must be true for /compatibility-score. Use /api/v6.1/chart-data/synastry if you only need the chart.")
 
             chart_data = await run_heavy(create_synastry_chart_data, request_body)
 
@@ -166,10 +168,10 @@ async def compatibility_score(request_body: SynastryChartDataRequestModel, reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart-data/birth-chart", response_model=ChartDataResponseModel)
+@router.post("/chart-data/birth-chart", response_model=ChartDataResponseModel)
 async def natal_chart_data(request_body: BirthChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/birth-chart`
+    **POST** `/api/v6.1/chart-data/birth-chart`
 
     Returns full natal chart data without SVG rendering.
 
@@ -197,10 +199,10 @@ async def natal_chart_data(request_body: BirthChartDataRequestModel, request: Re
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart-data/synastry", response_model=ChartDataResponseModel)
+@router.post("/chart-data/synastry", response_model=ChartDataResponseModel)
 async def synastry_chart_data(request_body: SynastryChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/synastry`
+    **POST** `/api/v6.1/chart-data/synastry`
 
     Returns synastry chart data comparing two subjects; no SVG rendering.
 
@@ -228,10 +230,10 @@ async def synastry_chart_data(request_body: SynastryChartDataRequestModel, reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart-data/composite", response_model=ChartDataResponseModel)
+@router.post("/chart-data/composite", response_model=ChartDataResponseModel)
 async def composite_chart_data(request_body: CompositeChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/composite`
+    **POST** `/api/v6.1/chart-data/composite`
 
     Returns midpoint composite chart data (no SVG rendering).
 
@@ -258,10 +260,10 @@ async def composite_chart_data(request_body: CompositeChartDataRequestModel, req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart-data/transit", response_model=ChartDataResponseModel)
+@router.post("/chart-data/transit", response_model=ChartDataResponseModel)
 async def transit_chart_data(request_body: TransitChartDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/transit`
+    **POST** `/api/v6.1/chart-data/transit`
 
     Returns transit analysis data (current/selected transits to natal chart), no SVG.
 
@@ -291,10 +293,10 @@ async def transit_chart_data(request_body: TransitChartDataRequestModel, request
 
 
 
-@router.post("/api/v6/chart-data/solar-return", response_model=ChartDataResponseModel)
+@router.post("/chart-data/solar-return", response_model=ChartDataResponseModel)
 async def solar_return_data(request_body: PlanetaryReturnDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/solar-return`
+    **POST** `/api/v6.1/chart-data/solar-return`
 
     Calculates the solar return for a given year/month/instant and returns data only.
 
@@ -322,10 +324,10 @@ async def solar_return_data(request_body: PlanetaryReturnDataRequestModel, reque
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/chart-data/lunar-return", response_model=ChartDataResponseModel)
+@router.post("/chart-data/lunar-return", response_model=ChartDataResponseModel)
 async def lunar_return_data(request_body: PlanetaryReturnDataRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/chart-data/lunar-return`
+    **POST** `/api/v6.1/chart-data/lunar-return`
 
     Calculates the lunar return and returns data only.
 

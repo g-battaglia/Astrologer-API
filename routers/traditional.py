@@ -1,6 +1,7 @@
 """Traditional API endpoints."""
 
 from logging import getLogger
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import (
@@ -30,13 +31,14 @@ from ..utils.router_utils import (
 from ..utils.logging_utils import log_request_with_body
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
-@router.post("/api/v6/traditional/zodiacal-releasing", response_model=ZodiacalReleasingResponseModel, operation_id="advancedZodiacalReleasing")
+@router.post("/traditional/zodiacal-releasing", response_model=ZodiacalReleasingResponseModel, operation_id="advancedZodiacalReleasing")
 async def zodiacal_releasing(request_body: ZodiacalReleasingRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/traditional/zodiacal-releasing`
+    **POST** `/api/v6.1/traditional/zodiacal-releasing`
 
     Compute zodiacal releasing (aphesis) from the Part of Fortune or Spirit.
     Periods unfold from the lot's sign in zodiacal order — each sign ruling for
@@ -81,10 +83,10 @@ async def zodiacal_releasing(request_body: ZodiacalReleasingRequestModel, reques
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/traditional/profections", response_model=ProfectionsResponseModel, operation_id="advancedProfections")
+@router.post("/traditional/profections", response_model=ProfectionsResponseModel, operation_id="advancedProfections")
 async def profections(request_body: ProfectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/traditional/profections`
+    **POST** `/api/v6.1/traditional/profections`
 
     Compute annual profections — the Hellenistic year-lord technique. Each
     completed year of life activates one house counted from the Ascendant
@@ -126,10 +128,10 @@ async def profections(request_body: ProfectionsRequestModel, request: Request) -
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/traditional/firdaria", response_model=FirdariaResponseModel, operation_id="advancedFirdaria")
+@router.post("/traditional/firdaria", response_model=FirdariaResponseModel, operation_id="advancedFirdaria")
 async def firdaria(request_body: FirdariaRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/traditional/firdaria`
+    **POST** `/api/v6.1/traditional/firdaria`
 
     Compute the firdaria (Persian time-lord) periods. Life divides into a
     fixed 75-year sequence of planetary periods whose order depends on the
@@ -172,10 +174,10 @@ async def firdaria(request_body: FirdariaRequestModel, request: Request) -> JSON
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/traditional/horary-indicators", response_model=HoraryIndicatorsResponseModel, operation_id="advancedHoraryIndicators")
+@router.post("/traditional/horary-indicators", response_model=HoraryIndicatorsResponseModel, operation_id="advancedHoraryIndicators")
 async def horary_indicators(request_body: HoraryIndicatorsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/traditional/horary-indicators`
+    **POST** `/api/v6.1/traditional/horary-indicators`
 
     Assemble horary significators and the classical considerations before
     judgment for a question chart: the querent's (1st house) and quesited's

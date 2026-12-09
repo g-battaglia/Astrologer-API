@@ -14,7 +14,7 @@ import os
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-BASE_URL = "https://astrologer.p.rapidapi.com/api/v6"
+BASE_URL = "https://astrologer.p.rapidapi.com/api/v6.1"
 
 
 class AstrologerError(RuntimeError):
@@ -59,7 +59,7 @@ Call `call_astrologer("/now/subject", {})` for current UTC subject data. Socket/
 For a server runtime with `fetch` and `AbortSignal.timeout`, such as Node.js 20+. Do not ship this function with a real key in browser JavaScript.
 
 ```javascript
-const BASE_URL = "https://astrologer.p.rapidapi.com/api/v6";
+const BASE_URL = "https://astrologer.p.rapidapi.com/api/v6.1";
 
 class AstrologerError extends Error {
   constructor(status, payload, retryAfter) {

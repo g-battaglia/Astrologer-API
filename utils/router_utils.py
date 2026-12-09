@@ -459,7 +459,7 @@ RENDERING_FIELD_DEFAULTS: dict[str, Any] = {
     "show_degree_indicators": True,
     "show_aspect_icons": True,
     "custom_title": None,
-    "style": "classic",
+    "style": "modern",
     "glyph_size": "medium",
     "show_zodiac_background_ring": True,
     "double_chart_aspect_grid_type": "list",

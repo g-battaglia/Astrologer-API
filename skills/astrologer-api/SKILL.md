@@ -9,14 +9,14 @@ Use this skill for the public RapidAPI catalogue. It covers the 31 endpoints bel
 
 ## Connection
 
-- Base URL: `https://astrologer.p.rapidapi.com/api/v6`
+- Base URL: `https://astrologer.p.rapidapi.com/api/v6.1`
 - All listed endpoints use `POST` with a JSON body, including current-time endpoints.
 - Headers: `X-RapidAPI-Key`, `X-RapidAPI-Host: astrologer.p.rapidapi.com`, and `Content-Type: application/json`.
 - Read the consumer key from the caller's environment or existing secret store. Keep it on the application's server; never embed it in browser code, examples or logs.
 - The consumer key is not the provider's proxy secret. A client only needs the consumer key.
 - Obtain a key through the [subscription page](https://www.kerykeion.net/astrologer-api/subscribe). Account changes and purchases remain the user's decision.
 
-The [playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) provides schemas and examples. For these routes select version 6.0.0. Older guides using `/api/v5` describe a different contract; do not copy their field aliases into new requests.
+The [playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) provides schemas and examples. For these routes select version 6.1.0. Older guides using `/api/v5` describe a different contract; do not copy their field aliases into new requests.
 
 ## Select an endpoint
 
@@ -70,7 +70,7 @@ Read the relevant sections for the requested feature. The examples are complete 
 
 Keep `subject` (or both subjects) first in examples, then computation settings, then rendering options. Inside a subject show name, date, time and location before advanced settings.
 
-### POST /api/v6/chart/birth-chart
+### POST /api/v6.1/chart/birth-chart
 
 ```json
 {
@@ -103,4 +103,4 @@ For `/chart-data/birth-chart` or `/context/birth-chart`, use the same subject an
 - Require HTTP 200 and `status: "OK"`, then check the payload needed by the feature: SVG, chart data, XML, Moon data, Sun times or dominants. Do not mistake an empty successful response for a working integration.
 - Handle 422 by fixing the body, 401/403 by checking credentials and subscription, and 429/503 with bounded retries that respect `Retry-After`. Do not silently change plans or loop indefinitely.
 
-Use the [API README](https://github.com/g-battaglia/Astrologer-API/blob/v6/README.md) and the endpoint's playground schema for additional fields. Test connectivity with a synthetic subject before sending real birth details.
+Use the [API README](https://github.com/g-battaglia/Astrologer-API/blob/v6.1/README.md) and the endpoint's playground schema for additional fields. Test connectivity with a synthetic subject before sending real birth details.

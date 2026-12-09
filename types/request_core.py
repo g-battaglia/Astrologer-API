@@ -381,7 +381,7 @@ def _normalize_active_fixed_stars(value: Optional[list]) -> Optional[list]:
     if unknown:
         preview = ", ".join(unknown[:5])
         suffix = " …" if len(unknown) > 5 else ""
-        raise ValueError(f"Unknown active_fixed_stars: {preview}{suffix}. Use GET /api/v6/fixed-stars/catalog to discover valid star names.")
+        raise ValueError(f"Unknown active_fixed_stars: {preview}{suffix}. Use GET /api/v6.1/fixed-stars/catalog to discover valid star names.")
     # Symmetry with active_points: canonicalize to the catalog name, then reject
     # duplicates. Without this, distinct spellings of one star (e.g. "Sirius" and
     # "sirius", or "Deneb Algedi" and "Deneb_Algedi") slip through and are each
@@ -606,7 +606,7 @@ class SubjectModel(AbstractBaseSubjectModel):
     )
     active_fixed_stars: Optional[list[str]] = Field(
         default=None,
-        description="Fixed star names to compute from the libephemeris catalog (no automatic defaults, max 60, no duplicates). Use `GET /api/v6/fixed-stars/catalog` to discover available names; an unknown name is a 422.",
+        description="Fixed star names to compute from the libephemeris catalog (no automatic defaults, max 60, no duplicates). Use `GET /api/v6.1/fixed-stars/catalog` to discover available names; an unknown name is a 422.",
         examples=[["Rigel", "Sirius", "Vega", "Vindemiatrix"]],
     )
 
@@ -775,7 +775,7 @@ class ChartRenderingMixin(ChartDataConfigurationMixin):
         examples=["Custom Chart Title"],
     )
     style: KerykeionChartStyle = Field(
-        default="classic",
+        default="modern",
         description="Chart rendering style: 'classic' (traditional wheel) or 'modern' (concentric rings).",
         examples=list(get_args(KerykeionChartStyle)),
     )

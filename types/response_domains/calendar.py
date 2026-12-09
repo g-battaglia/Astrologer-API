@@ -26,11 +26,11 @@ class CalendarDayModel(BaseModel):
     date: str = Field(description="Civil date (YYYY-MM-DD) in the request timezone.")
     sun_times: Optional[dict] = Field(
         default=None,
-        description="Sun-times payload for the date (same shape as /api/v6/sun/times), or null when unavailable.",
+        description="Sun-times payload for the date (same shape as /api/v6.1/sun/times), or null when unavailable.",
     )
     planetary_hours: Optional[dict] = Field(
         default=None,
-        description="Planetary-hours payload for the date (same shape as /api/v6/sun/planetary-hours), or null when unavailable (e.g. polar day/night).",
+        description="Planetary-hours payload for the date (same shape as /api/v6.1/sun/planetary-hours), or null when unavailable (e.g. polar day/night).",
     )
 
 

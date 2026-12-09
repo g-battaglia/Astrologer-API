@@ -1,5 +1,6 @@
 """Predictive API endpoints."""
 
+from ..config.version import API_PREFIX
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from kerykeion import ChartDataFactory, PTOLEMAIC_ASPECTS, PrimaryDirectionsFactory, SecondaryProgressionFactory, SolarArcFactory, to_context
@@ -19,7 +20,8 @@ from ..utils.logging_utils import log_request_with_body
 from ..utils.router_utils import EXTENDED_RENDERING_FIELDS, RENDERING_FIELD_DEFAULTS, build_subject, dump, handle_exception, run_heavy
 
 logger = getLogger(__name__)
-router = APIRouter()
+
+router = APIRouter(prefix=API_PREFIX)
 
 
 def _predictive_active_aspects(aspect_orb: float, aspects: "list[str] | None") -> "list[dict]":
@@ -50,7 +52,7 @@ def _render_progression_chart_payload(chart_data, request_body) -> dict:
         chart_data,
         theme=request_body.theme or "classic",
         transparent_background=request_body.transparent_background,
-        style=getattr(request_body, "style", "classic"),
+        style=getattr(request_body, "style", "modern"),
         show_zodiac_background_ring=getattr(request_body, "show_zodiac_background_ring", True),
         **extended,
     )
@@ -65,10 +67,10 @@ def _render_progression_chart_payload(chart_data, request_body) -> dict:
     }
 
 
-@router.post("/api/v6/predictive/primary-directions/analysis", response_model=PrimaryDirectionsResponseModel, operation_id="advancedPrimaryDirections")
+@router.post("/predictive/primary-directions/analysis", response_model=PrimaryDirectionsResponseModel, operation_id="advancedPrimaryDirections")
 async def primary_directions(request_body: PrimaryDirectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/primary-directions/analysis`
+    **POST** `/api/v6.1/predictive/primary-directions/analysis`
 
     Compute primary directions using the Placidus semi-arc method.
 
@@ -111,13 +113,13 @@ async def primary_directions(request_body: PrimaryDirectionsRequestModel, reques
 
 
 @router.post(
-    "/api/v6/predictive/secondary-progressions/analysis",
+    "/predictive/secondary-progressions/analysis",
     response_model=SecondaryProgressionsResponseModel,
     operation_id="advancedSecondaryProgressions",
 )
 async def secondary_progressions(request_body: SecondaryProgressionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/secondary-progressions/analysis`
+    **POST** `/api/v6.1/predictive/secondary-progressions/analysis`
 
     Compute the day-for-a-year secondary-progressed chart for a target
     moment. The mapping is `progressed_days = (target − birth) /
@@ -183,13 +185,13 @@ async def secondary_progressions(request_body: SecondaryProgressionsRequestModel
 
 
 @router.post(
-    "/api/v6/predictive/solar-arc-directions/analysis",
+    "/predictive/solar-arc-directions/analysis",
     response_model=SolarArcDirectionsResponseModel,
     operation_id="advancedSolarArcDirections",
 )
 async def solar_arc_directions(request_body: SolarArcDirectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/solar-arc-directions/analysis`
+    **POST** `/api/v6.1/predictive/solar-arc-directions/analysis`
 
     Compute the solar arc and the directed-to-natal aspect picture for
     a target moment. The progressed Sun's longitude minus the natal
@@ -233,10 +235,10 @@ async def solar_arc_directions(request_body: SolarArcDirectionsRequestModel, req
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/secondary-progressions/chart", response_model=ProgressionChartResponseModel, operation_id="chartSecondaryProgressions")
+@router.post("/predictive/secondary-progressions/chart", response_model=ProgressionChartResponseModel, operation_id="chartSecondaryProgressions")
 async def secondary_progressions_chart(request_body: SecondaryProgressionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/secondary-progressions/chart`
+    **POST** `/api/v6.1/predictive/secondary-progressions/chart`
 
     Compute the progressed chart and render a biwheel SVG (natal inner,
     progressed outer).
@@ -294,10 +296,10 @@ async def secondary_progressions_chart(request_body: SecondaryProgressionsReques
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/solar-arc-directions/chart", response_model=ProgressionChartResponseModel, operation_id="chartSolarArcDirections")
+@router.post("/predictive/solar-arc-directions/chart", response_model=ProgressionChartResponseModel, operation_id="chartSolarArcDirections")
 async def solar_arc_chart(request_body: SolarArcDirectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/solar-arc-directions/chart`
+    **POST** `/api/v6.1/predictive/solar-arc-directions/chart`
 
     Compute the solar arc directions and render a biwheel SVG (natal
     inner ring, directed outer ring). Houses and angles stay on the
@@ -355,10 +357,10 @@ async def solar_arc_chart(request_body: SolarArcDirectionsRequestModel, request:
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/secondary-progressions/data", response_model=ChartDataResponseModel, operation_id="chartDataSecondaryProgressions")
+@router.post("/predictive/secondary-progressions/data", response_model=ChartDataResponseModel, operation_id="chartDataSecondaryProgressions")
 async def secondary_progressions_chart_data(request_body: SecondaryProgressionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/secondary-progressions/data`
+    **POST** `/api/v6.1/predictive/secondary-progressions/data`
 
     Compute the progressed chart data (no SVG rendering).
 
@@ -416,10 +418,10 @@ async def secondary_progressions_chart_data(request_body: SecondaryProgressionsR
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/secondary-progressions/context", response_model=SecondaryProgressionsContextResponseModel, operation_id="contextSecondaryProgressions")
+@router.post("/predictive/secondary-progressions/context", response_model=SecondaryProgressionsContextResponseModel, operation_id="contextSecondaryProgressions")
 async def secondary_progressions_context(request_body: SecondaryProgressionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/secondary-progressions/context`
+    **POST** `/api/v6.1/predictive/secondary-progressions/context`
 
     Compute the day-for-a-year progressed chart and return AI-optimized context.
 
@@ -459,10 +461,10 @@ async def secondary_progressions_context(request_body: SecondaryProgressionsRequ
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/solar-arc-directions/context", response_model=SolarArcContextResponseModel, operation_id="contextSolarArcDirections")
+@router.post("/predictive/solar-arc-directions/context", response_model=SolarArcContextResponseModel, operation_id="contextSolarArcDirections")
 async def solar_arc_context(request_body: SolarArcDirectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/solar-arc-directions/context`
+    **POST** `/api/v6.1/predictive/solar-arc-directions/context`
 
     Compute solar arc directions and return AI-optimized context.
     """
@@ -494,10 +496,10 @@ async def solar_arc_context(request_body: SolarArcDirectionsRequestModel, reques
         return await handle_exception(exc, request)
 
 
-@router.post("/api/v6/predictive/primary-directions/context", response_model=PrimaryDirectionsContextResponseModel, operation_id="contextPrimaryDirections")
+@router.post("/predictive/primary-directions/context", response_model=PrimaryDirectionsContextResponseModel, operation_id="contextPrimaryDirections")
 async def primary_directions_context(request_body: PrimaryDirectionsRequestModel, request: Request) -> JSONResponse:
     """
-    **POST** `/api/v6/predictive/primary-directions/context`
+    **POST** `/api/v6.1/predictive/primary-directions/context`
 
     Compute primary directions and return AI-optimized context.
     """
