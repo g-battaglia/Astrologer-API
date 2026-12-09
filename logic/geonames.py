@@ -1,3 +1,4 @@
+from app.config.settings import settings
 """
     This is part of Astrologer API (C) 2023 Giacomo Battaglia
 """
@@ -18,11 +19,11 @@ class Geonames:
         self,
         city_letters: str,
         country_code: str,
-        geonames_username: str = "g.battaglia",
+        geonames_username: str | None = None,
     ):
         self.city_letters = city_letters
         self.country_code = country_code
-        self.geonames_username = geonames_username
+        self.geonames_username = geonames_username or settings.geonames_username
         self.base_url = "http://api.geonames.org/searchJSON"
         self.session = CachedSession(cache_name="cache/geonames_cache", backend="sqlite", expire_after=86400)
 

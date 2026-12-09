@@ -16,6 +16,10 @@ class RapidApiMiddleware:
         self.www_redirect = www_redirect
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        # Provider readiness and ASGI lifespan contain no subscriber data.
+        if scope['type'] == 'lifespan' or (scope['type'] == 'http' and scope.get('path') == '/ready' and scope.get('method') == 'GET'):
+            await self.app(scope, receive, send)
+            return
         headers = Headers(scope=scope)
         host = headers.get("X-RapidAPI-Proxy-Secret", "").split(":")[0]
         is_valid_key = False

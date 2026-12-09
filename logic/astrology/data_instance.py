@@ -1,10 +1,11 @@
+from app.config.settings import settings
 """
     This is part of Astrologer API (C) 2023 Giacomo Battaglia
 """
 
 import html
 from logging import getLogger
-from kerykeion import KrInstance, MakeSvgInstance, RelationshipScore
+from app.kerykeion import KrInstance, MakeSvgInstance, RelationshipScore
 from pathlib import Path
 from logging import getLogger
 from .utils import filtrateAndGetDict
@@ -45,7 +46,7 @@ class DataInstanceV2:
             lat=lat,
             city=html.escape(city),
             tz_str=html.escape(tz),
-            geonames_username="g.battaglia",
+            geonames_username=settings.geonames_username,
         )
         # The SVG renderer reads the model directly, before JSON serialization.
         # Preserve its Pydantic 1 integer lunar-phase input on Pydantic 2.

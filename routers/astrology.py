@@ -1,3 +1,4 @@
+from app.config.settings import settings
 """
     This is part of Astrologer API (C) 2023 Giacomo Battaglia
 """
@@ -6,7 +7,8 @@
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from logging import getLogger
-from kerykeion import KrInstance
+from datetime import datetime, timezone
+from app.kerykeion import KrInstance
 from requests import get
 
 from ..models.requests import SubjectModel, TransitModel
@@ -36,8 +38,18 @@ async def get_now(request: Request) -> JSONResponse:
     try:
         # On some Cloud providers, the time is not set correctly, so we need to get the current UTC time from the time API
         logger.debug("Getting current UTC time from the time API")
-        datetime_dict = get("https://timeapi.io/api/Time/current/zone?timeZone=UTC").json()
-        logger.debug(f"Current UTC time: {datetime_dict}")
+        try:
+            response = get("https://timeapi.io/api/Time/current/zone?timeZone=UTC", timeout=5)
+            response.raise_for_status()
+            payload = response.json()
+            # Validate the upstream time before it reaches the chart engine.
+            utc = datetime(*(int(payload[key]) for key in ('year', 'month', 'day', 'hour', 'minute')), tzinfo=timezone.utc)
+        except Exception:
+            # Railway hosts have a UTC system clock. A transient upstream
+            # error must not prevent the current chart from being calculated.
+            logger.warning('External UTC clock unavailable; using system UTC')
+            utc = datetime.now(timezone.utc)
+        datetime_dict = {key: getattr(utc, key) for key in ('year', 'month', 'day', 'hour', 'minute')}
 
         kr_object = KrInstance(
             city="GMT",
@@ -50,7 +62,7 @@ async def get_now(request: Request) -> JSONResponse:
             day=datetime_dict["day"],
             hour=datetime_dict["hour"],
             minute=datetime_dict["minute"],
-            geonames_username="g.battaglia"
+            geonames_username=settings.geonames_username
         )
 
         response_dict = {"status": "OK", "warning": DEPRECATION_WARNING, "data": filtrateAndGetDict(kr_object)}

@@ -1,3 +1,4 @@
+from app.config.settings import settings
 """
     This is part of Astrologer API (C) 2023 Giacomo Battaglia
 """
@@ -26,7 +27,7 @@ async def get_city_data(CityInitial: GeoCity, request: Request):
     try:
         write_response_to_log(20, request, "Getting city data")
 
-        geoname = Geonames(CityInitial.city, CityInitial.country, "g.battaglia")
+        geoname = Geonames(CityInitial.city, CityInitial.country, settings.geonames_username)
         city_list = geoname.get_serialized_city_data()
 
         if not city_list:
