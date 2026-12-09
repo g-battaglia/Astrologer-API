@@ -216,9 +216,11 @@ def get_axial_house(axis_degree: float, houses_degree_ut_list: list) -> Houses:
     can differ by a few binary64 ULPs. Resolve only numerical coincidence
     (1e-10 degree); leave noncoincident axes and planetary positions alone.
     """
-    for index, cusp in enumerate(houses_degree_ut_list):
+    for cusp in houses_degree_ut_list:
         if abs((axis_degree - cusp + 180) % 360 - 180) <= 1e-10:
-            return get_args(Houses)[index]
+            # Keep the existing interval validation. In particular, snapping
+            # must not turn an invalid polar house sequence into a success.
+            return get_planet_house(cusp, houses_degree_ut_list)
     return get_planet_house(axis_degree, houses_degree_ut_list)
 
 
