@@ -452,3 +452,8 @@ This guarantees full transparency and complete licensing compliance, leaving no 
 
 Need help or have feedback? Reach us at:
 [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com)  
+
+
+## Version 4 calculation engine update
+
+The v4 API retains its original request models, endpoints and chart rendering with a LibEphemeris-based adaptation of Kerykeion 4.26.2. Swiss Ephemeris is no longer a serving dependency. The original attribution and license terms above are preserved.
