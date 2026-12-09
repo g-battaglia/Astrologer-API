@@ -24,7 +24,7 @@ class Geonames:
         self.city_letters = city_letters
         self.country_code = country_code
         self.geonames_username = geonames_username or settings.geonames_username
-        self.base_url = "http://api.geonames.org/searchJSON"
+        self.base_url = "https://secure.geonames.org/searchJSON"
         self.session = CachedSession(cache_name="cache/geonames_cache", backend="sqlite", expire_after=86400)
 
     def __request_geoname_data(self) -> list:
@@ -40,14 +40,15 @@ class Geonames:
         }
 
         prepared_request = requests.Request("GET", self.base_url, params=params).prepare()
-        logger.info(f"Requesting data from geonames api:\n{prepared_request.url}")
+        logger.info("Requesting city data from GeoNames")
 
         try:
-            response = self.session.send(prepared_request)
+            # Bound upstream failures without blocking the API indefinitely.
+            response = self.session.send(prepared_request, timeout=(5, 10))
             data = response.json()
 
         except Exception as e:
-            logger.error(f"Error: {e}")
+            logger.error("GeoNames request failed: %s", type(e).__name__)
 
             return []
 
