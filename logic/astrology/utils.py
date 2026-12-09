@@ -1,4 +1,4 @@
-from app.kerykeion import KrInstance
+from kerykeion import KrInstance
 from json import loads
 
 

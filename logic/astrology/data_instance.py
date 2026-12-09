@@ -5,7 +5,7 @@ from app.config.settings import settings
 
 import html
 from logging import getLogger
-from app.kerykeion import KrInstance, MakeSvgInstance, RelationshipScore
+from kerykeion import KrInstance, MakeSvgInstance, RelationshipScore
 from pathlib import Path
 from logging import getLogger
 from .utils import filtrateAndGetDict

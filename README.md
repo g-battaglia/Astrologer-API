@@ -147,4 +147,4 @@ Astrologer API is a project by Giacomo Battaglia, it's based on Kerykeion, which
 
 ## Version 3 update
 
-The v3 API retains the original endpoints and chart formats, using LibEphemeris as its calculation engine and an adapted Kerykeion 3.4.4 implementation. The examples above are retained from the original documentation; the astrology endpoints for this version use `/api/v3/` rather than `/api/v2/`, and city lookup uses `/api/v1/city-data`. Swiss Ephemeris is no longer a runtime dependency. The original copyright and license attribution above is preserved.
+The v3 API retains the original endpoints and chart formats, using LibEphemeris as its calculation engine and Kerykeion 3.5.0 installed from PyPI. The examples above are retained from the original documentation; the astrology endpoints for this version use `/api/v3/` rather than `/api/v2/`, and city lookup uses `/api/v1/city-data`. Swiss Ephemeris is no longer a runtime dependency. The original copyright and license attribution above is preserved.

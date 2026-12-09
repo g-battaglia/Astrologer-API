@@ -8,7 +8,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from logging import getLogger
 from datetime import datetime, timezone
-from app.kerykeion import KrInstance
+from kerykeion import KrInstance
 from requests import get
 
 from ..models.requests import SubjectModel, TransitModel

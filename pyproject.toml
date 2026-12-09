@@ -38,6 +38,7 @@ dependencies = [
   "url-normalize==4.0.0",
   "urllib3==2.8.0",
   "uvicorn==0.55.0",
+  "kerykeion==3.5.0",
   "libephemeris==4.1.0",
   "numpy==2.5.5"
 ]
@@ -46,8 +47,6 @@ dependencies = [
 packages = [
   "app",
   "app.config",
-  "app.kerykeion",
-  "app.kerykeion.charts",
   "app.logic",
   "app.logic.astrology",
   "app.middleware",
@@ -59,5 +58,3 @@ package-dir = {app = "."}
 
 [tool.setuptools.package-data]
 "app.logic.astrology" = ["*.json"]
-"app.kerykeion" = ["*.json"]
-"app.kerykeion.charts" = ["templates/*.xml"]
