@@ -1,5 +1,18 @@
 # High Precision Astrology API
 
+Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
+It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-optimized XML context** for natal, synastry, transits, composites, returns, and moon phases.
+
+Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [LibEphemeris](https://github.com/g-battaglia/libephemeris), an ephemeris engine independent of Swiss Ephemeris. The hosted API works in commercial and closed-source apps under your RapidAPI plan, with no separate astronomical software license to buy.
+
+-   NASA-grade astronomical accuracy
+-   Production-ready JSON + beautiful SVGs
+-   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
+
+👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
+
+![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
+
 ## Quick start
 
 [Subscribe to Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing) and use your RapidAPI key in the request below.
@@ -50,19 +63,6 @@ Response shape:
 Prefer separate SVGs? Use "split_chart": true. You'll receive chart_wheel and chart_grid instead of chart. See the split example below.
 
 NOTE: The rendered SVG chart is returned in the `chart` key of the JSON response.
-
-Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
-It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-optimized XML context** for natal, synastry, transits, composites, returns, and moon phases.
-
-Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [LibEphemeris](https://github.com/g-battaglia/libephemeris), an ephemeris engine independent of Swiss Ephemeris. The hosted API works in commercial and closed-source apps under your RapidAPI plan, with no separate astronomical software license to buy.
-
--   NASA-grade astronomical accuracy
--   Production-ready JSON + beautiful SVGs
--   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
-
-👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
-
-![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
 
 ## Endpoints
 
