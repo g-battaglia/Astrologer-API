@@ -3,7 +3,7 @@
   "info": {
     "title": "Astrologer API",
     "summary": "Data Driven Astrology",
-    "description": "The Astrologer API is a RESTful service providing extensive astrology calculations, designed for seamless integration into projects. It offers a rich set of astrological charts and data, making it an invaluable tool for both developers and astrology enthusiasts.",
+    "description": "NASA-grade astronomical data directly based on NASA/JPL DE440/DE441 ephemerides, via independently developed LibEphemeris. The hosted Astrologer API has no Swiss Ephemeris runtime dependency; no separate Swiss Ephemeris license is required for commercial or closed-source hosted use under applicable service terms. See https://kerykeion.net/astrologer-api/licensing.\n\nThe Astrologer API is a RESTful service providing extensive astrology calculations, designed for seamless integration into projects. It offers a rich set of astrological charts and data, making it an invaluable tool for both developers and astrology enthusiasts.",
     "contact": {
       "name": "Kerykeion Astrology",
       "url": "https://www.kerykeion.net/",

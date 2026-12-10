@@ -3,6 +3,10 @@ name: astrologer-api
 description: Build astrology features using the Astrologer API — natal charts, synastry, transits, composite charts, solar/lunar returns, moon phases, compatibility scores, and AI-optimized context. Use when the user asks to add astrology to an app, generate birth charts, calculate compatibility, render SVG charts, get planetary positions, or integrate astrological data into an LLM pipeline.
 ---
 
+The hosted API uses independent LibEphemeris and NASA-grade data directly from NASA/JPL across all versions; no Swiss Ephemeris runtime dependency or separate Swiss license for hosted use. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
+
+
+
 # Astrologer API Skill
 
 Production-ready REST API for astrological calculations. Returns JSON data, SVG charts, and AI-optimized XML context.

@@ -7,13 +7,15 @@ description: 'Explore the Astrologer API v5 documentation. A comprehensive engin
 
 ## Overview
 
-The **Astrologer API v5** is a comprehensive engine designed for high-precision astrological calculations, professional-grade chart rendering, and AI-driven interpretations. It serves as a robust backend for astrology applications, enabling developers to integrate complex astrological features without needing deep domain expertise.
+The hosted v5 API migrated to LibEphemeris on December 10, 2026. It offers NASA-grade astronomical data and does not depend on Swiss Ephemeris. No Swiss Ephemeris license is required for hosted API use. See [licensing](https://kerykeion.net/astrologer-api/licensing).
 
-The API provides three main capabilities:
+**Astrologer API v5** calculates planetary positions, generates SVG charts and returns structured astrological data and context for AI applications.
 
-1.  **Ephemeris Calculations**: Computes accurate positions of planets, house cusps, and other celestial points using the Swiss Ephemeris (via the [Kerykeion](https://kerykeion.net) library).
-2.  **SVG Chart Generation**: Generates high-quality, ready-to-display SVG charts for various astrological techniques (Natal, Synastry, Composite, Transits, Solar/Lunar Returns, Now).
-3.  **AI Context**: Leverages Generative AI to provide XML-structured explanations, syntheses, and personalized interpretations based on the calculated astrological data.
+The API returns:
+
+1.  **Ephemeris data**: Positions of planets, house cusps, and other celestial points using independent LibEphemeris through [Kerykeion](https://kerykeion.net), directly based on NASA/JPL ephemerides.
+2.  **SVG charts**: Ready-to-display charts for various astrological techniques (Natal, Synastry, Composite, Transits, Solar/Lunar Returns, Now).
+3.  **AI context**: XML with astrological data and narrative context for your AI application.
 
 ## Base URL
 
