@@ -1,5 +1,8 @@
 # Astrologer API
 
+> The hosted v3 API now uses independent LibEphemeris exclusively, with NASA-grade data directly from NASA/JPL. See the [v3 FAQ](https://kerykeion.net/astrologer-api/docs/v3/faq) for licensing details.
+
+
 Astrologer API is a RESTful API that provides access to astrology calculations.
 The API is still in beta, so exhaustive documentation is still to be written.
 
@@ -148,3 +151,20 @@ Astrologer API is a project by Giacomo Battaglia, it's based on Kerykeion, which
 ## Version 3 update
 
 The v3 API retains the original endpoints and chart formats, using LibEphemeris as its calculation engine and Kerykeion 3.5.0 installed from PyPI. The examples above are retained from the original documentation; the astrology endpoints for this version use `/api/v3/` rather than `/api/v2/`, and city lookup uses `/api/v1/city-data`. Swiss Ephemeris is no longer a runtime dependency. The original copyright and license attribution above is preserved.
+
+
+## Frequently asked questions
+
+**No Swiss Ephemeris license needed.** Hosted API access is governed by the applicable service terms.
+
+**What does “NASA-grade precision” mean for Astrologer API?** LibEphemeris calculates planetary and lunar positions directly from [NASA/JPL DE440/DE441 ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html), including locally derived coefficients. Accuracy and coverage depend on the body and date.
+
+**Is Astrologer API v3 independent of Swiss Ephemeris?** Yes. Hosted v3 uses LibEphemeris exclusively. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+
+**Do I need a Swiss Ephemeris license?** No. You can use Astrologer API v3 with your RapidAPI subscription, without a separate Swiss Ephemeris license.
+
+**Can I use the hosted API in a commercial or closed-source app?** Yes. You can call the hosted API from a closed-source app under the service terms. Self-hosted software has its own license terms.
+
+**Do I need to upgrade to v6 or v6.1 to use LibEphemeris?** No. Hosted v3, v4, v5, v6 and v6.1 all use LibEphemeris. Keep your existing API version and request format.
+
+[Full v3 FAQ](https://kerykeion.net/astrologer-api/docs/v3/faq) · [Licensing and data sources](https://kerykeion.net/astrologer-api/licensing)
