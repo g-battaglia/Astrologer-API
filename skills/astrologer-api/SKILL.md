@@ -3,6 +3,10 @@ name: astrologer-api
 description: Integrate the hosted Astrologer API through RapidAPI for SVG charts, astrology data, Moon phases, planetary hours and XML context. Use when writing or debugging clients for this service.
 ---
 
+The hosted API uses independent LibEphemeris and NASA-grade data directly from NASA/JPL across all versions; no Swiss Ephemeris runtime dependency or separate Swiss license for hosted use. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
+
+
+
 # Astrologer API
 
 Use this skill for the public RapidAPI catalogue. It covers the 31 endpoints below, not every capability in the source repository. Follow the user's requested feature and language; do not add unrelated calculations or infrastructure.

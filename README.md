@@ -8,6 +8,7 @@ Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [L
 -   NASA-grade astronomical accuracy
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
+-   Independent of Swiss Ephemeris. No Swiss Ephemeris license needed.
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
@@ -794,6 +795,8 @@ The SVGs are responsive by default. You can control their size via the container
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
 
+**No Swiss Ephemeris license needed.** [Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).
+
 Your RapidAPI subscription is the only license you need to use Astrologer API. Our [LibEphemeris](https://github.com/g-battaglia/libephemeris) engine uses NASA/JPL ephemeris data as the foundation for Astrologer API’s astrological calculations.
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
@@ -817,3 +820,6 @@ If you need higher quotas or a custom plan beyond the default tiers, reach out v
 **Should I convert the birth time to UTC?** No manual conversion is needed. Send the recorded local date and time together with the birthplace's time zone, such as `Europe/Rome`.
 
 **Where should I keep my RapidAPI key?** Keep it on your backend, not in browser JavaScript, mobile app bundles, or public repositories.
+
+
+**Do older API versions also use LibEphemeris?** Yes. Hosted v3, v4, v5, v6 and v6.1 all use independent LibEphemeris exclusively, with NASA-grade data directly from NASA/JPL. None requires a Swiss Ephemeris license for hosted use. No API version upgrade is needed. See the [v6.1 FAQ](https://kerykeion.net/astrologer-api/docs/v6.1/faq) and [licensing details](https://kerykeion.net/astrologer-api/licensing).
