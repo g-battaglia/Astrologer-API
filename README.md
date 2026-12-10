@@ -1,5 +1,8 @@
 # Astrologer API
 
+> The hosted v4 API now uses independent LibEphemeris exclusively, with NASA-grade data directly from NASA/JPL. See the [v4 FAQ](https://kerykeion.net/astrologer-api/docs/v4/faq) for licensing details.
+
+
 The Astrologer API is a RESTful service providing extensive astrology calculations, designed for seamless integration into projects. It offers a set of astrological charts and data, making it an invaluable tool for both developers and astrology enthusiasts.
 
 Here's an example of a birth chart generated using the Astrologer API:
@@ -436,6 +439,8 @@ Since it is an external API service, integrating data and charts retrieved via t
 
 ## Commercial Use
 
+**No Swiss Ephemeris license needed.** The current hosted service uses LibEphemeris. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+
 The Astrologer API can be freely used in both open-source and closed-source commercial applications without restrictions, as it functions as an external service.
 
 For full compliance, we recommend adding this statement in your Terms and Conditions or elsewhere on your site/app:
@@ -457,3 +462,18 @@ Need help or have feedback? Reach us at:
 ## Version 4 calculation engine update
 
 The v4 API retains its original request models, endpoints and chart rendering with Kerykeion 4.27.0 installed from PyPI and LibEphemeris. Swiss Ephemeris is no longer a serving dependency. The original attribution and license terms above are preserved.
+
+
+## Frequently asked questions
+
+**What does “NASA-grade precision” mean for Astrologer API?** LibEphemeris calculates planetary and lunar positions directly from [NASA/JPL DE440/DE441 ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html), including locally derived coefficients. Accuracy and coverage depend on the body and date.
+
+**Is Astrologer API v4 independent of Swiss Ephemeris?** Yes. Hosted v4 uses LibEphemeris exclusively. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+
+**Do I need a Swiss Ephemeris license?** No. You can use Astrologer API v4 with your RapidAPI subscription, without a separate Swiss Ephemeris license.
+
+**Can I use the hosted API in a commercial or closed-source app?** Yes. You can call the hosted API from a closed-source app under the service terms. Self-hosted software has its own license terms.
+
+**Do I need to upgrade to v6 or v6.1 to use LibEphemeris?** No. Hosted v3, v4, v5, v6 and v6.1 all use LibEphemeris. Keep your existing API version and request format.
+
+[Full v4 FAQ](https://kerykeion.net/astrologer-api/docs/v4/faq) · [Licensing and data sources](https://kerykeion.net/astrologer-api/licensing)
