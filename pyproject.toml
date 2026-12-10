@@ -3,7 +3,7 @@ name = "astrologer-api"
 version = "5.0.0"
 description = "Astrologer API: FastAPI service for astrology charts and data"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "pydantic",
     "pydantic-settings",
@@ -15,7 +15,8 @@ dependencies = [
     "scour",
     "typing-extensions",
     "pyjwt>=2.10.1",
-    "kerykeion>=5.12.9",
+    "kerykeion==5.13.0",
+    "libephemeris==4.1.0",
 ]
 
 [dependency-groups]
