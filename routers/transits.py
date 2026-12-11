@@ -37,7 +37,7 @@ def _transit_ephemeris_factory(
     *,
     calculate_dignities: bool = False,
 ) -> EphemerisDataFactory:
-    """Compatibility wrapper around the REST/MCP shared series builder."""
+    """Compatibility wrapper around the shared series builder."""
     from ..utils.transit_series import build_transit_series_factory
 
     return build_transit_series_factory(

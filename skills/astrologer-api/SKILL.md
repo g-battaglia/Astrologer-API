@@ -58,7 +58,7 @@ Paths below are relative to the base URL. Choose data when no image is needed, c
 | Sun & Planetary Hours | `/sun/planetary-hours` | Date, time, coordinates, timezone | `planetary_hours` |
 | Dominants | `/analysis/dominants` | `subject` | `dominants` |
 
-Event searches, batch operations, MCP, fixed-star catalogue lookup and operational probes are not in this RapidAPI catalogue. Do not suggest those routes as available here.
+Event searches, batch operations, fixed-star catalogue lookup and operational probes are not in this RapidAPI catalogue. Do not suggest those routes as available here.
 
 ## Choose the relevant reference
 

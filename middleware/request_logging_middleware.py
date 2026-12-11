@@ -17,8 +17,7 @@ class RequestLoggingMiddleware:
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        path = scope.get("path", "")
-        if scope["type"] != "http" or path.startswith(("/api/v6.1/mcp/", "/api/v6.1/mcp-sse")) or path == "/api/v6.1/mcp":
+        if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
 

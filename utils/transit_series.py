@@ -1,4 +1,4 @@
-"""Shared construction and validation for REST and MCP transit time series."""
+"""Shared construction and validation for transit time series."""
 
 from __future__ import annotations
 
@@ -71,30 +71,6 @@ def validate_transit_range(
     return samples
 
 
-def transit_range_error(
-    start_date: str,
-    end_date: str,
-    *,
-    timezone_name: str,
-    is_dst: bool | None,
-    step_type: Literal["days", "hours", "minutes"],
-    step: int,
-) -> dict[str, str] | None:
-    """MCP-compatible validation result for direct-call compatibility."""
-    try:
-        validate_transit_range(
-            start_date,
-            end_date,
-            timezone_name=timezone_name,
-            is_dst=is_dst,
-            step_type=step_type,
-            step=step,
-        )
-    except (ValueError, OverflowError) as exc:
-        return {"status": "ERROR", "message": str(exc)}
-    return None
-
-
 def build_transit_series_factory(
     *,
     start_date: str,
@@ -106,7 +82,7 @@ def build_transit_series_factory(
     active_points: list[str],
     calculate_dignities: bool = False,
 ) -> EphemerisDataFactory:
-    """Build the identical ephemeris series for REST and MCP transit scans."""
+    """Build the identical ephemeris series for transit scans."""
     validate_transit_range(
         start_date,
         end_date,

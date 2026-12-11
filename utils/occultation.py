@@ -1,4 +1,4 @@
-"""Shared occultation-search helpers for REST and MCP.
+"""Shared occultation-search helpers.
 
 Native searches can outlive a Python thread timeout. Each search therefore
 runs in a spawned subprocess, terminated and then killed when it exceeds its
@@ -22,7 +22,7 @@ from typing import Any, Callable
 
 from .heavy_work import ServerBusyError
 
-# Occulted-body name -> Swiss Ephemeris planet id. The request models / MCP tool
+# Occulted-body name -> Swiss Ephemeris planet id. The request models
 # restrict `planet` to these names, so lookups never fall through to a silent
 # default.
 OCCULTATION_PLANET_IDS: dict[str, int] = {

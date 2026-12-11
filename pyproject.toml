@@ -18,14 +18,13 @@ dependencies = [
     "tzdata>=2025.2",
     "scour",
     "typing-extensions",
-    "mcp>=1.30.0,<2",
     "kerykeion==6.1.1",
     "libephemeris==4.1.0",
     "svg-polish==1.0.1",
 ]
 
 [tool.setuptools]
-packages = ["app", "app.config", "app.mcp", "app.mcp.tools", "app.middleware", "app.routers", "app.types", "app.types.request_domains", "app.types.response_domains", "app.utils"]
+packages = ["app", "app.config", "app.middleware", "app.routers", "app.types", "app.types.request_domains", "app.types.response_domains", "app.utils"]
 package-dir = {app = "."}
 include-package-data = false
 
