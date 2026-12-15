@@ -19,8 +19,8 @@ dependencies = [
     "scour",
     "typing-extensions",
     "mcp>=1.30.0,<2",
-    "kerykeion==6.1.1",
-    "libephemeris==4.1.0",
+    "kerykeion==6.1.2",
+    "libephemeris==4.2.0",
     "svg-polish==1.0.1",
 ]
 
