@@ -87,7 +87,7 @@ class LunationsRequestModel(StrictRequestModel):
             raise ValueError("start_date/end_date is out of the supported range.")
         # A date-only end_date means "through the end of that UTC day" — widen it
         # so a same-day date-only range isn't rejected (matches the stations /
-        # ingresses models, the MCP _validate_iso_range helper, and the factory).
+        # ingresses models, and the factory).
         if "T" not in self.end_date and "t" not in self.end_date and " " not in self.end_date:
             end = end.replace(hour=23, minute=59, second=59, microsecond=999999)
         if end <= start:

@@ -50,12 +50,6 @@ class EphemerisDebugMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Never buffer the MCP transports: their responses are long-lived
-        # streams (SSE / streamable HTTP) and buffering would never complete.
-        if scope.get("path", "").startswith("/api/v6.1/mcp"):
-            await self.app(scope, receive, send)
-            return
-
         # Fast path: check for debug header in raw ASGI headers.
         if not _has_debug_header(scope.get("headers", [])):
             await self.app(scope, receive, send)

@@ -8,7 +8,7 @@ from ..types.request_models import DEFAULT_NAKSHATRA_AYANAMSA
 
 
 def subject_factory_kwargs(subject: Any, *, active_points: list[str] | None = None) -> dict[str, Any]:
-    """Convert a REST or MCP subject model to from_birth_data kwargs."""
+    """Convert a REST subject model to from_birth_data kwargs."""
     raw_nation = getattr(subject, "nation", None)
     nation = raw_nation.strip().upper() if isinstance(raw_nation, str) else None
     if not nation or nation.lower() == "null":
