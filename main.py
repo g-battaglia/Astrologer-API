@@ -47,7 +47,6 @@ from .routers import (
 )
 from .routers.legacy import register_legacy_v6_routes
 from .config.settings import settings
-from .mcp.server import create_mcp_server, mcp as default_mcp_server
 from .middleware.secret_key_checker_middleware import SecretKeyCheckerMiddleware, auth_is_open
 from .middleware.ephemeris_debug_middleware import EphemerisDebugMiddleware
 from .middleware.ephemeris_readiness_middleware import EphemerisReadinessMiddleware
@@ -233,7 +232,7 @@ async def _prewarm_when_ready(application: FastAPI | None = None) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Warm the sealed runtime and own this app's MCP session manager."""
+    """Warm the sealed runtime and release its resources at shutdown."""
     start_alerts()
     prewarm_task: asyncio.Task | None = None
     app.state.ephemeris_warmup_required = _prewarm_required()
@@ -250,9 +249,7 @@ async def lifespan(app: FastAPI):
     else:
         _logger.info("Ephemeris pre-warm skipped (EPHEMERIS_PREWARM=false)")
     try:
-        mcp_server = app.state.mcp_server
-        async with mcp_server.session_manager.run():
-            yield
+        yield
     finally:
         # Stop polling and cancel the retry wait. A native retry already in
         # flight may finish safely with process-owned state; its stop token
@@ -457,18 +454,6 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
-async def deprecated_mcp_sse(request: Request) -> Response:
-    """Retire the stateful legacy transport without redirecting protocols."""
-    return JSONResponse(
-        status_code=410,
-        content={
-            "status": "ERROR",
-            "message": "The legacy MCP SSE transport has been retired. Use Streamable HTTP at /api/v6/mcp/.",
-            "error_type": "TransportRetired",
-        },
-    )
-
-
 def _describe_moon_phase_event_times(schema: dict) -> None:
     """Document the API wire exception without changing dependency model types."""
     contract = (
@@ -522,10 +507,8 @@ class MarketplaceFastAPI(FastAPI):
         return RequestLoggingMiddleware(super().build_middleware_stack())
 
 
-def create_app(mcp_server=None) -> FastAPI:
-    """Create an independent application and MCP lifecycle."""
-    if mcp_server is None:
-        mcp_server = create_mcp_server()
+def create_app() -> FastAPI:
+    """Create an independent REST application."""
 
     app_class = MarketplaceFastAPI if os.getenv("OBSERVABILITY_ROLE") == "marketplace" else FastAPI
     application = app_class(
@@ -541,8 +524,7 @@ def create_app(mcp_server=None) -> FastAPI:
             "integration into projects. It offers a rich set of astrological charts and data, making it an invaluable tool "
             "for both developers and astrology enthusiasts.\n\n"
             "All calculation routes live under `/api/v6` and are POST unless noted; requests authenticate with an API secret "
-            "header (see the security schemes). A stateless Model Context Protocol server is mounted at `/api/v6/mcp/` "
-            "(Streamable HTTP). `GET /health` and `GET /ready` are unauthenticated liveness/readiness probes."
+            "header (see the security schemes). `GET /health` and `GET /ready` are unauthenticated liveness/readiness probes."
         ),
         openapi_tags=OPENAPI_TAGS,
         contact={
@@ -556,7 +538,6 @@ def create_app(mcp_server=None) -> FastAPI:
         },
         lifespan=lifespan,
     )
-    application.state.mcp_server = mcp_server
 
     application.include_router(charts.router, tags=["Charts"], responses=CALCULATION_ERROR_RESPONSES)
     application.include_router(data.router, tags=["Chart Data"], responses=CALCULATION_ERROR_RESPONSES)
@@ -580,11 +561,6 @@ def create_app(mcp_server=None) -> FastAPI:
     application.include_router(misc.router, tags=["Miscellaneous"])
 
     register_legacy_v6_routes(application)
-
-    # Mounted directly: FastAPI routers do not propagate Starlette Mounts.
-    application.mount("/api/v6/mcp", mcp_server.streamable_http_app())
-    application.add_route("/api/v6/mcp-sse", deprecated_mcp_sse, methods=["GET", "POST"])
-    application.add_route("/api/v6/mcp-sse/{legacy_path:path}", deprecated_mcp_sse, methods=["GET", "POST"])
 
     application.add_exception_handler(
         RequestValidationError,
@@ -642,4 +618,4 @@ def create_app(mcp_server=None) -> FastAPI:
 
 
 # Production ASGI entrypoint and backwards-compatible global test surface.
-app = create_app(default_mcp_server)
+app = create_app()
