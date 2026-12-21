@@ -4,6 +4,7 @@ import inspect, json
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 from functools import lru_cache
+from io import BytesIO
 from kerykeion import EphemerisDataFactory, TransitsTimeRangeFactory
 from kerykeion.schemas import AstrologicalSubjectModel
 from logging import getLogger
@@ -220,7 +221,7 @@ async def transit_daily_aspects(request_body: TransitEventsRequestModel, request
 
 
 @router.post("/api/v6/transits/batch", response_model=TransitBatchResponseModel, operation_id="chartDataTransitBatch")
-async def transit_batch_data(request_body: TransitBatchRequestModel, request: Request) -> JSONResponse:
+async def transit_batch_data(request_body: TransitBatchRequestModel, request: Request) -> Response:
     """
     **POST** `/api/v6/transits/batch`
 
@@ -255,7 +256,7 @@ async def transit_batch_data(request_body: TransitBatchRequestModel, request: Re
             build_transit_subject,
         )
 
-        def _work() -> dict:
+        def _work() -> bytes:
             active_points = resolve_active_points(request_body.active_points)
             active_aspects = resolve_active_aspects(request_body.active_aspects)
             natal_subject = build_subject(request_body.first_subject, active_points=active_points)
@@ -274,7 +275,10 @@ async def transit_batch_data(request_body: TransitBatchRequestModel, request: Re
             t_lat = normalize_coordinate(loc.latitude) if loc and loc.latitude is not None else natal_subject.lat
             t_tz = loc.timezone if loc and loc.timezone else natal_subject.tz_str
 
-            results = []
+            # Keep just one chart and its projection in memory alongside the
+            # encoded response. A late failure must still return a normal error.
+            body = BytesIO()
+            body.write(b'{"status":"OK","results":[')
             current = start_dt
             while current <= end_dt:
                 # Build the transit ring through the shared helper so batch stays
@@ -322,17 +326,17 @@ async def transit_batch_data(request_body: TransitBatchRequestModel, request: Re
                     custom_distribution_weights=request_body.custom_distribution_weights,
                 )
 
-                results.append(
-                    {
-                        "date": current.isoformat(),
-                        "chart_data": dump(chart_data),
-                    }
-                )
+                if current != start_dt:
+                    body.write(b",")
+                row = {"date": current.isoformat(), "chart_data": dump(chart_data)}
+                body.write(json.dumps(row, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8"))
+                del row, chart_data, transit_sub
                 current += step
 
-            return {"status": "OK", "results": results}
+            body.write(b"]}")
+            return body.getvalue()
 
-        payload = await run_heavy(_work)
-        return JSONResponse(content=payload, status_code=200)
+        # Finish serialization inside the bounded worker, before HTTP headers.
+        return Response(content=await run_heavy(_work), media_type="application/json")
     except Exception as exc:
         return await handle_exception(exc, request)
