@@ -336,8 +336,19 @@ def _consume_background_failure(future: asyncio.Future) -> None:
         future.exception()
 
 
+def _idle_seconds() -> float:
+    """Zero keeps the eager pool. A positive duration opts into demand startup."""
+    try:
+        seconds = float(os.environ.get("NATIVE_SEARCH_IDLE_S", "0"))
+    except ValueError as error:
+        raise RuntimeError("NATIVE_SEARCH_IDLE_S must be a number") from error
+    if not math.isfinite(seconds) or seconds < 0:
+        raise RuntimeError("NATIVE_SEARCH_IDLE_S must be a finite number >= 0")
+    return seconds
+
+
 class _NativeSearchPool:
-    """Manage prewarmed, serially leased and independently killable children."""
+    """Manage serially leased, independently killable children on one event loop."""
 
     def __init__(self, *, initializer: Callable | None = None, worker: Callable | None = None):
         """Initialize loop-owned lifecycle state and optional spawn test seams."""
@@ -351,6 +362,10 @@ class _NativeSearchPool:
         self.ready = False
         self.closed = False
         self.owners = 0
+        self.idle_seconds = _idle_seconds()
+        self.active = 0
+        self.idle_timer: asyncio.TimerHandle | None = None
+        self.retiring: asyncio.Future | None = None
 
     async def _discard(self, worker: _RetainedWorker) -> None:
         """Finish reaping before propagating even repeated caller cancellation."""
@@ -415,6 +430,11 @@ class _NativeSearchPool:
 
     async def start(self) -> None:
         """Share a single startup operation between overlapping lifespan owners."""
+        if self.idle_seconds:
+            # The web engine has completed its own warmup. Search children will
+            # authenticate their inventories inside the first search's deadline.
+            self.ready = True
+            return
         if self.start_task is None:
             self.start_task = asyncio.create_task(self._start())
             self.start_task.add_done_callback(_consume_background_failure)
@@ -438,19 +458,65 @@ class _NativeSearchPool:
                 await asyncio.sleep(delay)
                 delay = min(30.0, delay * 2)
 
-    async def run(self, kind: str, kwargs: dict, timeout: float) -> list:
-        """Lease a ready child and discard it on failure, timeout or cancellation."""
-        try:
+    def _expire_idle(self) -> None:
+        """Detach idle children synchronously so a new lease cannot race the reaper."""
+        self.idle_timer = None
+        idle = []
+        while not self.available.empty():
+            idle.append(self.available.get_nowait())
+        self.retiring = asyncio.gather(*(self._discard(worker) for worker in idle))
+        self.retiring.add_done_callback(_consume_background_failure)
+
+    async def _lease(self) -> _RetainedWorker:
+        """Reuse a child or warm one under the caller's existing execution permit."""
+        if self.retiring is not None:
+            # Never exceed the process budget even at the exact idle boundary.
+            await asyncio.shield(self.retiring)
+        if self.closed:
+            raise ServerBusyError("Native search workers are stopping.")
+        if not self.available.empty():
             worker = self.available.get_nowait()
-        except asyncio.QueueEmpty as error:
-            raise ServerBusyError("Native search workers are recovering; retry later.") from error
+            if not self.idle_seconds or worker.process.is_alive():
+                return worker
+            # No job was sent: it is safe to replace a dead idle child, but
+            # never replay a search once an exchange has started.
+            await self._discard(worker)
+            if self.closed:
+                raise ServerBusyError("Native search workers are stopping.")
+        if not self.idle_seconds:
+            raise ServerBusyError("Native search workers are recovering; retry later.")
+        try:
+            return await self._create()
+        except TimeoutError:
+            raise
+        except (RuntimeError, OSError) as error:
+            _logger.warning("Native search worker startup failed (%s)", type(error).__name__)
+            raise ServerBusyError("Native search worker could not start; retry later.") from error
+
+    async def run(self, kind: str, kwargs: dict, timeout: float) -> list:
+        """Include retirement and cold startup in the existing wall-clock budget."""
+        if self.idle_timer is not None:
+            self.idle_timer.cancel()
+            self.idle_timer = None
+        self.active += 1
+        try:
+            async with asyncio.timeout(timeout):
+                worker = await self._lease()
+                return await self._exchange(worker, kind, kwargs, timeout)
+        finally:
+            self.active -= 1
+            if self.idle_seconds and not self.closed and not self.active and not self.available.empty():
+                self.idle_timer = asyncio.get_running_loop().call_later(self.idle_seconds, self._expire_idle)
+
+    async def _exchange(self, worker: _RetainedWorker, kind: str, kwargs: dict, timeout: float) -> list:
+        """Return only successful workers to the pool; always reap failed leases."""
         successful = False
         try:
             if not worker.process.is_alive():
                 raise ServerBusyError("Native search worker is recovering; retry later.")
             future = asyncio.get_running_loop().run_in_executor(_NATIVE_IO_EXECUTOR, _pooled_exchange, worker, kind, kwargs, timeout)
             future.add_done_callback(_consume_background_failure)
-            outcome = await asyncio.wait_for(asyncio.shield(future), timeout)
+            outcome = await asyncio.shield(future)
             if outcome[0] == "timeout":
                 raise TimeoutError("Native search exceeded its time budget")
             if outcome[0] == "dead":
@@ -467,7 +533,7 @@ class _NativeSearchPool:
                 try:
                     await self._discard(worker)
                 finally:
-                    if not self.closed:
+                    if not self.closed and not self.idle_seconds:
                         task = asyncio.create_task(self._recover())
                         self.tasks.add(task)
                         task.add_done_callback(self.tasks.discard)
@@ -476,6 +542,11 @@ class _NativeSearchPool:
         """Stop creation/recovery and reap every child before draining the queue."""
         self.closed = True
         self.ready = False
+        if self.idle_timer is not None:
+            self.idle_timer.cancel()
+            self.idle_timer = None
+        if self.retiring is not None:
+            await self.retiring
         pending = [*self.tasks, *([self.start_task] if self.start_task else [])]
         for task in pending:
             task.cancel()
