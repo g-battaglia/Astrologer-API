@@ -12,7 +12,7 @@ import threading
 import time
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager, suppress
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import anyio
 from .utils.occultation import acquire_native_search_pool, release_native_search_pool, native_search_reuse_enabled
@@ -507,6 +507,30 @@ class MarketplaceFastAPI(FastAPI):
         return RequestLoggingMiddleware(super().build_middleware_stack())
 
 
+def _validated_secret_keys() -> list[str]:
+    """Fail closed before serving, even when only the application factory is imported."""
+    keys = [
+        key
+        for key in (
+            settings.rapid_api_secret_key,
+            settings.astrologer_studio_secret_key,
+            settings.private_astrologer_api_secret_key,
+            settings.rapid_api_key,
+        )
+        if key
+    ]
+    allow_no_auth = os.environ.get("ASTROLOGER_ALLOW_NO_AUTH", "").lower() in ("1", "true", "yes")
+    if not settings.debug and auth_is_open(settings.secret_key_names, keys) and not allow_no_auth:
+        raise RuntimeError(
+            "Authentication is not configured while debug=false: secret key values "
+            "(rapid_api_secret_key / astrologer_studio_secret_key / private_astrologer_api_secret_key / "
+            "rapid_api_key) and/or secret_key_names are empty, which would let the middleware pass every "
+            "request through. Refusing to start an unauthenticated production API. "
+            "Set ASTROLOGER_ALLOW_NO_AUTH=true to override for local testing."
+        )
+    return keys
+
+
 def create_app() -> FastAPI:
     """Create an independent REST application."""
 
@@ -573,29 +597,10 @@ def create_app() -> FastAPI:
     application.add_middleware(EphemerisReadinessMiddleware)
 
     if not settings.debug:
-        configured_secret_keys = [
-            key
-            for key in (
-                settings.rapid_api_secret_key,
-                settings.astrologer_studio_secret_key,
-                settings.private_astrologer_api_secret_key,
-                settings.rapid_api_key,
-            )
-            if key
-        ]
-        allow_no_auth = os.environ.get("ASTROLOGER_ALLOW_NO_AUTH", "").lower() in ("1", "true", "yes")
-        if auth_is_open(settings.secret_key_names, configured_secret_keys) and not allow_no_auth:
-            raise RuntimeError(
-                "Authentication is not configured while debug=false: secret key values "
-                "(rapid_api_secret_key / astrologer_studio_secret_key / private_astrologer_api_secret_key / "
-                "rapid_api_key) and/or secret_key_names are empty, which would let the middleware pass every "
-                "request through. Refusing to start an unauthenticated production API. "
-                "Set ASTROLOGER_ALLOW_NO_AUTH=true to override for local testing."
-            )
         application.add_middleware(
             SecretKeyCheckerMiddleware,
             secret_key_names=settings.secret_key_names,
-            secret_keys=configured_secret_keys,
+            secret_keys=_validated_secret_keys(),
         )
 
     if settings.enable_tracing:
@@ -617,5 +622,21 @@ def create_app() -> FastAPI:
     return application
 
 
-# Production ASGI entrypoint and backwards-compatible global test surface.
-app = create_app()
+# Preserve import-time authentication checks, but don't build a second route
+# graph for servers that import only create_app() to customize their instance.
+_validated_secret_keys()
+_default_app: FastAPI | None = None
+_default_app_lock = threading.Lock()
+if TYPE_CHECKING:
+    app: FastAPI
+
+
+def __getattr__(name: str) -> FastAPI:
+    """Build the standalone ASGI entrypoint once, on first access to `app`."""
+    if name != "app":
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    global _default_app
+    with _default_app_lock:
+        if _default_app is None:
+            _default_app = create_app()
+        return _default_app
