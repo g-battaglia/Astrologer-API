@@ -1,0 +1,28 @@
+{
+  "api_version": "5",
+  "distribution": "data-v4",
+  "format": "LEB2",
+  "precision_tier": "extended",
+  "files": [
+    {
+      "name": "extended_apogee.leb2",
+      "bytes": 1481194106,
+      "sha256": "9426373afabdfaa1d4fa08c8eb580ff532508f4ff07aa7c4a9ef08ca7ddb193a"
+    },
+    {
+      "name": "extended_asteroids.leb2",
+      "bytes": 6476624,
+      "sha256": "2c9c9f999e22857bc24c0bbfd55e95192739f4984da56a8d19156d8c03e6907c"
+    },
+    {
+      "name": "extended_core.leb2",
+      "bytes": 1153119874,
+      "sha256": "2122b11a6b5d19178e54de41cb1d956e4e0fb54331f2c5b7e0dd8991ffb572cf"
+    },
+    {
+      "name": "extended_exotics.leb2",
+      "bytes": 234008376,
+      "sha256": "8b5094beaacd2a14807f60ddb6867922bdfa757624b6c7404b8fe02baa341d94"
+    }
+  ]
+}
