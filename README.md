@@ -14,18 +14,6 @@ Astrologer API uses [Kerykeion](https://github.com/g-battaglia/kerykeion) and [L
 
 ![John Lennon natal chart in Modern Light, the API 6.1 default](https://raw.githubusercontent.com/g-battaglia/kerykeion/6ed3438f9ac9bb5b3bef1d3e1386923b3caef292/docs/charts/modern_default_natal.svg)
 
-## Try the API locally
-
-The [offline demo](demo/README.md) serves fixed synthetic JSON, SVG charts and XML context. It needs no subscription, real API key or ephemeris engine. From this repository's root, with Node.js 22+ and npm:
-
-```sh
-cd demo
-npm ci
-npm start
-```
-
-Open [the local request examples](http://127.0.0.1:8000/__demo/routes) and use `demo` as the key. Changing the input does not recalculate a chart. For real calculations, follow the hosted quick start below.
-
 ## Quick start
 
 [Subscribe to Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing) and use your RapidAPI key in the request below.
