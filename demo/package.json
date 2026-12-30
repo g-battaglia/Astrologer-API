@@ -1,0 +1,27 @@
+{
+  "name": "astrologer-api-demo",
+  "version": "0.1.0",
+  "description": "Offline HTTP mock for Astrologer API with synthetic JSON, SVG and context fixtures.",
+  "license": "AGPL-3.0-only",
+  "author": "Giacomo Battaglia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/g-battaglia/Astrologer-API.git",
+    "directory": "demo"
+  },
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "astrologer-api-demo": "dist/cli.js" },
+  "files": ["dist", "fixtures", "src", "tsconfig.json", "NOTICE", "licenses"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "start": "node dist/cli.js",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": { "ajv": "8.21.0" },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

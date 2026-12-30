@@ -1,0 +1,3790 @@
+{
+  "routes": {
+    "/api/v5/chart-data/birth-chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-birth-chart.default.json",
+        "minimal": "chart-data-birth-chart.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/BirthChartDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        }
+      }
+    },
+    "/api/v5/chart-data/composite": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-composite.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/CompositeChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/chart-data/lunar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-lunar-return.default.json",
+        "minimal": "chart-data-lunar-return.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "wheel_type": "dual"
+      }
+    },
+    "/api/v5/chart-data/solar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-solar-return.default.json",
+        "minimal": "chart-data-solar-return.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "wheel_type": "dual"
+      }
+    },
+    "/api/v5/chart-data/synastry": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-synastry.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SynastryChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/chart-data/transit": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-data-transit.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/TransitChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "transit_subject": {
+          "name": "Transit 2024",
+          "year": 2024,
+          "month": 6,
+          "day": 1,
+          "hour": 12,
+          "minute": 12,
+          "longitude": 0,
+          "latitude": 51.4825766,
+          "city": "London",
+          "nation": "GB",
+          "timezone": "Europe/London"
+        }
+      }
+    },
+    "/api/v5/chart/birth-chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-birth-chart.default.json",
+        "minimal": "chart-birth-chart.minimal.json",
+        "split": "chart-birth-chart.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/BirthChartRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        }
+      }
+    },
+    "/api/v5/chart/composite": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-composite.default.json",
+        "split": "chart-composite.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/CompositeChartRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/chart/lunar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-lunar-return.default.json",
+        "minimal": "chart-lunar-return.minimal.json",
+        "split": "chart-lunar-return.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "wheel_type": "single"
+      }
+    },
+    "/api/v5/chart/solar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-solar-return.default.json",
+        "minimal": "chart-solar-return.minimal.json",
+        "split": "chart-solar-return.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "wheel_type": "dual"
+      }
+    },
+    "/api/v5/chart/synastry": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-synastry.default.json",
+        "split": "chart-synastry.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SynastryChartRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/chart/transit": {
+      "method": "POST",
+      "fixtures": {
+        "default": "chart-transit.default.json",
+        "split": "chart-transit.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/TransitChartRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "transit_subject": {
+          "name": "Transit 2024",
+          "year": 2024,
+          "month": 6,
+          "day": 1,
+          "hour": 12,
+          "minute": 12,
+          "longitude": 0,
+          "latitude": 51.4825766,
+          "city": "London",
+          "nation": "GB",
+          "timezone": "Europe/London"
+        }
+      }
+    },
+    "/api/v5/compatibility-score": {
+      "method": "POST",
+      "fixtures": {
+        "default": "compatibility-score.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SynastryChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/context/birth-chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-birth-chart.default.json",
+        "minimal": "context-birth-chart.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/BirthChartDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        }
+      }
+    },
+    "/api/v5/context/composite": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-composite.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/CompositeChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/context/lunar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-lunar-return.default.json",
+        "minimal": "context-lunar-return.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "month": 6,
+        "wheel_type": "single"
+      }
+    },
+    "/api/v5/context/solar-return": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-solar-return.default.json",
+        "minimal": "context-solar-return.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/PlanetaryReturnDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "year": 2024,
+        "wheel_type": "dual"
+      }
+    },
+    "/api/v5/context/subject": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-subject.default.json",
+        "minimal": "context-subject.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/BirthDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        }
+      }
+    },
+    "/api/v5/context/synastry": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-synastry.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SynastryChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London",
+          "nation": "GB"
+        }
+      }
+    },
+    "/api/v5/context/transit": {
+      "method": "POST",
+      "fixtures": {
+        "default": "context-transit.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/TransitChartDataRequestModel"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        },
+        "transit_subject": {
+          "name": "Transit",
+          "year": 2024,
+          "month": 10,
+          "day": 27,
+          "hour": 12,
+          "minute": 0,
+          "city": "Rome",
+          "nation": "IT",
+          "longitude": 12.4964,
+          "latitude": 41.9028,
+          "timezone": "Europe/Rome"
+        }
+      }
+    },
+    "/api/v5/moon-phase": {
+      "method": "POST",
+      "fixtures": {
+        "default": "moon-phase.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/MoonPhaseRequestModel"
+      },
+      "example": {
+        "year": 1993,
+        "month": 10,
+        "day": 10,
+        "hour": 12,
+        "minute": 12,
+        "second": 0,
+        "latitude": 51.5074,
+        "longitude": -0.1276,
+        "timezone": "Europe/London"
+      }
+    },
+    "/api/v5/moon-phase/context": {
+      "method": "POST",
+      "fixtures": {
+        "default": "moon-phase-context.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/MoonPhaseRequestModel"
+      },
+      "example": {
+        "year": 1993,
+        "month": 10,
+        "day": 10,
+        "hour": 12,
+        "minute": 12,
+        "second": 0,
+        "latitude": 51.5074,
+        "longitude": -0.1276,
+        "timezone": "Europe/London"
+      }
+    },
+    "/api/v5/moon-phase/now-utc": {
+      "method": "POST",
+      "fixtures": {
+        "default": "moon-phase-now-utc.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/NowMoonPhaseRequestModel"
+      },
+      "example": {}
+    },
+    "/api/v5/moon-phase/now-utc/context": {
+      "method": "POST",
+      "fixtures": {
+        "default": "moon-phase-now-utc-context.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/NowMoonPhaseRequestModel"
+      },
+      "example": {}
+    },
+    "/api/v5/now/chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "now-chart.default.json",
+        "split": "now-chart.split.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/NowChartRequestModel"
+      },
+      "example": {}
+    },
+    "/api/v5/now/context": {
+      "method": "POST",
+      "fixtures": {
+        "default": "now-context.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/NowSubjectRequestModel"
+      },
+      "example": {
+        "name": "Now"
+      }
+    },
+    "/api/v5/now/subject": {
+      "method": "POST",
+      "fixtures": {
+        "default": "now-subject.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/NowSubjectRequestModel"
+      },
+      "example": {}
+    },
+    "/api/v5/subject": {
+      "method": "POST",
+      "fixtures": {
+        "default": "subject.default.json",
+        "minimal": "subject.minimal.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/BirthDataRequestModel"
+      },
+      "example": {
+        "subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "Rome",
+          "latitude": 41.9028,
+          "longitude": 12.4964,
+          "timezone": "Europe/Rome",
+          "nation": "IT"
+        }
+      }
+    }
+  },
+  "schemas": {
+    "ActiveAspect-Input": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "conjunction",
+            "semi-sextile",
+            "semi-square",
+            "sextile",
+            "quintile",
+            "square",
+            "trine",
+            "sesquiquadrate",
+            "biquintile",
+            "quincunx",
+            "opposition"
+          ]
+        },
+        "orb": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "orb"
+      ]
+    },
+    "BirthChartDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject"
+      ]
+    },
+    "BirthChartRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject"
+      ]
+    },
+    "BirthDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject"
+      ]
+    },
+    "CompositeChartDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "CompositeChartRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "MoonPhaseRequestModel": {
+      "properties": {
+        "year": {
+          "type": "integer",
+          "maximum": 3000.0,
+          "minimum": 1.0
+        },
+        "month": {
+          "type": "integer",
+          "maximum": 12.0,
+          "minimum": 1.0
+        },
+        "day": {
+          "type": "integer",
+          "maximum": 31.0,
+          "minimum": 1.0
+        },
+        "hour": {
+          "type": "integer",
+          "maximum": 23.0,
+          "minimum": 0.0
+        },
+        "minute": {
+          "type": "integer",
+          "maximum": 59.0,
+          "minimum": 0.0
+        },
+        "second": {
+          "type": "integer",
+          "maximum": 59.0,
+          "minimum": 0.0
+        },
+        "latitude": {
+          "type": "number",
+          "maximum": 90.0,
+          "minimum": -90.0
+        },
+        "longitude": {
+          "type": "number",
+          "maximum": 180.0,
+          "minimum": -180.0
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "using_default_location": {
+          "type": "boolean"
+        },
+        "location_precision": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour",
+        "minute",
+        "latitude",
+        "longitude",
+        "timezone"
+      ]
+    },
+    "NowChartRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "zodiac_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Tropical",
+                "Sidereal"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sidereal_mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "FAGAN_BRADLEY",
+                "LAHIRI",
+                "DELUCE",
+                "RAMAN",
+                "USHASHASHI",
+                "KRISHNAMURTI",
+                "DJWHAL_KHUL",
+                "YUKTESHWAR",
+                "JN_BHASIN",
+                "BABYL_KUGLER1",
+                "BABYL_KUGLER2",
+                "BABYL_KUGLER3",
+                "BABYL_HUBER",
+                "BABYL_ETPSC",
+                "ALDEBARAN_15TAU",
+                "HIPPARCHOS",
+                "SASSANIAN",
+                "J2000",
+                "J1900",
+                "B1950",
+                "ARYABHATA",
+                "ARYABHATA_522",
+                "ARYABHATA_MSUN",
+                "GALCENT_0SAG",
+                "GALCENT_COCHRANE",
+                "GALCENT_MULA_WILHELM",
+                "GALCENT_RGILBRAND",
+                "GALEQU_FIORENZA",
+                "GALEQU_IAU1958",
+                "GALEQU_MULA",
+                "GALEQU_TRUE",
+                "GALALIGN_MARDYKS",
+                "KRISHNAMURTI_VP291",
+                "LAHIRI_1940",
+                "LAHIRI_ICRC",
+                "LAHIRI_VP285",
+                "SURYASIDDHANTA",
+                "SURYASIDDHANTA_MSUN",
+                "SS_CITRA",
+                "SS_REVATI",
+                "TRUE_CITRA",
+                "TRUE_MULA",
+                "TRUE_PUSHYA",
+                "TRUE_REVATI",
+                "TRUE_SHEORAN",
+                "BABYL_BRITTON",
+                "VALENS_MOON",
+                "USER"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "perspective_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Apparent Geocentric",
+                "Heliocentric",
+                "Topocentric",
+                "True Geocentric"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "houses_system_identifier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "F",
+                "H",
+                "I",
+                "i",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "NowMoonPhaseRequestModel": {
+      "properties": {
+        "using_default_location": {
+          "type": "boolean"
+        },
+        "location_precision": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "NowSubjectRequestModel": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "zodiac_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Tropical",
+                "Sidereal"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sidereal_mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "FAGAN_BRADLEY",
+                "LAHIRI",
+                "DELUCE",
+                "RAMAN",
+                "USHASHASHI",
+                "KRISHNAMURTI",
+                "DJWHAL_KHUL",
+                "YUKTESHWAR",
+                "JN_BHASIN",
+                "BABYL_KUGLER1",
+                "BABYL_KUGLER2",
+                "BABYL_KUGLER3",
+                "BABYL_HUBER",
+                "BABYL_ETPSC",
+                "ALDEBARAN_15TAU",
+                "HIPPARCHOS",
+                "SASSANIAN",
+                "J2000",
+                "J1900",
+                "B1950",
+                "ARYABHATA",
+                "ARYABHATA_522",
+                "ARYABHATA_MSUN",
+                "GALCENT_0SAG",
+                "GALCENT_COCHRANE",
+                "GALCENT_MULA_WILHELM",
+                "GALCENT_RGILBRAND",
+                "GALEQU_FIORENZA",
+                "GALEQU_IAU1958",
+                "GALEQU_MULA",
+                "GALEQU_TRUE",
+                "GALALIGN_MARDYKS",
+                "KRISHNAMURTI_VP291",
+                "LAHIRI_1940",
+                "LAHIRI_ICRC",
+                "LAHIRI_VP285",
+                "SURYASIDDHANTA",
+                "SURYASIDDHANTA_MSUN",
+                "SS_CITRA",
+                "SS_REVATI",
+                "TRUE_CITRA",
+                "TRUE_MULA",
+                "TRUE_PUSHYA",
+                "TRUE_REVATI",
+                "TRUE_SHEORAN",
+                "BABYL_BRITTON",
+                "VALENS_MOON",
+                "USER"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "perspective_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Apparent Geocentric",
+                "Heliocentric",
+                "Topocentric",
+                "True Geocentric"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "houses_system_identifier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "F",
+                "H",
+                "I",
+                "i",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "PlanetaryReturnDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 3000.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "month": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 12.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "day": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 31.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "iso_datetime": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wheel_type": {
+          "type": "string",
+          "enum": [
+            "dual",
+            "single"
+          ]
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        },
+        "return_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReturnLocationModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject"
+      ]
+    },
+    "PlanetaryReturnRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 3000.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "month": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 12.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "day": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 31.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "iso_datetime": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wheel_type": {
+          "type": "string",
+          "enum": [
+            "dual",
+            "single"
+          ]
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        },
+        "return_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReturnLocationModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject"
+      ]
+    },
+    "ReturnLocationModel": {
+      "properties": {
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "longitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 180.0,
+              "minimum": -180.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 90.0,
+              "minimum": -90.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "altitude": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geonames_username": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "SubjectModel": {
+      "properties": {
+        "year": {
+          "type": "integer",
+          "maximum": 3000.0,
+          "minimum": 1.0
+        },
+        "month": {
+          "type": "integer",
+          "maximum": 12.0,
+          "minimum": 1.0
+        },
+        "day": {
+          "type": "integer",
+          "maximum": 31.0,
+          "minimum": 1.0
+        },
+        "hour": {
+          "type": "integer",
+          "maximum": 23.0,
+          "minimum": 0.0
+        },
+        "minute": {
+          "type": "integer",
+          "maximum": 59.0,
+          "minimum": 0.0
+        },
+        "second": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 59.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "longitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 180.0,
+              "minimum": -180.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 90.0,
+              "minimum": -90.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "altitude": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "city": {
+          "type": "string"
+        },
+        "nation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_dst": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geonames_username": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "zodiac_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Tropical",
+                "Sidereal"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sidereal_mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "FAGAN_BRADLEY",
+                "LAHIRI",
+                "DELUCE",
+                "RAMAN",
+                "USHASHASHI",
+                "KRISHNAMURTI",
+                "DJWHAL_KHUL",
+                "YUKTESHWAR",
+                "JN_BHASIN",
+                "BABYL_KUGLER1",
+                "BABYL_KUGLER2",
+                "BABYL_KUGLER3",
+                "BABYL_HUBER",
+                "BABYL_ETPSC",
+                "ALDEBARAN_15TAU",
+                "HIPPARCHOS",
+                "SASSANIAN",
+                "J2000",
+                "J1900",
+                "B1950",
+                "ARYABHATA",
+                "ARYABHATA_522",
+                "ARYABHATA_MSUN",
+                "GALCENT_0SAG",
+                "GALCENT_COCHRANE",
+                "GALCENT_MULA_WILHELM",
+                "GALCENT_RGILBRAND",
+                "GALEQU_FIORENZA",
+                "GALEQU_IAU1958",
+                "GALEQU_MULA",
+                "GALEQU_TRUE",
+                "GALALIGN_MARDYKS",
+                "KRISHNAMURTI_VP291",
+                "LAHIRI_1940",
+                "LAHIRI_ICRC",
+                "LAHIRI_VP285",
+                "SURYASIDDHANTA",
+                "SURYASIDDHANTA_MSUN",
+                "SS_CITRA",
+                "SS_REVATI",
+                "TRUE_CITRA",
+                "TRUE_MULA",
+                "TRUE_PUSHYA",
+                "TRUE_REVATI",
+                "TRUE_SHEORAN",
+                "BABYL_BRITTON",
+                "VALENS_MOON",
+                "USER"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "perspective_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "Apparent Geocentric",
+                "Heliocentric",
+                "Topocentric",
+                "True Geocentric"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "houses_system_identifier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "F",
+                "H",
+                "I",
+                "i",
+                "K",
+                "L",
+                "M",
+                "N",
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U",
+                "V",
+                "W",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "custom_ayanamsa_t0": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "custom_ayanamsa_ayan_t0": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour",
+        "minute",
+        "city",
+        "name"
+      ]
+    },
+    "SynastryChartDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        },
+        "include_relationship_score": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "SynastryChartRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        },
+        "include_relationship_score": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "TransitChartDataRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "transit_subject": {
+          "$ref": "#/$defs/TransitSubjectModel"
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "transit_subject"
+      ]
+    },
+    "TransitChartRequestModel": {
+      "properties": {
+        "active_points": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Mean_North_Lunar_Node",
+                  "True_North_Lunar_Node",
+                  "Mean_South_Lunar_Node",
+                  "True_South_Lunar_Node",
+                  "Chiron",
+                  "Mean_Lilith",
+                  "True_Lilith",
+                  "Earth",
+                  "Pholus",
+                  "Ceres",
+                  "Pallas",
+                  "Juno",
+                  "Vesta",
+                  "Eris",
+                  "Sedna",
+                  "Haumea",
+                  "Makemake",
+                  "Ixion",
+                  "Orcus",
+                  "Quaoar",
+                  "Regulus",
+                  "Spica",
+                  "Aldebaran",
+                  "Antares",
+                  "Sirius",
+                  "Fomalhaut",
+                  "Algol",
+                  "Betelgeuse",
+                  "Canopus",
+                  "Procyon",
+                  "Arcturus",
+                  "Pollux",
+                  "Deneb",
+                  "Altair",
+                  "Rigel",
+                  "Achernar",
+                  "Capella",
+                  "Vega",
+                  "Alcyone",
+                  "Alphecca",
+                  "Algorab",
+                  "Deneb_Algedi",
+                  "Alkaid",
+                  "Pars_Fortunae",
+                  "Pars_Spiritus",
+                  "Pars_Amoris",
+                  "Pars_Fidei",
+                  "Vertex",
+                  "Anti_Vertex",
+                  "Ascendant",
+                  "Medium_Coeli",
+                  "Descendant",
+                  "Imum_Coeli"
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_aspects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ActiveAspect-Input"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_method": {
+          "type": "string",
+          "enum": [
+            "weighted",
+            "pure_count"
+          ]
+        },
+        "custom_distribution_weights": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark",
+                "dark-high-contrast",
+                "classic",
+                "strawberry",
+                "black-and-white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "EN",
+                "FR",
+                "PT",
+                "IT",
+                "CN",
+                "ES",
+                "RU",
+                "TR",
+                "DE",
+                "HI"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "split_chart": {
+          "type": "boolean"
+        },
+        "transparent_background": {
+          "type": "boolean"
+        },
+        "show_house_position_comparison": {
+          "type": "boolean"
+        },
+        "show_cusp_position_comparison": {
+          "type": "boolean"
+        },
+        "show_degree_indicators": {
+          "type": "boolean"
+        },
+        "show_aspect_icons": {
+          "type": "boolean"
+        },
+        "custom_title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "modern"
+          ]
+        },
+        "show_zodiac_background_ring": {
+          "type": "boolean"
+        },
+        "double_chart_aspect_grid_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "table"
+          ]
+        },
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "transit_subject": {
+          "$ref": "#/$defs/TransitSubjectModel"
+        },
+        "include_house_comparison": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "first_subject",
+        "transit_subject"
+      ]
+    },
+    "TransitSubjectModel": {
+      "properties": {
+        "year": {
+          "type": "integer",
+          "maximum": 3000.0,
+          "minimum": 1.0
+        },
+        "month": {
+          "type": "integer",
+          "maximum": 12.0,
+          "minimum": 1.0
+        },
+        "day": {
+          "type": "integer",
+          "maximum": 31.0,
+          "minimum": 1.0
+        },
+        "hour": {
+          "type": "integer",
+          "maximum": 23.0,
+          "minimum": 0.0
+        },
+        "minute": {
+          "type": "integer",
+          "maximum": 59.0,
+          "minimum": 0.0
+        },
+        "second": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 59.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "longitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 180.0,
+              "minimum": -180.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latitude": {
+          "anyOf": [
+            {
+              "type": "number",
+              "maximum": 90.0,
+              "minimum": -90.0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "altitude": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "city": {
+          "type": "string"
+        },
+        "nation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_dst": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geonames_username": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "year",
+        "month",
+        "day",
+        "hour",
+        "minute",
+        "city"
+      ]
+    }
+  }
+}
