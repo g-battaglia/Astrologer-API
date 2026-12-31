@@ -1,0 +1,13 @@
+{
+  "name": "Historical fixture",
+  "year": 1946,
+  "month": 6,
+  "day": 16,
+  "hour": 10,
+  "minute": 10,
+  "longitude": 12.4963655,
+  "latitude": 41.9027835,
+  "city": "Roma",
+  "timezone": "Europe/Rome",
+  "language": "IT"
+}

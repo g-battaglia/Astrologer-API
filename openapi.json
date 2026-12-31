@@ -1,0 +1,1664 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Astrologer API",
+    "version": "3.0.0",
+    "description": "Hosted v3 operations available through the RapidAPI gateway. Use a consumer application subscribed to this version."
+  },
+  "servers": [
+    {
+      "url": "https://astrologer.p.rapidapi.com"
+    }
+  ],
+  "security": [
+    {
+      "RapidAPIKey": []
+    }
+  ],
+  "paths": {
+    "/api/v3/now": {
+      "get": {
+        "tags": [
+          "Astrology"
+        ],
+        "summary": "Get Now",
+        "description": "Returns the current astrological data in JSON format.",
+        "operationId": "get_now_api_v3_now_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AstrologicalDataResponseModel"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v3/birth-chart": {
+      "post": {
+        "tags": [
+          "Astrology"
+        ],
+        "summary": "Birth Chart",
+        "description": "Returns the Birth Chart of a subject in SVG format. Also includes the Birth Chart data and aspects in JSON.\nParameters to be inserted in the body:\n\n* `name` - The name of the person to get the Birth Chart for.\n* `year` - The year of birth.\n* `month` - The month of birth.\n* `day` - The day of birth.\n* `hour` - The hour of birth.\n* `minute` - The minute of birth.\n* `latitude` - The latitude of the birth location.\n* `longitude` - The longitude of the birth location.\n* `city` - The name of city of birth.\n* `timezone` - The timezone of the birth location.\n* `language` - The language of the birth chart, currently just English, Italian and Portuguese are available.",
+        "operationId": "birth_chart_api_v3_birth_chart_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectModel"
+              },
+              "example": {
+                "name": "Historical fixture",
+                "year": 1946,
+                "month": 6,
+                "day": 16,
+                "hour": 10,
+                "minute": 10,
+                "longitude": 12.4963655,
+                "latitude": 41.9027835,
+                "city": "Roma",
+                "timezone": "Europe/Rome",
+                "language": "IT"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AstrologicalBirthChartResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v3/birth-data": {
+      "post": {
+        "tags": [
+          "Astrology"
+        ],
+        "summary": "Birth Data",
+        "description": "Get the astrological birth data of a subject.",
+        "operationId": "birth_data_api_v3_birth_data_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectModel"
+              },
+              "example": {
+                "name": "Synthetic 0",
+                "year": 2037,
+                "month": 10,
+                "day": 19,
+                "hour": 23,
+                "minute": 34,
+                "latitude": -53.86623027213319,
+                "longitude": 167.42076932223847,
+                "city": "Rome",
+                "timezone": "UTC",
+                "language": "EN"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AstrologicalDataResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v3/composite-chart": {
+      "post": {
+        "tags": [
+          "Astrology"
+        ],
+        "summary": "Composite Chart",
+        "description": "Get the composite chart data of two subjects.",
+        "operationId": "composite_chart_api_v3_composite_chart_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_composite_chart_api_v3_composite_chart_post"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Synthetic 0",
+                  "year": 2037,
+                  "month": 10,
+                  "day": 19,
+                  "hour": 23,
+                  "minute": 34,
+                  "latitude": -53.86623027213319,
+                  "longitude": 167.42076932223847,
+                  "city": "Rome",
+                  "timezone": "UTC",
+                  "language": "EN"
+                },
+                "second_subject": {
+                  "name": "Synthetic 300",
+                  "year": 2136,
+                  "month": 7,
+                  "day": 1,
+                  "hour": 5,
+                  "minute": 27,
+                  "latitude": 74.81792767436912,
+                  "longitude": -39.52294764592136,
+                  "city": "Rome",
+                  "timezone": "UTC",
+                  "language": "EN"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "warning": {
+                      "type": "string"
+                    },
+                    "aspects": {
+                      "type": "array"
+                    },
+                    "chart": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v3/discepolo-score": {
+      "post": {
+        "tags": [
+          "Astrology"
+        ],
+        "summary": "Discepolo Score",
+        "description": "Get compatibility score number according to Ciro Discepolo method.",
+        "operationId": "discepolo_score_api_v3_discepolo_score_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_discepolo_score_api_v3_discepolo_score_post"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Synthetic 0",
+                  "year": 2037,
+                  "month": 10,
+                  "day": 19,
+                  "hour": 23,
+                  "minute": 34,
+                  "latitude": -53.86623027213319,
+                  "longitude": 167.42076932223847,
+                  "city": "Rome",
+                  "timezone": "UTC",
+                  "language": "EN"
+                },
+                "second_subject": {
+                  "name": "Synthetic 300",
+                  "year": 2136,
+                  "month": 7,
+                  "day": 1,
+                  "hour": 5,
+                  "minute": 27,
+                  "latitude": 74.81792767436912,
+                  "longitude": -39.52294764592136,
+                  "city": "Rome",
+                  "timezone": "UTC",
+                  "language": "EN"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "warning": {
+                      "type": "string"
+                    },
+                    "aspects": {
+                      "type": "array"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v3/info": {
+      "get": {
+        "tags": [
+          "Miscellaneous"
+        ],
+        "summary": "API and ephemeris information",
+        "description": "Check installed package versions, the LEB2 profile and release links. No request body or chart calculation.",
+        "operationId": "releaseInfo",
+        "responses": {
+          "200": {
+            "description": "Release metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseInfo"
+                },
+                "example": {
+                  "status": "OK",
+                  "api_version": "3",
+                  "kerykeion_version": "3.5.1",
+                  "libephemeris_version": "5.1.0",
+                  "ephemeris_engine": "LibEphemeris",
+                  "ephemeris_format": "LEB2",
+                  "precision_tier": "extended",
+                  "astronomical_data": "NASA/JPL",
+                  "ephemeris_manifest": "https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/transparency/v3/pypi-5.1.0-20261231/leb2.json",
+                  "licensing": "https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/LICENSING.md"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication required"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "name": "X-RapidAPI-Key",
+        "in": "header"
+      }
+    },
+    "parameters": {
+      "RapidAPIHost": {
+        "name": "X-RapidAPI-Host",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "astrologer.p.rapidapi.com"
+          ]
+        },
+        "example": "astrologer.p.rapidapi.com"
+      }
+    },
+    "schemas": {
+      "AstrologicalBirthChartResponseModel": {
+        "properties": {
+          "chart": {
+            "type": "string",
+            "title": "Chart",
+            "description": "Astrological chart SVG in string format",
+            "default": "SVG_Object"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AstrologicalDataModel"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Status of the response",
+            "default": "OK"
+          }
+        },
+        "type": "object",
+        "title": "AstrologicalBirthChartResponseModel",
+        "description": "Astrological chart response model."
+      },
+      "AstrologicalDataModel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name of the subject",
+            "default": "Mario Rossi"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year",
+            "description": "Year of birth",
+            "default": 1980
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month",
+            "description": "Month of birth",
+            "default": 1
+          },
+          "day": {
+            "type": "integer",
+            "title": "Day",
+            "description": "Day of birth",
+            "default": 1
+          },
+          "hour": {
+            "type": "integer",
+            "title": "Hour",
+            "description": "Hour of birth",
+            "default": 0
+          },
+          "minute": {
+            "type": "integer",
+            "title": "Minute",
+            "description": "Minute of birth",
+            "default": 0
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "City of birth",
+            "default": "Rome"
+          },
+          "nation": {
+            "type": "string",
+            "title": "Nation",
+            "description": "Nation of birth",
+            "default": "Italy"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng",
+            "description": "Longitude of birth",
+            "default": 12.496366
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat",
+            "description": "Latitude of birth",
+            "default": 41.902783
+          },
+          "tz_str": {
+            "type": "string",
+            "title": "Tz Str",
+            "description": "Timezone of birth",
+            "default": "CET"
+          },
+          "zodiac_type": {
+            "type": "string",
+            "title": "Zodiac Type",
+            "description": "Zodiac type",
+            "default": "Tropic"
+          },
+          "local_time": {
+            "type": "number",
+            "title": "Local Time",
+            "description": "Local time",
+            "default": 0.0
+          },
+          "utc_time": {
+            "type": "number",
+            "title": "Utc Time",
+            "description": "UTC time",
+            "default": 0.0
+          },
+          "julian_day": {
+            "type": "number",
+            "title": "Julian Day",
+            "description": "Julian day",
+            "default": 0.0
+          },
+          "sun": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Sun",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "moon": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Moon",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "mercury": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Mercury",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "venus": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Venus",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "mars": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Mars",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "jupiter": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Jupiter",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "saturn": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Saturn",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "uranus": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Uranus",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "neptune": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Neptune",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "pluto": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Pluto",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "first_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "First House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "second_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Second House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "third_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Third House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "fourth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Fourth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "fifth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Fifth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "sixth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Sixth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "seventh_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Seventh House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "eighth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Eighth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "ninth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Ninth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "tenth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Tenth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "eleventh_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Eleventh House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "twelfth_house": {
+            "$ref": "#/components/schemas/AstrologicalHouseModel",
+            "description": "Twelfth House",
+            "default": {
+              "name": "First House",
+              "quality": "Cardinal",
+              "element": "Air",
+              "sign": "Lib",
+              "sign_num": 6,
+              "position": 23.601816240113607,
+              "abs_pos": 203.6018162401136,
+              "emoji": "♎️",
+              "point_type": "House"
+            }
+          },
+          "mean_node": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "Mean Node",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "true_node": {
+            "$ref": "#/components/schemas/AstrologicalObjectModel",
+            "description": "True Node",
+            "default": {
+              "name": "Sun",
+              "quality": "Cardinal",
+              "element": "Fire",
+              "sign": "Ari",
+              "sign_num": 0,
+              "position": 5.435,
+              "abs_pos": 5.435,
+              "emoji": "♈️",
+              "point_type": "Planet",
+              "house": "First House",
+              "retrograde": false
+            }
+          },
+          "lunar_phase": {
+            "$ref": "#/components/schemas/LunarPhaseModel",
+            "description": "Lunar phase",
+            "default": {
+              "degrees_between_s_m": 215,
+              "moon_phase": 17,
+              "sun_phase": 16,
+              "moon_emoji": "🌖"
+            }
+          }
+        },
+        "type": "object",
+        "title": "AstrologicalDataModel",
+        "description": "Astrological data model."
+      },
+      "AstrologicalDataResponseModel": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AstrologicalDataModel",
+            "description": "Astrological data",
+            "default": {
+              "name": "Mario Rossi",
+              "year": 1980,
+              "month": 1,
+              "day": 1,
+              "hour": 0,
+              "minute": 0,
+              "city": "Rome",
+              "nation": "Italy",
+              "lng": 12.496366,
+              "lat": 41.902783,
+              "tz_str": "CET",
+              "zodiac_type": "Tropic",
+              "local_time": 0.0,
+              "utc_time": 0.0,
+              "julian_day": 0.0,
+              "sun": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "moon": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "mercury": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "venus": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "mars": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "jupiter": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "saturn": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "uranus": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "neptune": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "pluto": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "first_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "second_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "third_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "fourth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "fifth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "sixth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "seventh_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "eighth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "ninth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "tenth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "eleventh_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "twelfth_house": {
+                "abs_pos": 203.6018162401136,
+                "element": "Air",
+                "emoji": "♎️",
+                "name": "First House",
+                "point_type": "House",
+                "position": 23.601816240113607,
+                "quality": "Cardinal",
+                "sign": "Lib",
+                "sign_num": 6
+              },
+              "mean_node": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "true_node": {
+                "abs_pos": 5.435,
+                "element": "Fire",
+                "emoji": "♈️",
+                "house": "First House",
+                "name": "Sun",
+                "point_type": "Planet",
+                "position": 5.435,
+                "quality": "Cardinal",
+                "retrograde": false,
+                "sign": "Ari",
+                "sign_num": 0
+              },
+              "lunar_phase": {
+                "degrees_between_s_m": 215,
+                "moon_emoji": "🌖",
+                "moon_phase": 17,
+                "sun_phase": 16
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Status of the response",
+            "default": "OK"
+          }
+        },
+        "type": "object",
+        "title": "AstrologicalDataResponseModel",
+        "description": "Astrological data response model."
+      },
+      "AstrologicalHouseModel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "First House"
+          },
+          "quality": {
+            "type": "string",
+            "title": "Quality",
+            "default": "Cardinal"
+          },
+          "element": {
+            "type": "string",
+            "title": "Element",
+            "default": "Air"
+          },
+          "sign": {
+            "type": "string",
+            "title": "Sign",
+            "default": "Lib"
+          },
+          "sign_num": {
+            "type": "integer",
+            "title": "Sign Num",
+            "default": 6
+          },
+          "position": {
+            "type": "number",
+            "title": "Position",
+            "default": 23.601816240113607
+          },
+          "abs_pos": {
+            "type": "number",
+            "title": "Abs Pos",
+            "default": 203.6018162401136
+          },
+          "emoji": {
+            "type": "string",
+            "title": "Emoji",
+            "default": "♎️"
+          },
+          "point_type": {
+            "type": "string",
+            "title": "Point Type",
+            "default": "House"
+          }
+        },
+        "type": "object",
+        "title": "AstrologicalHouseModel"
+      },
+      "AstrologicalObjectModel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Sun"
+          },
+          "quality": {
+            "type": "string",
+            "title": "Quality",
+            "default": "Cardinal"
+          },
+          "element": {
+            "type": "string",
+            "title": "Element",
+            "default": "Fire"
+          },
+          "sign": {
+            "type": "string",
+            "title": "Sign",
+            "default": "Ari"
+          },
+          "sign_num": {
+            "type": "integer",
+            "title": "Sign Num",
+            "default": 0
+          },
+          "position": {
+            "type": "number",
+            "title": "Position",
+            "default": 5.435
+          },
+          "abs_pos": {
+            "type": "number",
+            "title": "Abs Pos",
+            "default": 5.435
+          },
+          "emoji": {
+            "type": "string",
+            "title": "Emoji",
+            "default": "♈️"
+          },
+          "point_type": {
+            "type": "string",
+            "title": "Point Type",
+            "default": "Planet"
+          },
+          "house": {
+            "type": "string",
+            "title": "House",
+            "default": "First House"
+          },
+          "retrograde": {
+            "type": "boolean",
+            "title": "Retrograde",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "AstrologicalObjectModel"
+      },
+      "Body_composite_chart_api_v3_composite_chart_post": {
+        "properties": {
+          "first_subject": {
+            "$ref": "#/components/schemas/SubjectModel"
+          },
+          "second_subject": {
+            "$ref": "#/components/schemas/SubjectModel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_subject",
+          "second_subject"
+        ],
+        "title": "Body_composite_chart_api_v3_composite_chart_post"
+      },
+      "Body_discepolo_score_api_v3_discepolo_score_post": {
+        "properties": {
+          "first_subject": {
+            "$ref": "#/components/schemas/SubjectModel"
+          },
+          "second_subject": {
+            "$ref": "#/components/schemas/SubjectModel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_subject",
+          "second_subject"
+        ],
+        "title": "Body_discepolo_score_api_v3_discepolo_score_post"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LunarPhaseModel": {
+        "properties": {
+          "degrees_between_s_m": {
+            "type": "integer",
+            "title": "Degrees Between S M",
+            "default": 215
+          },
+          "moon_phase": {
+            "type": "integer",
+            "title": "Moon Phase",
+            "default": 17
+          },
+          "sun_phase": {
+            "type": "integer",
+            "title": "Sun Phase",
+            "default": 16
+          },
+          "moon_emoji": {
+            "type": "string",
+            "title": "Moon Emoji",
+            "default": "🌖"
+          }
+        },
+        "type": "object",
+        "title": "LunarPhaseModel"
+      },
+      "SubjectModel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name of the person to get the Birth Chart for.",
+            "example": "Mario Rossi"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year",
+            "description": "The year of birth.",
+            "example": 1946
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month",
+            "description": "The month of birth.",
+            "example": 6
+          },
+          "day": {
+            "type": "integer",
+            "title": "Day",
+            "description": "The day of birth.",
+            "example": 16
+          },
+          "hour": {
+            "type": "integer",
+            "title": "Hour",
+            "description": "The hour of birth.",
+            "example": 10
+          },
+          "minute": {
+            "type": "integer",
+            "title": "Minute",
+            "description": "The minute of birth.",
+            "example": 10
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude",
+            "description": "The longitude of the birth location. Defaults on London.",
+            "default": 0,
+            "example": 12.4963655
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude",
+            "description": "The latitude of the birth location. Defaults on London.",
+            "default": 51.4825766,
+            "example": 41.9027835
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "The name of city of birth.",
+            "default": "London",
+            "example": "Roma"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "description": "The timezone of the birth location.",
+            "default": "Europe/London",
+            "example": "Europe/Rome"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "description": "The language of the birth chart, currently just English, Italian and Portuguese are available.",
+            "default": "EN",
+            "example": "IT"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "year",
+          "month",
+          "day",
+          "hour",
+          "minute"
+        ],
+        "title": "SubjectModel",
+        "description": "Astrological type for a subject."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ReleaseInfo": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "OK",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "kerykeion_version": {
+            "type": "string",
+            "title": "Kerykeion Version"
+          },
+          "libephemeris_version": {
+            "type": "string",
+            "title": "Libephemeris Version"
+          },
+          "ephemeris_engine": {
+            "type": "string",
+            "const": "LibEphemeris",
+            "title": "Ephemeris Engine"
+          },
+          "ephemeris_format": {
+            "type": "string",
+            "const": "LEB2",
+            "title": "Ephemeris Format"
+          },
+          "precision_tier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "base",
+                  "medium",
+                  "extended"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision Tier"
+          },
+          "astronomical_data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Astronomical Data"
+          },
+          "ephemeris_manifest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ephemeris Manifest"
+          },
+          "licensing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Licensing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "api_version",
+          "kerykeion_version",
+          "libephemeris_version",
+          "ephemeris_engine",
+          "ephemeris_format",
+          "precision_tier",
+          "astronomical_data",
+          "ephemeris_manifest",
+          "licensing"
+        ],
+        "title": "ReleaseInfo",
+        "description": "The configured release, not a trace of an individual calculation."
+      }
+    }
+  }
+}
