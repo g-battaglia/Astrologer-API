@@ -9,7 +9,7 @@ It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-o
 -   NASA-grade astronomical accuracy
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
--   Independent of Swiss Ephemeris. No Swiss Ephemeris license needed.
+-   Check engine versions and the `.leb2` data profile with `GET /api/v5/info`
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
@@ -138,6 +138,18 @@ The API provides AI-optimized context endpoints that return structured XML descr
 -   `/api/v5/now/context` (POST) - Current moment with AI context
 
 These endpoints accept the same parameters as their corresponding chart-data endpoints but return `context` (AI-optimized XML context string) instead of SVG charts.
+
+### Engine and data
+
+-   `GET /api/v5/info` returns the Kerykeion and LibEphemeris versions and a link to the `.leb2` file inventory. Send the usual RapidAPI headers without a request body.
+
+The [LEB2 inventory](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/transparency/v5/pypi-5.1.0-20261231/leb2.json) lists files available to this release, not which files a calculation reads. See [licensing and attribution](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/LICENSING.md). Use the key for an application subscribed to v5.
+
+```bash
+curl --request GET 'https://astrologer.p.rapidapi.com/api/v5/info' \
+  --header 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
+  --header "X-RapidAPI-Key: $RAPIDAPI_KEY"
+```
 
 ## Documentation
 
@@ -655,7 +667,7 @@ All data endpoints return enriched point data with these fields (added in the ke
 | `magnitude` | `float \| null` | Visual magnitude (fixed stars only, `null` for planets) |
 | `ayanamsa_value` | `float \| null` | Ayanamsa offset in degrees (sidereal charts only, `null` for tropical) |
 
-House cusp speeds are now computed via Swiss Ephemeris `houses_ex2()` instead of returning `null` or `360.0`.
+House cusp speeds are calculated instead of returning `null` or `360.0`.
 
 These fields are always present in the response — no request parameters needed.
 
@@ -840,7 +852,7 @@ The SVGs are responsive by default. You can control their size via the container
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
 
-**No Swiss Ephemeris license needed.** [Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).
+[Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
@@ -853,12 +865,19 @@ Licensing note: Astrologer API is open source (AGPLv3). Using the hosted API via
 
 **What does “NASA-grade precision” mean for Astrologer API?** LibEphemeris calculates planetary and lunar positions directly from [NASA/JPL DE440/DE441 ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html), including locally derived coefficients. Accuracy and coverage depend on the body and date.
 
-**Is Astrologer API v5 independent of Swiss Ephemeris?** Yes. Hosted v5 uses LibEphemeris exclusively. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+**What is a `.leb2` file?** It stores coefficients that LibEphemeris uses to calculate positions.
 
-**Do I need a Swiss Ephemeris license?** No. You can use Astrologer API v5 with your RapidAPI subscription, without a separate Swiss Ephemeris license.
+**Do I need to download the data?** No. The hosted API manages the files.
 
 **Can I use the hosted API in a commercial or closed-source app?** Yes. You can call the hosted API from a closed-source app under the service terms. Self-hosted software has its own license terms.
 
 **Do I need to upgrade to v6 or v6.1 to use LibEphemeris?** No. Hosted v3, v4, v5, v6 and v6.1 all use LibEphemeris. Keep your existing API version and request format.
 
 [Full v5 FAQ](https://kerykeion.net/astrologer-api/docs/v5/faq) · [Licensing and data sources](https://kerykeion.net/astrologer-api/licensing)
+
+
+## Hosted API v5 — consumer resources
+
+- [Request examples for 29 operations](https://github.com/g-battaglia/Astrologer-API/blob/v5/REQUESTS.md)
+- [OpenAPI contract](https://github.com/g-battaglia/Astrologer-API/blob/v5/openapi.json)
+- [Agent skill](https://github.com/g-battaglia/Astrologer-API/blob/v5/skills/astrologer-api/SKILL.md)

@@ -1,6 +1,6 @@
 # Astrologer API v5 Endpoints
 
-This document describes the v5 REST API endpoints for the Astrologer API. All endpoints accept JSON payloads and return JSON responses.
+This document describes the v5 REST API endpoints for the Astrologer API. POST endpoints accept JSON payloads. All endpoints return JSON responses.
 
 ## Base URL
 
@@ -1053,6 +1053,10 @@ Provide insights on career potential.
 -   **Consistent Format**: Standardized output across all chart types
 
 ---
+
+## Engine and data
+
+`GET /api/v5/info` uses the same RapidAPI headers and no body. It returns engine versions, the LEB2 profile and links to the release inventory and licensing information. See the [request index](REQUESTS.md) for all 29 operations.
 
 ## Response Models
 

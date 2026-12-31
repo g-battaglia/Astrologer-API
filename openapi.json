@@ -2,33 +2,48 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Astrologer API",
-    "summary": "Data Driven Astrology",
-    "description": "NASA-grade astronomical data directly based on NASA/JPL DE440/DE441 ephemerides, via independently developed LibEphemeris. The hosted Astrologer API has no Swiss Ephemeris runtime dependency; no separate Swiss Ephemeris license is required for commercial or closed-source hosted use under applicable service terms. See https://kerykeion.net/astrologer-api/licensing.\n\nThe Astrologer API is a RESTful service providing extensive astrology calculations, designed for seamless integration into projects. It offers a rich set of astrological charts and data, making it an invaluable tool for both developers and astrology enthusiasts.",
-    "contact": {
-      "name": "Kerykeion Astrology",
-      "url": "https://www.kerykeion.net/",
-      "email": "kerykeion.astrology@gmail.com"
-    },
-    "license": {
-      "name": "AGPL-3.0",
-      "url": "https://www.gnu.org/licenses/agpl-3.0.html"
-    },
-    "version": "5.0.0"
+    "version": "5.0.0",
+    "description": "Hosted v5 operations available through the RapidAPI gateway. Use a consumer application subscribed to this version."
   },
+  "servers": [
+    {
+      "url": "https://astrologer.p.rapidapi.com"
+    }
+  ],
+  "security": [
+    {
+      "RapidAPIKey": []
+    }
+  ],
   "paths": {
-    "/api/v5/now/chart": {
+    "/api/v5/chart-data/birth-chart": {
       "post": {
         "tags": [
-          "Charts"
+          "Chart Data"
         ],
-        "summary": "Now Chart",
-        "description": "**POST** `/api/v5/now/chart`\n\nReturns chart data and SVG for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, configuration, rendering options\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel\n- `chart`: SVG (or `chart_wheel` + `chart_grid`)",
-        "operationId": "now_chart_api_v5_now_chart_post",
+        "summary": "Natal Chart Data",
+        "description": "**POST** `/api/v5/chart-data/birth-chart`\n\nReturns full natal chart data without SVG rendering.\n\n**Parameters:**\n- `subject`: SubjectModel\n- `active_points` / `active_aspects` (optional overrides)\n- `distribution_method`, `custom_distribution_weights` (optional)\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "natal_chart_data_api_v5_chart_data_birth_chart_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NowChartRequestModel"
+                "$ref": "#/components/schemas/BirthChartDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                }
               }
             }
           },
@@ -40,7 +55,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ChartResponseModel"
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
                 }
               }
             }
@@ -56,29 +71,362 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart-data/composite": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Composite Chart Data",
+        "description": "**POST** `/api/v5/chart-data/composite`\n\nReturns midpoint composite chart data (no SVG rendering).\n\n**Parameters:**\n- `first_subject`, `second_subject`\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "composite_chart_data_api_v5_chart_data_composite_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompositeChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
+              }
             }
           },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
+                }
+              }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart-data/lunar-return": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Lunar Return Data",
+        "description": "**POST** `/api/v5/chart-data/lunar-return`\n\nCalculates the lunar return and returns data only.\n\n**Parameters:**\n- Same as solar-return chart-data.\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "lunar_return_data_api_v5_chart_data_lunar_return_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "wheel_type": "dual"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart-data/solar-return": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Solar Return Data",
+        "description": "**POST** `/api/v5/chart-data/solar-return`\n\nCalculates the solar return for a given year/month/instant and returns data only.\n\n**Parameters:**\n- `subject`: SubjectModel (natal)\n- `year` or `month`+`year` or `iso_datetime`\n- `wheel_type`: \"dual\"|\"single\" (affects data model)\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "solar_return_data_api_v5_chart_data_solar_return_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "wheel_type": "dual"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart-data/synastry": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Synastry Chart Data",
+        "description": "**POST** `/api/v5/chart-data/synastry`\n\nReturns synastry chart data comparing two subjects; no SVG rendering.\n\n**Parameters:**\n- `first_subject`, `second_subject`: SubjectModel\n- `include_house_comparison`, `include_relationship_score` (flags)\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "synastry_chart_data_api_v5_chart_data_synastry_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SynastryChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart-data/transit": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Transit Chart Data",
+        "description": "**POST** `/api/v5/chart-data/transit`\n\nReturns transit analysis data (current/selected transits to natal chart), no SVG.\n\n**Parameters:**\n- `first_subject`: SubjectModel (natal)\n- `transit_subject`: SubjectModel (transit moment)\n- `include_house_comparison` flag\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
+        "operationId": "transit_chart_data_api_v5_chart_data_transit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "transit_subject": {
+                  "name": "Transit 2024",
+                  "year": 2024,
+                  "month": 6,
+                  "day": 1,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartDataResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -96,6 +444,21 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BirthChartRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                }
               }
             }
           },
@@ -123,96 +486,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart/synastry": {
-      "post": {
-        "tags": [
-          "Charts"
-        ],
-        "summary": "Synastry Chart",
-        "description": "**POST** `/api/v5/chart/synastry`\n\nReturns synastry chart data and a dual-wheel SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `chart` (or `chart_wheel` + `chart_grid` when split_chart=true)\n- `chart_data`",
-        "operationId": "synastry_chart_api_v5_chart_synastry_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SynastryChartRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -230,6 +506,34 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CompositeChartRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
               }
             }
           },
@@ -257,163 +561,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart/transit": {
-      "post": {
-        "tags": [
-          "Charts"
-        ],
-        "summary": "Transit Chart",
-        "description": "**POST** `/api/v5/chart/transit`\n\nReturns transit data and rendered SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `chart` (or `chart_wheel` + `chart_grid`)\n- `chart_data`",
-        "operationId": "transit_chart_api_v5_chart_transit_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TransitChartRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart/solar-return": {
-      "post": {
-        "tags": [
-          "Charts"
-        ],
-        "summary": "Solar Return Chart",
-        "description": "**POST** `/api/v5/chart/solar-return`\n\nReturns solar return data and rendered SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `return_type`: \"Solar\"\n- `wheel_type`: \"dual\" | \"single\"\n- `chart` (or `chart_wheel` + `chart_grid`)",
-        "operationId": "solar_return_chart_api_v5_chart_solar_return_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlanetaryReturnRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReturnChartResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -431,6 +581,23 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PlanetaryReturnRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "wheel_type": "single"
               }
             }
           },
@@ -458,46 +625,43 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
     },
-    "/api/v5/subject": {
+    "/api/v5/chart/solar-return": {
       "post": {
         "tags": [
-          "Chart Data"
+          "Charts"
         ],
-        "summary": "Subject Data",
-        "description": "**POST** `/api/v5/subject`\n\nBuilds and returns an astrological subject.\n\n**Parameters:**\n- `subject`: SubjectModel (offline preferred or GeoNames via geonames_username)\n\n**Returns:**\n- `status`: \"OK\"\n- `subject`: AstrologicalSubjectModel (serialized)",
-        "operationId": "subject_data_api_v5_subject_post",
+        "summary": "Solar Return Chart",
+        "description": "**POST** `/api/v5/chart/solar-return`\n\nReturns solar return data and rendered SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `return_type`: \"Solar\"\n- `wheel_type`: \"dual\" | \"single\"\n- `chart` (or `chart_wheel` + `chart_grid`)",
+        "operationId": "solar_return_chart_api_v5_chart_solar_return_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BirthDataRequestModel"
+                "$ref": "#/components/schemas/PlanetaryReturnRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "wheel_type": "dual"
               }
             }
           },
@@ -509,7 +673,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SubjectResponseModel"
+                  "$ref": "#/components/schemas/ReturnChartResponseModel"
                 }
               }
             }
@@ -525,46 +689,54 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
     },
-    "/api/v5/now/subject": {
+    "/api/v5/chart/synastry": {
       "post": {
         "tags": [
-          "Chart Data"
+          "Charts"
         ],
-        "summary": "Now Subject",
-        "description": "**POST** `/api/v5/now/subject`\n\nReturns an astrological subject for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, `zodiac_type`, `sidereal_mode`, `perspective_type`, `houses_system_identifier`\n\n**Returns:**\n- `status`: \"OK\"\n- `subject`: AstrologicalSubjectModel",
-        "operationId": "now_subject_api_v5_now_subject_post",
+        "summary": "Synastry Chart",
+        "description": "**POST** `/api/v5/chart/synastry`\n\nReturns synastry chart data and a dual-wheel SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `chart` (or `chart_wheel` + `chart_grid` when split_chart=true)\n- `chart_data`",
+        "operationId": "synastry_chart_api_v5_chart_synastry_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NowSubjectRequestModel"
+                "$ref": "#/components/schemas/SynastryChartRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
               }
             }
           },
@@ -576,7 +748,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SubjectResponseModel"
+                  "$ref": "#/components/schemas/ChartResponseModel"
                 }
               }
             }
@@ -592,29 +764,84 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/chart/transit": {
+      "post": {
+        "tags": [
+          "Charts"
+        ],
+        "summary": "Transit Chart",
+        "description": "**POST** `/api/v5/chart/transit`\n\nReturns transit data and rendered SVG chart.\n\n**Parameters:**\n- `theme`, `language`, `style`, `split_chart`, `transparent_background`\n- `show_house_position_comparison`, `show_cusp_position_comparison`, `show_degree_indicators`\n- `show_zodiac_background_ring`, `double_chart_aspect_grid_type`, `custom_title`\n\n**Returns:**\n- `chart` (or `chart_wheel` + `chart_grid`)\n- `chart_data`",
+        "operationId": "transit_chart_api_v5_chart_transit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitChartRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "transit_subject": {
+                  "name": "Transit 2024",
+                  "year": 2024,
+                  "month": 6,
+                  "day": 1,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                }
+              }
             }
           },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartResponseModel"
+                }
+              }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -632,6 +859,34 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SynastryChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
               }
             }
           },
@@ -659,498 +914,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/birth-chart": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Natal Chart Data",
-        "description": "**POST** `/api/v5/chart-data/birth-chart`\n\nReturns full natal chart data without SVG rendering.\n\n**Parameters:**\n- `subject`: SubjectModel\n- `active_points` / `active_aspects` (optional overrides)\n- `distribution_method`, `custom_distribution_weights` (optional)\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "natal_chart_data_api_v5_chart_data_birth_chart_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BirthChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/synastry": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Synastry Chart Data",
-        "description": "**POST** `/api/v5/chart-data/synastry`\n\nReturns synastry chart data comparing two subjects; no SVG rendering.\n\n**Parameters:**\n- `first_subject`, `second_subject`: SubjectModel\n- `include_house_comparison`, `include_relationship_score` (flags)\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "synastry_chart_data_api_v5_chart_data_synastry_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SynastryChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/composite": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Composite Chart Data",
-        "description": "**POST** `/api/v5/chart-data/composite`\n\nReturns midpoint composite chart data (no SVG rendering).\n\n**Parameters:**\n- `first_subject`, `second_subject`\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "composite_chart_data_api_v5_chart_data_composite_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompositeChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/transit": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Transit Chart Data",
-        "description": "**POST** `/api/v5/chart-data/transit`\n\nReturns transit analysis data (current/selected transits to natal chart), no SVG.\n\n**Parameters:**\n- `first_subject`: SubjectModel (natal)\n- `transit_subject`: SubjectModel (transit moment)\n- `include_house_comparison` flag\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "transit_chart_data_api_v5_chart_data_transit_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TransitChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/solar-return": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Solar Return Data",
-        "description": "**POST** `/api/v5/chart-data/solar-return`\n\nCalculates the solar return for a given year/month/instant and returns data only.\n\n**Parameters:**\n- `subject`: SubjectModel (natal)\n- `year` or `month`+`year` or `iso_datetime`\n- `wheel_type`: \"dual\"|\"single\" (affects data model)\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "solar_return_data_api_v5_chart_data_solar_return_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/chart-data/lunar-return": {
-      "post": {
-        "tags": [
-          "Chart Data"
-        ],
-        "summary": "Lunar Return Data",
-        "description": "**POST** `/api/v5/chart-data/lunar-return`\n\nCalculates the lunar return and returns data only.\n\n**Parameters:**\n- Same as solar-return chart-data.\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel",
-        "operationId": "lunar_return_data_api_v5_chart_data_lunar_return_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChartDataResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/context/subject": {
-      "post": {
-        "tags": [
-          "AI Context"
-        ],
-        "summary": "Subject Context",
-        "description": "**POST** `/api/v5/context/subject`\n\nBuilds and returns an astrological subject with AI-optimized context.\n\n**Parameters:**\n- `subject`: SubjectModel (offline preferred or GeoNames via geonames_username)\n\n**Returns:**\n- `status`: \"OK\"\n- `subject_context`: AI-optimized context string\n- `subject`: AstrologicalSubjectModel (serialized)",
-        "operationId": "subject_context_api_v5_context_subject_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BirthDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SubjectContextResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1168,6 +934,21 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BirthChartDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test Roma 1990",
+                  "year": 1990,
+                  "month": 6,
+                  "day": 15,
+                  "hour": 14,
+                  "minute": 30,
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
               }
             }
           },
@@ -1195,96 +976,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/context/synastry": {
-      "post": {
-        "tags": [
-          "AI Context"
-        ],
-        "summary": "Synastry Context",
-        "description": "**POST** `/api/v5/context/synastry`\n\nReturns synastry chart data with AI-optimized context.\n\n**Parameters:**\n- `first_subject`, `second_subject`: SubjectModel\n- `include_house_comparison`, `include_relationship_score` (flags)\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel",
-        "operationId": "synastry_context_api_v5_context_synastry_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SynastryChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ContextResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1302,6 +996,34 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CompositeChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test Roma 1990",
+                  "year": 1990,
+                  "month": 6,
+                  "day": 15,
+                  "hour": 14,
+                  "minute": 30,
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Paris",
+                  "year": 1988,
+                  "month": 3,
+                  "day": 20,
+                  "hour": 10,
+                  "minute": 15,
+                  "longitude": 2.3522,
+                  "latitude": 48.8566,
+                  "city": "Paris",
+                  "nation": "FR",
+                  "timezone": "Europe/Paris"
+                }
               }
             }
           },
@@ -1329,163 +1051,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/context/transit": {
-      "post": {
-        "tags": [
-          "AI Context"
-        ],
-        "summary": "Transit Context",
-        "description": "**POST** `/api/v5/context/transit`\n\nReturns transit chart data with AI-optimized context.\n\n**Parameters:**\n- `first_subject`: SubjectModel (natal)\n- `transit_subject`: SubjectModel (transit moment)\n- `include_house_comparison` flag\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel",
-        "operationId": "transit_context_api_v5_context_transit_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TransitChartDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ContextResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
-          }
-        ]
-      }
-    },
-    "/api/v5/context/solar-return": {
-      "post": {
-        "tags": [
-          "AI Context"
-        ],
-        "summary": "Solar Return Context",
-        "description": "**POST** `/api/v5/context/solar-return`\n\nCalculates the solar return and returns data with AI-optimized context.\n\n**Parameters:**\n- `subject`: SubjectModel (natal)\n- `year` or `month`+`year` or `iso_datetime`\n- `wheel_type`: \"dual\"|\"single\" (affects data model)\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel\n- `return_type`: \"Solar\"\n- `wheel_type`: \"dual\" | \"single\"",
-        "operationId": "solar_return_context_api_v5_context_solar_return_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReturnContextResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1503,6 +1071,24 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "month": 6,
+                "wheel_type": "single"
               }
             }
           },
@@ -1530,46 +1116,105 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
     },
-    "/api/v5/now/context": {
+    "/api/v5/context/solar-return": {
       "post": {
         "tags": [
           "AI Context"
         ],
-        "summary": "Now Context",
-        "description": "**POST** `/api/v5/now/context`\n\nReturns an astrological subject with AI context for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, `zodiac_type`, `sidereal_mode`, `perspective_type`, `houses_system_identifier`\n\n**Returns:**\n- `status`: \"OK\"\n- `subject_context`: AI-optimized context string\n- `subject`: AstrologicalSubjectModel (serialized)",
-        "operationId": "now_context_api_v5_now_context_post",
+        "summary": "Solar Return Context",
+        "description": "**POST** `/api/v5/context/solar-return`\n\nCalculates the solar return and returns data with AI-optimized context.\n\n**Parameters:**\n- `subject`: SubjectModel (natal)\n- `year` or `month`+`year` or `iso_datetime`\n- `wheel_type`: \"dual\"|\"single\" (affects data model)\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel\n- `return_type`: \"Solar\"\n- `wheel_type`: \"dual\" | \"single\"",
+        "operationId": "solar_return_context_api_v5_context_solar_return_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NowSubjectRequestModel"
+                "$ref": "#/components/schemas/PlanetaryReturnDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test London",
+                  "year": 1980,
+                  "month": 12,
+                  "day": 12,
+                  "hour": 12,
+                  "minute": 12,
+                  "longitude": 0,
+                  "latitude": 51.4825766,
+                  "city": "London",
+                  "nation": "GB",
+                  "timezone": "Europe/London"
+                },
+                "year": 2024,
+                "wheel_type": "dual"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnContextResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/context/subject": {
+      "post": {
+        "tags": [
+          "AI Context"
+        ],
+        "summary": "Subject Context",
+        "description": "**POST** `/api/v5/context/subject`\n\nBuilds and returns an astrological subject with AI-optimized context.\n\n**Parameters:**\n- `subject`: SubjectModel (offline preferred or GeoNames via geonames_username)\n\n**Returns:**\n- `status`: \"OK\"\n- `subject_context`: AI-optimized context string\n- `subject`: AstrologicalSubjectModel (serialized)",
+        "operationId": "subject_context_api_v5_context_subject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BirthDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test Roma 1990",
+                  "year": 1990,
+                  "month": 6,
+                  "day": 15,
+                  "hour": 14,
+                  "minute": 30,
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
               }
             }
           },
@@ -1597,29 +1242,159 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/context/synastry": {
+      "post": {
+        "tags": [
+          "AI Context"
+        ],
+        "summary": "Synastry Context",
+        "description": "**POST** `/api/v5/context/synastry`\n\nReturns synastry chart data with AI-optimized context.\n\n**Parameters:**\n- `first_subject`, `second_subject`: SubjectModel\n- `include_house_comparison`, `include_relationship_score` (flags)\n- `active_points` / `active_aspects` overrides\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel",
+        "operationId": "synastry_context_api_v5_context_synastry_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SynastryChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test Roma 1990",
+                  "year": 1990,
+                  "month": 6,
+                  "day": 15,
+                  "hour": 14,
+                  "minute": 30,
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                },
+                "second_subject": {
+                  "name": "Baseline Test Paris",
+                  "year": 1988,
+                  "month": 3,
+                  "day": 20,
+                  "hour": 10,
+                  "minute": 15,
+                  "longitude": 2.3522,
+                  "latitude": 48.8566,
+                  "city": "Paris",
+                  "nation": "FR",
+                  "timezone": "Europe/Paris"
+                }
+              }
             }
           },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextResponseModel"
+                }
+              }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/context/transit": {
+      "post": {
+        "tags": [
+          "AI Context"
+        ],
+        "summary": "Transit Context",
+        "description": "**POST** `/api/v5/context/transit`\n\nReturns transit chart data with AI-optimized context.\n\n**Parameters:**\n- `first_subject`: SubjectModel (natal)\n- `transit_subject`: SubjectModel (transit moment)\n- `include_house_comparison` flag\n\n**Returns:**\n- `status`: \"OK\"\n- `context`: AI-optimized context string\n- `chart_data`: ChartDataModel",
+        "operationId": "transit_context_api_v5_context_transit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitChartDataRequestModel"
+              },
+              "example": {
+                "first_subject": {
+                  "name": "Baseline Test Roma 1990",
+                  "year": 1990,
+                  "month": 6,
+                  "day": 15,
+                  "hour": 14,
+                  "minute": 30,
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                },
+                "transit_subject": {
+                  "name": "Transit",
+                  "year": 2024,
+                  "month": 10,
+                  "day": 27,
+                  "hour": 12,
+                  "minute": 0,
+                  "city": "Rome",
+                  "nation": "IT",
+                  "longitude": 12.4964,
+                  "latitude": 41.9028,
+                  "timezone": "Europe/Rome"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1637,6 +1412,17 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MoonPhaseRequestModel"
+              },
+              "example": {
+                "year": 1993,
+                "month": 10,
+                "day": 10,
+                "hour": 12,
+                "minute": 12,
+                "second": 0,
+                "latitude": 51.5074,
+                "longitude": -0.1276,
+                "timezone": "Europe/London"
               }
             }
           },
@@ -1664,29 +1450,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1704,6 +1470,17 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/MoonPhaseRequestModel"
+              },
+              "example": {
+                "year": 1993,
+                "month": 10,
+                "day": 10,
+                "hour": 12,
+                "minute": 12,
+                "second": 0,
+                "latitude": 51.5074,
+                "longitude": -0.1276,
+                "timezone": "Europe/London"
               }
             }
           },
@@ -1731,29 +1508,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1771,7 +1528,8 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/NowMoonPhaseRequestModel"
-              }
+              },
+              "example": {}
             }
           },
           "required": true
@@ -1798,29 +1556,9 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
-            }
-          },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
-            }
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
@@ -1838,7 +1576,8 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/NowMoonPhaseRequestModel"
-              }
+              },
+              "example": {}
             }
           },
           "required": true
@@ -1865,35 +1604,286 @@
             }
           }
         },
-        "security": [
-          {
-            "RapidAPIKey": []
-          }
-        ],
         "parameters": [
           {
-            "name": "x-rapidapi-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "<YOUR_RAPIDAPI_KEY>"
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/now/chart": {
+      "post": {
+        "tags": [
+          "Charts"
+        ],
+        "summary": "Now Chart",
+        "description": "**POST** `/api/v5/now/chart`\n\nReturns chart data and SVG for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, configuration, rendering options\n\n**Returns:**\n- `status`: \"OK\"\n- `chart_data`: ChartDataModel\n- `chart`: SVG (or `chart_wheel` + `chart_grid`)",
+        "operationId": "now_chart_api_v5_now_chart_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NowChartRequestModel"
+              },
+              "example": {}
             }
           },
-          {
-            "name": "x-rapidapi-host",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "astrologer.p.rapidapi.com"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartResponseModel"
+                }
+              }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/now/context": {
+      "post": {
+        "tags": [
+          "AI Context"
+        ],
+        "summary": "Now Context",
+        "description": "**POST** `/api/v5/now/context`\n\nReturns an astrological subject with AI context for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, `zodiac_type`, `sidereal_mode`, `perspective_type`, `houses_system_identifier`\n\n**Returns:**\n- `status`: \"OK\"\n- `subject_context`: AI-optimized context string\n- `subject`: AstrologicalSubjectModel (serialized)",
+        "operationId": "now_context_api_v5_now_context_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NowSubjectRequestModel"
+              },
+              "example": {
+                "name": "Now Context Baseline"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectContextResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/now/subject": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Now Subject",
+        "description": "**POST** `/api/v5/now/subject`\n\nReturns an astrological subject for the current UTC time at Greenwich.\n\n**Parameters:**\n- `name`, `zodiac_type`, `sidereal_mode`, `perspective_type`, `houses_system_identifier`\n\n**Returns:**\n- `status`: \"OK\"\n- `subject`: AstrologicalSubjectModel",
+        "operationId": "now_subject_api_v5_now_subject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NowSubjectRequestModel"
+              },
+              "example": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/subject": {
+      "post": {
+        "tags": [
+          "Chart Data"
+        ],
+        "summary": "Subject Data",
+        "description": "**POST** `/api/v5/subject`\n\nBuilds and returns an astrological subject.\n\n**Parameters:**\n- `subject`: SubjectModel (offline preferred or GeoNames via geonames_username)\n\n**Returns:**\n- `status`: \"OK\"\n- `subject`: AstrologicalSubjectModel (serialized)",
+        "operationId": "subject_data_api_v5_subject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BirthDataRequestModel"
+              },
+              "example": {
+                "subject": {
+                  "name": "Baseline Test Roma",
+                  "year": 1946,
+                  "month": 6,
+                  "day": 16,
+                  "hour": 10,
+                  "minute": 10,
+                  "longitude": 12.4963655,
+                  "latitude": 41.9027835,
+                  "city": "Roma",
+                  "nation": "IT",
+                  "timezone": "Europe/Rome"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
+          }
+        ]
+      }
+    },
+    "/api/v5/info": {
+      "get": {
+        "tags": [
+          "Miscellaneous"
+        ],
+        "summary": "API and ephemeris information",
+        "description": "Check installed package versions, the LEB2 profile and release links. No request body or chart calculation.",
+        "operationId": "releaseInfo",
+        "responses": {
+          "200": {
+            "description": "Release metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseInfo"
+                },
+                "example": {
+                  "status": "OK",
+                  "api_version": "5",
+                  "kerykeion_version": "5.13.1",
+                  "libephemeris_version": "5.1.0",
+                  "ephemeris_engine": "LibEphemeris",
+                  "ephemeris_format": "LEB2",
+                  "precision_tier": "extended",
+                  "astronomical_data": "NASA/JPL",
+                  "ephemeris_manifest": "https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/transparency/v5/pypi-5.1.0-20261231/leb2.json",
+                  "licensing": "https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/LICENSING.md"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authentication required"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/RapidAPIHost"
           }
         ]
       }
     }
   },
   "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "name": "X-RapidAPI-Key",
+        "in": "header"
+      }
+    },
+    "parameters": {
+      "RapidAPIHost": {
+        "name": "X-RapidAPI-Host",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "astrologer.p.rapidapi.com"
+          ]
+        },
+        "example": "astrologer.p.rapidapi.com"
+      }
+    },
     "schemas": {
       "ActiveAspect-Input": {
         "properties": {
@@ -2048,7 +2038,7 @@
           "aspect_movement"
         ],
         "title": "AspectModel",
-        "description": "Model representing an astrological aspect between two celestial points.\n\nAn aspect is an angular relationship between two planets or points,\nmeasured along the ecliptic. Major aspects include conjunction (0\u00b0),\nopposition (180\u00b0), trine (120\u00b0), square (90\u00b0), and sextile (60\u00b0).\n\nAttributes:\n    p1_name: Name of the first point (e.g., 'Sun').\n    p1_owner: Owner/chart of the first point (e.g., 'John').\n    p1_abs_pos: Absolute zodiacal position of first point (0-360\u00b0).\n    p2_name: Name of the second point.\n    p2_owner: Owner/chart of the second point.\n    p2_abs_pos: Absolute zodiacal position of second point.\n    aspect: Name of the aspect (e.g., 'conjunction', 'trine').\n    orbit: Orb (deviation from exact aspect) in degrees.\n    aspect_degrees: Exact degrees of the aspect type.\n    diff: Angular difference between the points.\n    p1: Numeric ID of first point.\n    p2: Numeric ID of second point.\n    p1_speed: Daily motion speed of first point in degrees.\n    p2_speed: Daily motion speed of second point in degrees.\n    aspect_movement: Whether aspect is applying, separating, or static."
+        "description": "Model representing an astrological aspect between two celestial points.\n\nAn aspect is an angular relationship between two planets or points,\nmeasured along the ecliptic. Major aspects include conjunction (0°),\nopposition (180°), trine (120°), square (90°), and sextile (60°).\n\nAttributes:\n    p1_name: Name of the first point (e.g., 'Sun').\n    p1_owner: Owner/chart of the first point (e.g., 'John').\n    p1_abs_pos: Absolute zodiacal position of first point (0-360°).\n    p2_name: Name of the second point.\n    p2_owner: Owner/chart of the second point.\n    p2_abs_pos: Absolute zodiacal position of second point.\n    aspect: Name of the aspect (e.g., 'conjunction', 'trine').\n    orbit: Orb (deviation from exact aspect) in degrees.\n    aspect_degrees: Exact degrees of the aspect type.\n    diff: Angular difference between the points.\n    p1: Numeric ID of first point.\n    p2: Numeric ID of second point.\n    p1_speed: Daily motion speed of first point in degrees.\n    p2_speed: Daily motion speed of second point in degrees.\n    aspect_movement: Whether aspect is applying, separating, or static."
       },
       "AstrologicalSubjectModel": {
         "properties": {
@@ -6138,14 +6128,14 @@
           "moon_emoji": {
             "type": "string",
             "enum": [
-              "\ud83c\udf11",
-              "\ud83c\udf12",
-              "\ud83c\udf13",
-              "\ud83c\udf14",
-              "\ud83c\udf15",
-              "\ud83c\udf16",
-              "\ud83c\udf17",
-              "\ud83c\udf18"
+              "🌑",
+              "🌒",
+              "🌓",
+              "🌔",
+              "🌕",
+              "🌖",
+              "🌗",
+              "🌘"
             ],
             "title": "Moon Emoji"
           },
@@ -6599,7 +6589,7 @@
         },
         "type": "object",
         "title": "MoonPhaseMoonPositionModel",
-        "description": "Apparent lunar position details for a given moment.\n\nAttributes:\n    altitude: Moon altitude above the horizon in degrees.\n    azimuth: Moon azimuth angle in degrees.\n    distance: Distance from Earth to Moon (kilometers).\n    parallactic_angle: Parallactic angle in degrees.\n    phase_angle: Phase angle Sun\u2013Moon in degrees."
+        "description": "Apparent lunar position details for a given moment.\n\nAttributes:\n    altitude: Moon altitude above the horizon in degrees.\n    azimuth: Moon azimuth angle in degrees.\n    distance: Distance from Earth to Moon (kilometers).\n    parallactic_angle: Parallactic angle in degrees.\n    phase_angle: Phase angle Sun–Moon in degrees."
       },
       "MoonPhaseMoonSummaryModel": {
         "properties": {
@@ -6695,14 +6685,14 @@
               {
                 "type": "string",
                 "enum": [
-                  "\ud83c\udf11",
-                  "\ud83c\udf12",
-                  "\ud83c\udf13",
-                  "\ud83c\udf14",
-                  "\ud83c\udf15",
-                  "\ud83c\udf16",
-                  "\ud83c\udf17",
-                  "\ud83c\udf18"
+                  "🌑",
+                  "🌒",
+                  "🌓",
+                  "🌔",
+                  "🌕",
+                  "🌖",
+                  "🌗",
+                  "🌘"
                 ]
               },
               {
@@ -7454,7 +7444,7 @@
           "moon_sign"
         ],
         "title": "MoonPhaseZodiacModel",
-        "description": "Simple zodiac snapshot for the current Sun\u2013Moon configuration.\n\nAttributes:\n    sun_sign: Zodiac sign of the Sun.\n    moon_sign: Zodiac sign of the Moon."
+        "description": "Simple zodiac snapshot for the current Sun–Moon configuration.\n\nAttributes:\n    sun_sign: Zodiac sign of the Sun.\n    moon_sign: Zodiac sign of the Moon."
       },
       "NowChartRequestModel": {
         "properties": {
@@ -10395,7 +10385,7 @@
               }
             ],
             "title": "Details",
-            "description": "Optional details (e.g., 'orbit: 1.5\u00b0')"
+            "description": "Optional details (e.g., 'orbit: 1.5°')"
           }
         },
         "type": "object",
@@ -12382,19 +12372,103 @@
           "type"
         ],
         "title": "ValidationError"
-      }
-    },
-    "securitySchemes": {
-      "RapidAPIKey": {
-        "type": "apiKey",
-        "name": "x-rapidapi-key",
-        "in": "header"
+      },
+      "ReleaseInfo": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "OK",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "kerykeion_version": {
+            "type": "string",
+            "title": "Kerykeion Version"
+          },
+          "libephemeris_version": {
+            "type": "string",
+            "title": "Libephemeris Version"
+          },
+          "ephemeris_engine": {
+            "type": "string",
+            "const": "LibEphemeris",
+            "title": "Ephemeris Engine"
+          },
+          "ephemeris_format": {
+            "type": "string",
+            "const": "LEB2",
+            "title": "Ephemeris Format"
+          },
+          "precision_tier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "base",
+                  "medium",
+                  "extended"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision Tier"
+          },
+          "astronomical_data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Astronomical Data"
+          },
+          "ephemeris_manifest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ephemeris Manifest"
+          },
+          "licensing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Licensing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "api_version",
+          "kerykeion_version",
+          "libephemeris_version",
+          "ephemeris_engine",
+          "ephemeris_format",
+          "precision_tier",
+          "astronomical_data",
+          "ephemeris_manifest",
+          "licensing"
+        ],
+        "title": "ReleaseInfo",
+        "description": "The configured release, not a trace of an individual calculation."
       }
     }
-  },
-  "servers": [
-    {
-      "url": "https://astrologer.p.rapidapi.com/"
-    }
-  ]
+  }
 }

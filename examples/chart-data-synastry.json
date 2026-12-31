@@ -1,0 +1,28 @@
+{
+  "first_subject": {
+    "name": "Baseline Test London",
+    "year": 1980,
+    "month": 12,
+    "day": 12,
+    "hour": 12,
+    "minute": 12,
+    "longitude": 0,
+    "latitude": 51.4825766,
+    "city": "London",
+    "nation": "GB",
+    "timezone": "Europe/London"
+  },
+  "second_subject": {
+    "name": "Baseline Test Roma",
+    "year": 1946,
+    "month": 6,
+    "day": 16,
+    "hour": 10,
+    "minute": 10,
+    "longitude": 12.4963655,
+    "latitude": 41.9027835,
+    "city": "Roma",
+    "nation": "IT",
+    "timezone": "Europe/Rome"
+  }
+}

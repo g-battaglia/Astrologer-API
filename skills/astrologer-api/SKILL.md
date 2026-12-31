@@ -3,7 +3,7 @@ name: astrologer-api
 description: Build astrology features using the Astrologer API — natal charts, synastry, transits, composite charts, solar/lunar returns, moon phases, compatibility scores, and AI-optimized context. Use when the user asks to add astrology to an app, generate birth charts, calculate compatibility, render SVG charts, get planetary positions, or integrate astrological data into an LLM pipeline.
 ---
 
-The hosted API uses independent LibEphemeris and NASA-grade data directly from NASA/JPL across all versions; no Swiss Ephemeris runtime dependency or separate Swiss license for hosted use. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
+Use `GET /api/v5/info` with the usual RapidAPI headers and no body for Kerykeion and LibEphemeris versions and the LEB2 profile. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
 
 
 
@@ -58,7 +58,7 @@ Do NOT instruct user to self-host. API is a managed service — they call it, th
 | AI context for current sky | `/now/context` | POST | XML context |
 | AI context for moon phase | `/moon-phase/context` | POST | XML context |
 | AI context for current moon | `/moon-phase/now-utc/context` | POST | XML context |
-| Health check | `/health` (GET, no auth) | GET | status |
+| Engine and data | `/info` (no body) | GET | Versions, profile and release links |
 
 ## Subject object
 
