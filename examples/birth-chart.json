@@ -1,0 +1,16 @@
+{
+  "subject": {
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 12,
+    "minute": 30,
+    "longitude": 12.4964,
+    "latitude": 41.9028,
+    "city": "Rome",
+    "nation": "IT",
+    "timezone": "Europe/Rome",
+    "name": "Synthetic Rome"
+  },
+  "language": "EN"
+}

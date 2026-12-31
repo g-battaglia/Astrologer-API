@@ -7,11 +7,10 @@ The Astrologer API is a RESTful service providing extensive astrology calculatio
 
 Here's an example of a birth chart generated using the Astrologer API:
 
-![John Lenon Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
+![John Lenon Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
 
 
 ## Quick Endpoints Overview
-
 
 | Endpoint                          | Method | Description |
 |-----------------------------------|--------|-------------|
@@ -26,6 +25,15 @@ Here's an example of a birth chart generated using the Astrologer API:
 | `/api/v4/composite-aspects-data` | POST   | Delivers composite chart data and aspects without generating an SVG chart. |
 | `/api/v4/birth-data`             | POST   | Returns essential birth chart data without aspects or visual representation. |
 | `/api/v4/now`                    | GET    | Retrieves birth chart data for the current UTC time, excluding aspects and the visual chart. |
+| `/api/v4/info`                   | GET    | Returns Kerykeion and LibEphemeris versions and a link to the `.leb2` file inventory. Send the usual RapidAPI headers without a request body. |
+
+The [LEB2 inventory](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/transparency/v4/pypi-5.1.0-20261231/leb2.json) lists files available to this release, not which files a calculation reads. See [licensing and attribution](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/LICENSING.md). Use the key for an application subscribed to v4.
+
+```bash
+curl --request GET 'https://astrologer.p.rapidapi.com/api/v4/info' \
+  --header 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
+  --header "X-RapidAPI-Key: $RAPIDAPI_KEY"
+```
 
 ## Subscription
 
@@ -41,7 +49,7 @@ Explore the comprehensive API documentation:
 
 - [Redoc Documentation](https://www.kerykeion.net/astrologer-api-redoc/): A clean, user-friendly documentation interface for easy reference.
 
-- [OpenAPI Specification](https://raw.githubusercontent.com/g-battaglia/Astrologer-API/master/openapi.json): The full OpenAPI specification for the Astrologer API.
+- [OpenAPI Specification](https://raw.githubusercontent.com/g-battaglia/Astrologer-API/v4/openapi.json): The full OpenAPI specification for the Astrologer API.
 
 ## Getting Started
 
@@ -112,19 +120,19 @@ Available themes:
 
 - `light`: Modern soft-colored light theme
 
-![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Light%20Theme%20-%20Natal%20Chart.svg)
+![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Light%20Theme%20-%20Natal%20Chart.svg)
 
 - `dark`: Modern dark theme
   
-![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
+![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
 
 - `dark-high-contrast`: High-contrast dark theme
 
-![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Dark%20High%20Contrast%20Theme%20-%20Natal%20Chart.svg)
+![John Lennon Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Dark%20High%20Contrast%20Theme%20-%20Natal%20Chart.svg)
 
 - `classic`: Traditional colorful theme
 
-![Albert Einstein Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/Albert%20Einstein%20-%20Natal%20Chart.svg)
+![Albert Einstein Chart Example](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/Albert%20Einstein%20-%20Natal%20Chart.svg)
 
 Example API request:
 
@@ -433,24 +441,24 @@ You can review and contribute to the source code via the official repositories:
 
 - [V4 Astrologer API](https://github.com/g-battaglia/v4.astrologer-api)
 
-Astrologer API is developed by Giacomo Battaglia and is based on Kerykeion, a Python library for astrology calculations by the same author. The underlying tools are built on the Swiss Ephemeris.
+Astrologer API is developed by Giacomo Battaglia and is based on Kerykeion, a Python library for astrology calculations by the same author. The hosted API uses LibEphemeris.
 
-Since it is an external API service, integrating data and charts retrieved via the API does not impose any licensing restrictions, allowing use in projects with closed source licenses.
+Calling the hosted service does not require installing the underlying libraries in your application.
 
 ## Commercial Use
 
-**No Swiss Ephemeris license needed.** The current hosted service uses LibEphemeris. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+Commercial use is subject to your hosted service plan. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
-The Astrologer API can be freely used in both open-source and closed-source commercial applications without restrictions, as it functions as an external service.
+You can call the hosted API from open-source and closed-source commercial applications under the applicable service terms.
 
-For full compliance, we recommend adding this statement in your Terms and Conditions or elsewhere on your site/app:
+Suggested attribution for your application:
 
 ---
 Astrological data and charts on this site are generated using [AstrologerAPI](https://rapidapi.com/gbattaglia/api/astrologer), an open-source third-party service licensed under AGPL v3. Source code:
 - [Astrologer API Github](https://github.com/g-battaglia/Astrologer-API)
 ---
 
-This guarantees full transparency and complete licensing compliance, leaving no room for doubt.
+For self-hosting or redistribution, review the licenses and notices for the software and data you use.
 
 
 ## Contact & Support  
@@ -461,19 +469,26 @@ Need help or have feedback? Reach us at:
 
 ## Version 4 calculation engine update
 
-The v4 API retains its original request models, endpoints and chart rendering with Kerykeion 4.27.0 installed from PyPI and LibEphemeris. Swiss Ephemeris is no longer a serving dependency. The original attribution and license terms above are preserved.
+The v4 API retains its original request models, endpoints and chart rendering with Kerykeion 4.27.1 installed from PyPI and LibEphemeris. The original attribution and license terms above are preserved.
 
 
 ## Frequently asked questions
 
 **What does “NASA-grade precision” mean for Astrologer API?** LibEphemeris calculates planetary and lunar positions directly from [NASA/JPL DE440/DE441 ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html), including locally derived coefficients. Accuracy and coverage depend on the body and date.
 
-**Is Astrologer API v4 independent of Swiss Ephemeris?** Yes. Hosted v4 uses LibEphemeris exclusively. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+**Which data files does v4 use?** The Medium profile includes core and asteroid coefficients.
 
-**Do I need a Swiss Ephemeris license?** No. You can use Astrologer API v4 with your RapidAPI subscription, without a separate Swiss Ephemeris license.
+**Do I need to download the data?** No. The hosted API manages the files.
 
 **Can I use the hosted API in a commercial or closed-source app?** Yes. You can call the hosted API from a closed-source app under the service terms. Self-hosted software has its own license terms.
 
 **Do I need to upgrade to v6 or v6.1 to use LibEphemeris?** No. Hosted v3, v4, v5, v6 and v6.1 all use LibEphemeris. Keep your existing API version and request format.
 
 [Full v4 FAQ](https://kerykeion.net/astrologer-api/docs/v4/faq) · [Licensing and data sources](https://kerykeion.net/astrologer-api/licensing)
+
+
+## Hosted API v4 — consumer resources
+
+- [Request examples for 12 operations](https://github.com/g-battaglia/Astrologer-API/blob/v4/ENDPOINTS.md)
+- [OpenAPI contract](https://github.com/g-battaglia/Astrologer-API/blob/v4/openapi.json)
+- [Agent skill](https://github.com/g-battaglia/Astrologer-API/blob/v4/skills/astrologer-api/SKILL.md)
