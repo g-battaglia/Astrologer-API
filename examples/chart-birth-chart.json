@@ -1,0 +1,59 @@
+{
+  "subject": {
+    "name": "John Doe",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 12,
+    "minute": 30,
+    "city": "London",
+    "nation": "GB",
+    "longitude": -0.1278,
+    "latitude": 51.5074,
+    "timezone": "Europe/London",
+    "zodiac_type": "Tropical",
+    "houses_system_identifier": "P"
+  },
+  "active_points": [
+    "Sun",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptune",
+    "Pluto",
+    "Chiron",
+    "Lilith",
+    "north_node"
+  ],
+  "active_aspects": [
+    {
+      "name": "conjunction",
+      "orb": 8
+    },
+    {
+      "name": "opposition",
+      "orb": 8
+    },
+    {
+      "name": "trine",
+      "orb": 8
+    },
+    {
+      "name": "square",
+      "orb": 8
+    },
+    {
+      "name": "sextile",
+      "orb": 6
+    }
+  ],
+  "language": "EN",
+  "split_chart": false,
+  "transparent_background": false,
+  "show_house_position_comparison": true,
+  "custom_title": "John's Natal Chart"
+}

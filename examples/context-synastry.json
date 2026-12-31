@@ -1,0 +1,28 @@
+{
+  "first_subject": {
+    "name": "Baseline Test Roma 1990",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "longitude": 12.4964,
+    "latitude": 41.9028,
+    "city": "Rome",
+    "nation": "IT",
+    "timezone": "Europe/Rome"
+  },
+  "second_subject": {
+    "name": "Baseline Test Paris",
+    "year": 1988,
+    "month": 3,
+    "day": 20,
+    "hour": 10,
+    "minute": 15,
+    "longitude": 2.3522,
+    "latitude": 48.8566,
+    "city": "Paris",
+    "nation": "FR",
+    "timezone": "Europe/Paris"
+  }
+}
