@@ -1,6 +1,6 @@
 # High Precision Astrology API
 
-All hosted versions use independent LibEphemeris and NASA-grade data directly from NASA/JPL, with no Swiss Ephemeris dependency. See the [v6 FAQ](https://kerykeion.net/astrologer-api/docs/v6/faq) for licensing and legacy versions.
+All hosted versions use LibEphemeris with NASA/JPL data for planetary and lunar calculations. See the [v6 FAQ](https://kerykeion.net/astrologer-api/docs/v6/faq) for licensing and legacy versions.
 
 
 Astrologer API lets you add **professional-grade astrology features** to any app — fast.  
@@ -9,7 +9,7 @@ It delivers **plug-and-play SVG charts**, **rich astrological data**, and **AI-o
 -   NASA-grade astronomical accuracy
 -   Production-ready JSON + beautiful SVGs
 -   Used in astrology apps, compatibility/dating systems, dashboards and SaaS tools
--   Independent of Swiss Ephemeris. No Swiss Ephemeris license needed.
+-   Check engine versions and the `.leb2` data profile with `GET /api/v6/info`
 
 👉 Ready to use it? Subscribe on RapidAPI: <a href="https://www.kerykeion.net/astrologer-api/subscribe" target="_blank">https://www.kerykeion.net/astrologer-api/subscribe</a>
 
@@ -88,7 +88,7 @@ NOTE: The rendered SVG chart is returned in the `chart` key of the JSON response
 
 ## Endpoints
 
-The 31 endpoints are grouped by function below.
+The 32 endpoints are grouped by function below.
 
 ### Chart Endpoints (SVG charts + data)
 
@@ -149,6 +149,18 @@ Chart context endpoints accept the same computation parameters as their correspo
 
 -   `/api/v6/analysis/dominants` (POST) - Dominant-planet ranking and element/quality analysis
 
+### Engine and data
+
+-   `GET /api/v6/info` returns the Kerykeion and LibEphemeris versions and a link to the `.leb2` file inventory. Send the usual RapidAPI headers without a request body.
+
+The [LEB2 inventory](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/transparency/v6/pypi-5.1.0-20261231/leb2.json) lists files available to this release, not which files a calculation reads. See [licensing and attribution](https://github.com/g-battaglia/Astrologer-API/blob/96e373ea2381ab29380e607ae5b9717b6e2ad110/LICENSING.md). Use the key for an application subscribed to v6.
+
+```bash
+curl --request GET 'https://astrologer.p.rapidapi.com/api/v6/info' \
+  --header 'X-RapidAPI-Host: astrologer.p.rapidapi.com' \
+  --header "X-RapidAPI-Key: $RAPIDAPI_KEY"
+```
+
 ## Documentation
 
 The [RapidAPI playground](https://rapidapi.com/gbattaglia/api/astrologer/playground/) contains request schemas and examples. [View the source code](https://github.com/g-battaglia/Astrologer-API/tree/v6).
@@ -179,7 +191,7 @@ Or ask your agent to install it:
 Install the Astrologer API skill: https://github.com/g-battaglia/Astrologer-API/tree/v6/skills/astrologer-api
 ```
 
-The skill covers all 31 RapidAPI endpoints, complete request examples, chart options, SVG responses, server-side Python and JavaScript clients, and error handling.
+The skill covers all 32 RapidAPI endpoints, complete request examples, chart options, SVG responses, server-side Python and JavaScript clients, and error handling.
 
 **For agents without skill support** — paste this prompt:
 
@@ -816,9 +828,9 @@ The SVGs are responsive by default. You can control their size via the container
 
 Subscribe: <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank">https://rapidapi.com/gbattaglia/api/astrologer/pricing</a>
 
-**No Swiss Ephemeris license needed.** [Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).
+[Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).
 
-Your RapidAPI subscription is the only license you need to use Astrologer API. Our [LibEphemeris](https://github.com/g-battaglia/libephemeris) engine uses NASA/JPL ephemeris data as the foundation for Astrologer API’s astrological calculations.
+Your RapidAPI plan and the applicable service terms govern access to Astrologer API. Our [LibEphemeris](https://github.com/g-battaglia/libephemeris) engine uses NASA/JPL ephemeris data as the foundation for Astrologer API’s astrological calculations.
 
 If you need higher quotas or a custom plan beyond the default tiers, reach out via [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com) to discuss tailored options.
 
@@ -827,12 +839,19 @@ If you need higher quotas or a custom plan beyond the default tiers, reach out v
 
 **What does “NASA-grade precision” mean for Astrologer API?** LibEphemeris calculates planetary and lunar positions directly from [NASA/JPL DE440/DE441 ephemerides](https://ssd.jpl.nasa.gov/doc/de440_de441.html), including locally derived coefficients. Accuracy and coverage depend on the body and date.
 
-**Is Astrologer API v6 independent of Swiss Ephemeris?** Yes. Hosted v6 uses LibEphemeris exclusively. See the [engine's sources and independent implementation policy](https://github.com/g-battaglia/libephemeris/blob/python-v4.1.0/docs/sources.md).
+**What is a `.leb2` file?** It stores coefficients that LibEphemeris uses to calculate positions.
 
-**Do I need a Swiss Ephemeris license?** No. You can use Astrologer API v6 with your RapidAPI subscription, without a separate Swiss Ephemeris license.
+**Do I need to download the data?** No. The hosted API manages the files.
 
 **Can I use the hosted API in a commercial or closed-source app?** Yes. You can call the hosted API from a closed-source app under the service terms. Self-hosted software has its own license terms.
 
 **Do I need to upgrade to v6 or v6.1 to use LibEphemeris?** No. Hosted v3, v4, v5, v6 and v6.1 all use LibEphemeris. Keep your existing API version and request format.
 
 [Full v6 FAQ](https://kerykeion.net/astrologer-api/docs/v6/faq) · [Licensing and data sources](https://kerykeion.net/astrologer-api/licensing)
+
+
+## Hosted API v6 — consumer resources
+
+- [Request examples for 32 operations](https://github.com/g-battaglia/Astrologer-API/blob/v6/ENDPOINTS.md)
+- [OpenAPI contract](https://github.com/g-battaglia/Astrologer-API/blob/v6/openapi.json)
+- [Agent skill](https://github.com/g-battaglia/Astrologer-API/blob/v6/skills/astrologer-api/SKILL.md)

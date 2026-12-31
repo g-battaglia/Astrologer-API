@@ -1,0 +1,16 @@
+{
+  "subject": {
+    "name": "John Doe",
+    "year": 1990,
+    "month": 1,
+    "day": 1,
+    "hour": 12,
+    "minute": 30,
+    "city": "London",
+    "nation": "GB",
+    "longitude": -0.1278,
+    "latitude": 51.5074,
+    "timezone": "Europe/London"
+  },
+  "strategy": "modern"
+}
