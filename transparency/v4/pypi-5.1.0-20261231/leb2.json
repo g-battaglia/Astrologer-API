@@ -1,0 +1,18 @@
+{
+  "api_version": "4",
+  "distribution": "data-v4",
+  "format": "LEB2",
+  "precision_tier": "medium",
+  "files": [
+    {
+      "name": "medium_asteroids.leb2",
+      "bytes": 6476624,
+      "sha256": "f7a3784a1e29a1fcc42ad9736f0333bc690535befea008e86a7b799a4a7652d9"
+    },
+    {
+      "name": "medium_core.leb2",
+      "bytes": 37267685,
+      "sha256": "b74970cc37f8d0316c6a6fc0c72a5690d2b1f38f65352590a70ecb6500c9572d"
+    }
+  ]
+}

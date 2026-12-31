@@ -1,0 +1,13 @@
+{
+  "api_version": "3",
+  "distribution": "data-v4",
+  "format": "LEB2",
+  "precision_tier": "extended",
+  "files": [
+    {
+      "name": "extended_core.leb2",
+      "bytes": 1153119874,
+      "sha256": "2122b11a6b5d19178e54de41cb1d956e4e0fb54331f2c5b7e0dd8991ffb572cf"
+    }
+  ]
+}
