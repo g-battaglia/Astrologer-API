@@ -6,6 +6,18 @@ Kerykeion uses LibEphemeris to calculate planetary and lunar positions from [NAS
 
 Each `leb2.json` inventory lists the files available in a tested build. The `precision_tier` field identifies the configured profile. To check a matching file, compare its size in bytes and SHA-256 with that entry. For example, on macOS run `shasum -a 256 extended_core.leb2` in the folder containing that file. No download is needed to call the hosted API.
 
+## LibEphemeris 5.1.0 verification records
+
+These records describe local builds using packages from PyPI, not a deployment report. The coefficient files match the earlier builds below. The dependency inventories distinguish the complete lock from packages installed in the macOS ARM64 development environment. A list of available files does not identify which files a calculation used.
+
+| API | Kerykeion | LEB2 files | Dependencies |
+| --- | --- | --- | --- |
+| v3 | 3.5.1 | [Files](transparency/v3/pypi-5.1.0-20261231/leb2.json) | [Inventory](transparency/v3/pypi-5.1.0-20261231/dependencies.cdx.json) |
+| v4 | 4.27.1 | [Files](transparency/v4/pypi-5.1.0-20261231/leb2.json) | [Inventory](transparency/v4/pypi-5.1.0-20261231/dependencies.cdx.json) |
+| v5 | 5.13.1 | [Files](transparency/v5/pypi-5.1.0-20261231/leb2.json) | [Inventory](transparency/v5/pypi-5.1.0-20261231/dependencies.cdx.json) |
+| v6 | 6.1.3 | [Files](transparency/v6/pypi-5.1.0-20261231/leb2.json) | [Inventory](transparency/v6/pypi-5.1.0-20261231/dependencies.cdx.json) |
+| v6.1 | 6.1.3 | [Files](transparency/v6.1/pypi-5.1.0-20261231/leb2.json) | [Inventory](transparency/v6.1/pypi-5.1.0-20261231/dependencies.cdx.json) |
+
 ## Local verification records
 
 These inventories describe tested builds, not a scan of running servers. They do not establish which files a particular calculation read.

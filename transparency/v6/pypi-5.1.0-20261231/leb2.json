@@ -1,0 +1,68 @@
+{
+  "api_version": "6",
+  "distribution": "data-v4",
+  "format": "LEB2",
+  "precision_tier": "extended",
+  "files": [
+    {
+      "name": "base_apogee.leb2",
+      "bytes": 9860592,
+      "sha256": "f76ca7354d18e21e9f4e96f859149f29b0a2f0c19c19e305db1b7dba81f9c616"
+    },
+    {
+      "name": "base_asteroids.leb2",
+      "bytes": 2147422,
+      "sha256": "9364f821f09076db3cd3cfc428379e136a0eea80917af692681be405601652d8"
+    },
+    {
+      "name": "base_core.leb2",
+      "bytes": 10232271,
+      "sha256": "b891de02f82b68346046da67389fd3713aa81ab299287c632cb20cc396397964"
+    },
+    {
+      "name": "base_exotics.leb2",
+      "bytes": 28244456,
+      "sha256": "e0b5bf4b14b10495c704d553557922f91f3b9db71117e21f1eb4fc0a134f4d1a"
+    },
+    {
+      "name": "extended_apogee.leb2",
+      "bytes": 1481194106,
+      "sha256": "9426373afabdfaa1d4fa08c8eb580ff532508f4ff07aa7c4a9ef08ca7ddb193a"
+    },
+    {
+      "name": "extended_asteroids.leb2",
+      "bytes": 6476624,
+      "sha256": "2c9c9f999e22857bc24c0bbfd55e95192739f4984da56a8d19156d8c03e6907c"
+    },
+    {
+      "name": "extended_core.leb2",
+      "bytes": 1153119874,
+      "sha256": "2122b11a6b5d19178e54de41cb1d956e4e0fb54331f2c5b7e0dd8991ffb572cf"
+    },
+    {
+      "name": "extended_exotics.leb2",
+      "bytes": 234008376,
+      "sha256": "8b5094beaacd2a14807f60ddb6867922bdfa757624b6c7404b8fe02baa341d94"
+    },
+    {
+      "name": "medium_apogee.leb2",
+      "bytes": 35890238,
+      "sha256": "a2f8970cfd08150394556828862f497401f4b47fc7f75e1db7e9c63057324a3a"
+    },
+    {
+      "name": "medium_asteroids.leb2",
+      "bytes": 6476624,
+      "sha256": "f7a3784a1e29a1fcc42ad9736f0333bc690535befea008e86a7b799a4a7652d9"
+    },
+    {
+      "name": "medium_core.leb2",
+      "bytes": 37267685,
+      "sha256": "b74970cc37f8d0316c6a6fc0c72a5690d2b1f38f65352590a70ecb6500c9572d"
+    },
+    {
+      "name": "medium_exotics.leb2",
+      "bytes": 92325051,
+      "sha256": "c549f12032dd2d74ad547ddad43c8335f3fe975121b71d2c1b5f1c4b37ed16b5"
+    }
+  ]
+}
