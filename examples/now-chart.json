@@ -1,0 +1,13 @@
+{
+  "name": "Now",
+  "zodiac_type": "Tropical",
+  "active_points": [
+    "Sun",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mars"
+  ],
+  "theme": "classic",
+  "language": "EN"
+}

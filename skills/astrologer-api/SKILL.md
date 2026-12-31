@@ -3,18 +3,18 @@ name: astrologer-api
 description: Integrate the hosted Astrologer API through RapidAPI for SVG charts, astrology data, Moon phases, planetary hours and XML context. Use when writing or debugging clients for this service.
 ---
 
-The hosted API uses independent LibEphemeris and NASA-grade data directly from NASA/JPL across all versions; no Swiss Ephemeris runtime dependency or separate Swiss license for hosted use. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
+The hosted API uses Kerykeion and LibEphemeris with NASA/JPL data. [Licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
 
 
 
 # Astrologer API
 
-Use this skill for the public RapidAPI catalogue. It covers the 31 endpoints below, not every capability in the source repository. Follow the user's requested feature and language; do not add unrelated calculations or infrastructure.
+Use this skill for the public RapidAPI catalogue. It covers the 32 endpoints below, not every capability in the source repository. Follow the user's requested feature and language; do not add unrelated calculations or infrastructure.
 
 ## Connection
 
 - Base URL: `https://astrologer.p.rapidapi.com/api/v6.1`
-- All listed endpoints use `POST` with a JSON body, including current-time endpoints.
+- Use `GET /info` without a body to inspect engine versions, the LEB2 data profile and release links. The other endpoints use `POST` with a JSON body.
 - Headers: `X-RapidAPI-Key`, `X-RapidAPI-Host: astrologer.p.rapidapi.com`, and `Content-Type: application/json`.
 - Read the consumer key from the caller's environment or existing secret store. Keep it on the application's server; never embed it in browser code, examples or logs.
 - The consumer key is not the provider's proxy secret. A client only needs the consumer key.
@@ -61,6 +61,7 @@ Paths below are relative to the base URL. Choose data when no image is needed, c
 | Sun & Planetary Hours | `/sun/times` | Date, coordinates, timezone | `sun_times` |
 | Sun & Planetary Hours | `/sun/planetary-hours` | Date, time, coordinates, timezone | `planetary_hours` |
 | Dominants | `/analysis/dominants` | `subject` | `dominants` |
+| Engine and data | `/info` | GET, no body | Versions, profile and release links |
 
 Event searches, batch operations, fixed-star catalogue lookup and operational probes are not in this RapidAPI catalogue. Do not suggest those routes as available here.
 

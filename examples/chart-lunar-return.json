@@ -1,0 +1,18 @@
+{
+  "subject": {
+    "name": "Baseline Test London",
+    "year": 1980,
+    "month": 12,
+    "day": 12,
+    "hour": 12,
+    "minute": 12,
+    "longitude": 0,
+    "latitude": 51.4825766,
+    "city": "London",
+    "nation": "GB",
+    "timezone": "Europe/London"
+  },
+  "year": 2024,
+  "wheel_type": "single",
+  "style": "classic"
+}

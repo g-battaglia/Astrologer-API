@@ -1,0 +1,28 @@
+{
+  "first_subject": {
+    "name": "Baseline Test Roma 1990",
+    "year": 1990,
+    "month": 6,
+    "day": 15,
+    "hour": 14,
+    "minute": 30,
+    "longitude": 12.4964,
+    "latitude": 41.9028,
+    "city": "Rome",
+    "nation": "IT",
+    "timezone": "Europe/Rome"
+  },
+  "transit_subject": {
+    "name": "Transit",
+    "year": 2024,
+    "month": 10,
+    "day": 27,
+    "hour": 12,
+    "minute": 0,
+    "city": "Rome",
+    "nation": "IT",
+    "longitude": 12.4964,
+    "latitude": 41.9028,
+    "timezone": "Europe/Rome"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "routes": {
+    "/api/v3/birth-chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "birth-chart.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SubjectModel"
+      },
+      "example": {
+        "name": "Ada",
+        "year": 1990,
+        "month": 5,
+        "day": 1,
+        "hour": 10,
+        "minute": 0,
+        "city": "London",
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "Europe/London"
+      }
+    },
+    "/api/v3/birth-data": {
+      "method": "POST",
+      "fixtures": {
+        "default": "birth-data.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/SubjectModel"
+      },
+      "example": {
+        "name": "Ada",
+        "year": 1990,
+        "month": 5,
+        "day": 1,
+        "hour": 10,
+        "minute": 0,
+        "city": "London",
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "timezone": "Europe/London"
+      }
+    },
+    "/api/v3/composite-chart": {
+      "method": "POST",
+      "fixtures": {
+        "default": "composite-chart.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/Body_composite_chart_api_v3_composite_chart_post"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London"
+        }
+      }
+    },
+    "/api/v3/discepolo-score": {
+      "method": "POST",
+      "fixtures": {
+        "default": "discepolo-score.default.json"
+      },
+      "schema": {
+        "$ref": "#/$defs/Body_discepolo_score_api_v3_discepolo_score_post"
+      },
+      "example": {
+        "first_subject": {
+          "name": "Ada",
+          "year": 1990,
+          "month": 5,
+          "day": 1,
+          "hour": 10,
+          "minute": 0,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London"
+        },
+        "second_subject": {
+          "name": "Alex",
+          "year": 1992,
+          "month": 7,
+          "day": 3,
+          "hour": 9,
+          "minute": 45,
+          "city": "London",
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "Europe/London"
+        }
+      }
+    },
+    "/api/v3/now": {
+      "method": "GET",
+      "fixtures": {
+        "default": "now.default.json"
+      },
+      "example": null
+    },
+    "/api/v3/info": {
+      "method": "GET",
+      "fixtures": {
+        "default": "info.default.json"
+      },
+      "example": null
+    }
+  },
+  "schemas": {
+    "Body_composite_chart_api_v3_composite_chart_post": {
+      "properties": {
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "Body_discepolo_score_api_v3_discepolo_score_post": {
+      "properties": {
+        "first_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        },
+        "second_subject": {
+          "$ref": "#/$defs/SubjectModel"
+        }
+      },
+      "type": "object",
+      "required": [
+        "first_subject",
+        "second_subject"
+      ]
+    },
+    "SubjectModel": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "day": {
+          "type": "integer"
+        },
+        "hour": {
+          "type": "integer"
+        },
+        "minute": {
+          "type": "integer"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "city": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "name",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "minute"
+      ]
+    }
+  }
+}
